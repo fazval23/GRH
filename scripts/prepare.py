@@ -21,6 +21,13 @@ def put(rel,data):
     if not f.exists() or f.read_bytes()!=data:
         f.parent.mkdir(exist_ok=True,parents=True)
         f.write_bytes(data)
+for config_name, digest in {
+    'lake-manifest.json':'1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae',
+    'lean-toolchain':'ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c',
+    'lakefile.toml':'f36c58efd8ff5e936868990c4ce23598d84dd3c2acf0cd1c64423fcd888c6010',
+}.items():
+    if sha(upstream(config_name))!=digest:
+        raise ValueError('Configuration changed: '+config_name)
 bound=upstream('src/New/Reduction/OneSidedBound.lean')
 if sha(bound)!='125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004':
     raise ValueError('OneSidedBound.lean does not match the audited revision')

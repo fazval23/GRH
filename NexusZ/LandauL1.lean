@@ -75,7 +75,7 @@ lemma IsPolar.nexus_transfer {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ
     constructor
     · intro α hα
       have hweight : Integrable (fun v : ℝ ↦ Real.exp (α * -|v|)) μ :=
-        interior_subset (Ioi_subset hα)
+        (show α ∈ S from interior_subset (Ioi_subset hα))
       have hdensity : Integrable (fun v : ℝ ↦ (density v).toNNReal • Real.exp (α * -|v|))
           (volume.restrict (Ioi 0)) :=
         (integrable_withDensity_iff_integrable_smul (by fun_prop)).1 hweight

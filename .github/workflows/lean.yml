@@ -29,6 +29,8 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
+      - name: Negative controls
+        run: bash scripts/test-audit.sh
       - name: Check the analytic proof and its dependencies
         run: bash scripts/check.sh compact
       - name: Check the arithmetic input and the Dirichlet conclusion

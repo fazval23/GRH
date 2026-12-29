@@ -1,0 +1,3 @@
+PASS rejection | prohibited dependency New.grh
+PASS rejection | unexpected axiom dummyInput
+PASS rejection | expected dependency absent missing

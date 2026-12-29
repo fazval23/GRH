@@ -1,0 +1,5 @@
+Pinned revision 72fead102f663d5c7a407964a13dc0cf9d977207
+conditional 22 modules outside Mathlib, including local modules
+full 806 modules outside Mathlib, including local modules
+Excluded modules: Challenge, Main, New.Main, New.Reduction.OneSidedBound, New.Reduction.Zeros.Criterion
+Generated input: 13154e77bd71ca983444769a90e5e01f0175c777d5d8b3bdb55a41f705c13c65

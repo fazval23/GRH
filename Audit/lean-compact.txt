@@ -1,0 +1,39 @@
+NexusZ.ArithmeticBound : Prop
+def NexusZ.ArithmeticBound : Prop :=
+∀ {Q : ℕ} [inst : NeZero Q],
+  18480 ∣ Q →
+    ∀ {d : ℕ} [inst_1 : Fact (Nat.Prime d)],
+      d ≡ Q / 2 - 1 [MOD Q] → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder d Q x ≤ x ^ (-1 / 2 + ε)
+NexusZ.onLine (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine
+New.IsPolar.nexus_transfer {E : ℝ → ℝ} {r : ℂ → ℂ} (h : New.IsPolar E r) {β : ℝ} (hβ : 0 < β)
+  (hr : ∀ (x : ℝ), β < x → 0 ≤ (r ↑x).re) (hE_le : ∀ᶠ (v : ℝ) in Filter.atTop, E v ≤ Real.exp ((β - 1) * v)) :
+  (∀ (α : ℝ),
+      β < α → MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) ∧
+    ∀ (ρ : ℂ), β < ρ.re → ‖r ρ‖ ^ 2 = 0
+New.nexus_window_bound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure ν] {α P C D : ℝ} (hP : 0 < P) {E : ℝ → ℝ}
+  (hE : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) (F : Ω → ℂ)
+  (K : Ω → ℝ → ℂ) (hF : MeasureTheory.AEStronglyMeasurable (fun u => ‖F u‖ ^ 2) ν)
+  (hK : ∀ᵐ (u : Ω) ∂ν, ∀ (v : ℝ), 0 < v → ‖K u v‖ ≤ C * P ^ (α - 1 / 2) * Real.exp ((1 - α) * v))
+  (hID :
+    ∀ᵐ (u : Ω) ∂ν,
+      MeasureTheory.IntegrableOn (fun v => ↑(E v) * K u v) (Set.Ioi 0) MeasureTheory.volume ∧
+        ‖F u - ∫ (v : ℝ) in Set.Ioi 0, ↑(E v) * K u v‖ ≤ D * P ^ (α - 1 / 2)) :
+  MeasureTheory.Integrable (fun u => ‖F u‖ ^ 2) ν ∧
+    ∫ (u : Ω), ‖F u‖ ^ 2 ∂ν ≤ (C * New.weightedMass E α + D) ^ 2 * P ^ (2 * α - 1)
+'New.IsPolar.nexus_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.nexus_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.nexus_prime_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NexusZ.onLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NexusZ.onLine | project declarations 224 | required [New.nexus_nonvanishing,
+ New.nexus_prime_remainder,
+ New.IsPolar.nexus_transfer,
+ New.exists_Ioi_subset_integrableExpSet,
+ New.exists_entireL_quadTwist_ne_zero,
+ New.isPolar_primeRemainder] | axioms [propext, Classical.choice, Quot.sound]
+PASS New.nexus_window_bound | project declarations 2 | required [New.weightedMass] | axioms [propext,
+ Classical.choice,
+ Quot.sound]
+PASS New.IsPolar.nexus_window_transfer | project declarations 21 | required [New.IsPolar.nexus_transfer,
+ New.nexus_window_bound,
+ New.exists_Ioi_subset_integrableExpSet] | axioms [propext, Classical.choice, Quot.sound]

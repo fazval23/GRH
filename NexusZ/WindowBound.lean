@@ -70,4 +70,20 @@ theorem nexus_window_bound {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
           Real.rpow_mul_natCast hP.le]
       rw [show L = (C * weightedMass E α + D) * A from rfl, mul_pow, hp]
 
+/-- Compose the signed real-axis argument with the window estimate. -/
+theorem IsPolar.nexus_window_transfer {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
+    [IsProbabilityMeasure ν] {α P C D : ℝ} (hP : 0 < P) {E : ℝ → ℝ}
+    {r : ℂ → ℂ} (h : IsPolar E r) {a : ℝ} (ha : 0 < a) (hα : a < α)
+    (hr : ∀ x : ℝ, a < x → 0 ≤ (r x).re)
+    (hE : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((a - 1) * v))
+    (F : Ω → ℂ) (K : Ω → ℝ → ℂ)
+    (hF : AEStronglyMeasurable (fun u ↦ ‖F u‖ ^ 2) ν)
+    (hK : ∀ᵐ u ∂ν, ∀ v : ℝ, 0 < v →
+      ‖K u v‖ ≤ C * P ^ (α - 1/2) * Real.exp ((1 - α) * v))
+    (hID : ∀ᵐ u ∂ν, IntegrableOn (fun v : ℝ ↦ (E v : ℂ) * K u v) (Ioi 0) ∧
+      ‖F u - ∫ v : ℝ in Ioi 0, (E v : ℂ) * K u v‖ ≤ D * P ^ (α - 1/2)) :
+    Integrable (fun u ↦ ‖F u‖ ^ 2) ν ∧
+      (∫ u, ‖F u‖ ^ 2 ∂ν) ≤ (C * weightedMass E α + D) ^ 2 * P ^ (2 * α - 1) :=
+  nexus_window_bound ν hP (h.nexus_integrable ha hr hE hα) F K hF hK hID
+
 end New

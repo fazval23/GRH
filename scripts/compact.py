@@ -19,5 +19,6 @@ for n in ['Lib.Speed','Lib.Base','Statements','Lib.General.NumberTheory.Imaginar
     if n=='Lib.Analytic.Landau':
         t=t[:t.index("/-- **No pole to the right")]+'end New\n'
     top.extend(['-- '+n,'section',re.sub('^import .*$', '',t,flags=re.M),'end'])
-top.append((root/'Audit/Conditional.lean').read_text().split('-- audit start')[-1].split('run_cmd')[0])
+top.append((root/'Audit/Check.lean').read_text().replace('import Lean',''))
+top.append((root/'Audit/Conditional.lean').read_text().split('-- audit start')[-1])
 (src.parent/'Compact.lean').write_text('\n'.join(top)+'\n')
