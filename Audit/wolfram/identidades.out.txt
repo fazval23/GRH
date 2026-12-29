@@ -1,0 +1,1 @@
+Out[1]= "{\"Op\" -> 0, \"Green\" -> 0, \"Jump\" -> 0, \"LogPrimitive\" -> 0, \"LinearMellin\" -> 0, \"RemainderResidue\" -> 0, \"CenterAt1\" -> 0, \"DetectorMellin\" -> 0, \"Gap\" -> False, \"Envelope\" -> False}"

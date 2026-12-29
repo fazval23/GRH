@@ -1,0 +1,35 @@
+name: NEXUS-Z I
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'NexusZ/**'
+      - 'scripts/**'
+      - 'Audit/*.lean'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-z-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Check the analytic proof and its dependencies
+        run: bash scripts/check.sh compact
+      - name: Check the arithmetic input and the Dirichlet conclusion
+        run: bash scripts/check.sh full

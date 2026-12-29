@@ -1,0 +1,96 @@
+{
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "numpy": "2.3.5",
+  "mpmath": "1.3.0",
+  "Q": 18480,
+  "d": 9239,
+  "phi": 3840,
+  "legendre_nodes_per_interval": 48,
+  "chebyshev_nodes_per_window": 12,
+  "working_dps_integrals": 50,
+  "discrete_sum": "float64, accumulated in clongdouble",
+  "note": "La corrección usa la zeta de Hurwitz a 50 dígitos, independiente de la suma directa. La prueba polinómica de SymPy detecta el término de manera exacta. La comparación de energía emplea los mismos 12 nodos en ambos lados.",
+  "tolerance": 2e-10,
+  "symbolic": {
+    "P": 406560,
+    "jump_log_constant_and_residues": true,
+    "identity_error": "0",
+    "correction_exact": "-260333377919*sqrt(210)/2873778167722057696303644672000000",
+    "correction": -1.3127627947785341e-21,
+    "discrete": -76.80419074354442,
+    "variation": 0.0005582583815258525,
+    "omission_detected": true
+  },
+  "windows": [
+    {
+      "P": 221760,
+      "terms_in_window": [
+        258721
+      ],
+      "terms_through_2P": 1,
+      "offset": 0.0,
+      "max_abs_error_continuous": 1.3830739805964204e-50,
+      "max_abs_error_discrete": 4.698664801952511e-16,
+      "max_abs_hurwitz_correction": 1.1575136933144305e-20,
+      "chebyshev_energy_direct": 376.1966885427061,
+      "chebyshev_energy_transfer": 376.1966885427061,
+      "scaled_energy_error": 4.1115187151278663e-17
+    },
+    {
+      "P": 406560,
+      "terms_in_window": [
+        258721,
+        794641
+      ],
+      "terms_through_2P": 2,
+      "offset": 0.058823529411764705,
+      "max_abs_error_continuous": 1.0921233228949356e-48,
+      "max_abs_error_discrete": 5.634210079192735e-16,
+      "max_abs_hurwitz_correction": 1.3873342742282902e-21,
+      "chebyshev_energy_direct": 4734.361973656476,
+      "chebyshev_energy_transfer": 4734.361973656476,
+      "scaled_energy_error": 1.4014023178348736e-17
+    },
+    {
+      "P": 572880,
+      "terms_in_window": [
+        794641,
+        850081,
+        868561,
+        1053361,
+        1127281
+      ],
+      "terms_through_2P": 6,
+      "offset": -0.10344827586206896,
+      "max_abs_error_continuous": 1.545190769350998e-48,
+      "max_abs_error_discrete": 6.881368460725088e-16,
+      "max_abs_hurwitz_correction": 4.1772894596179015e-22,
+      "chebyshev_energy_direct": 1295.6630082141548,
+      "chebyshev_energy_transfer": 1295.6630082141548,
+      "scaled_energy_error": 3.1524072808909394e-17
+    },
+    {
+      "P": 776160,
+      "terms_in_window": [
+        794641,
+        850081,
+        868561,
+        1053361,
+        1127281,
+        1275121,
+        1422961,
+        1533841
+      ],
+      "terms_through_2P": 9,
+      "offset": 0.014084507042253521,
+      "max_abs_error_continuous": 2.086604385457799e-49,
+      "max_abs_error_discrete": 8.720805504487314e-16,
+      "max_abs_hurwitz_correction": 1.4430719403633274e-22,
+      "chebyshev_energy_direct": 42.306086734498756,
+      "chebyshev_energy_transfer": 42.30608673449876,
+      "scaled_energy_error": 2.176225004117809e-16
+    }
+  ],
+  "passed": true
+}
