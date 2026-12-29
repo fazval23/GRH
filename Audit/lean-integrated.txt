@@ -1,0 +1,18 @@
+New.IsPolar.nexus_integrated.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]
+  {α β C D : ℝ} {E : ℝ → ℝ} {r : ℂ → ℂ} (h : New.IsPolar E r) {a : ℝ} (ha : 0 < a) (hα : a < α) (hg : α < β)
+  (hr : ∀ (x : ℝ), a < x → 0 ≤ (r ↑x).re) (hE : ∀ᶠ (v : ℝ) in atTop, E v ≤ Real.exp ((a - 1) * v)) (F : ℝ → Ω → ℂ)
+  (K : ℝ → Ω → ℝ → ℂ) (hF : ∀ (P : ℝ), 2 < P → AEStronglyMeasurable (fun u => ‖F P u‖ ^ 2) ν)
+  (hK : ∀ (P : ℝ), 2 < P → ∀ᵐ (u : Ω) ∂ν, ∀ (v : ℝ), 0 < v → ‖K P u v‖ ≤ C * P ^ (α - 1 / 2) * Real.exp ((1 - α) * v))
+  (hID :
+    ∀ (P : ℝ),
+      2 < P →
+        ∀ᵐ (u : Ω) ∂ν,
+          IntegrableOn (fun v => ↑(E v) * K P u v) (Ioi 0) volume ∧
+            ‖F P u - ∫ (v : ℝ) in Ioi 0, ↑(E v) * K P u v‖ ≤ D * P ^ (α - 1 / 2))
+  (hmeas : AEStronglyMeasurable (fun P => (∫ (u : Ω), ‖F P u‖ ^ 2 ∂ν) * P ^ (-2 * β)) (volume.restrict (Ioi 2))) :
+  IntegrableOn (fun P => (∫ (u : Ω), ‖F P u‖ ^ 2 ∂ν) * P ^ (-2 * β)) (Ioi 2) volume
+'New.IsPolar.nexus_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS New.IsPolar.nexus_integrated | project declarations 22 | required [New.IsPolar.nexus_window_transfer,
+ New.nexus_window_bound,
+ New.IsPolar.nexus_transfer,
+ New.exists_Ioi_subset_integrableExpSet] | axioms [propext, Classical.choice, Quot.sound]

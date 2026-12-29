@@ -11,6 +11,7 @@ cd .build/grh
 lake exe cache get
 if [[ "$mode" == compact ]]; then
   lake env lean --tstack=400000 -o Compact.olean Compact.lean
+  LEAN_PATH="$PWD:${LEAN_PATH:-}" lake env lean --tstack=400000 "$root/Audit/Integrated.lean"
   exit 0
 fi
 mkdir -p Audit

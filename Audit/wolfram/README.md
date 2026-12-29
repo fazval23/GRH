@@ -1,6 +1,6 @@
 # Auditoría en Wolfram Language
 
-Los dos ficheros se evaluaron por separado mediante el conector de Wolfram. Las respuestas textuales del evaluador se conservan en los ficheros de sufijo `.out.txt`. Para ejecutarlos de nuevo desde este directorio en una sesión nueva, usar
+Los tres ficheros se evaluaron por separado mediante el conector de Wolfram. Las respuestas textuales del evaluador se conservan en los ficheros de sufijo `.out.txt`. Para ejecutarlos de nuevo desde este directorio en una sesión nueva, usar
 
 ```sh
 wolframscript -code 'Print[Get["identidades.wl"]]'

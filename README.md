@@ -12,7 +12,7 @@ La parte aritmética se toma de la [edición abreviada](https://github.com/lsern
 
 Lean 4.35.0 aceptó la compilación compacta el 29 de diciembre de 2026. El [registro de Lean](Audit/lean-compact.txt) muestra los tipos y los axiomas. Se comprobó `NexusZ.onLine (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine`. El argumento `A` es la desigualdad sobre el resto de primos, visible en la primera parte del registro. No se compiló localmente la demostración geométrica de `A`.
 
-El recorrido de la prueba condicional incluyó 224 declaraciones del proyecto. El de `New.IsPolar.nexus_window_transfer` incluyó 21. Las dos verificaciones registraron únicamente `propext`, `Classical.choice` y `Quot.sound`. El [control negativo](Audit/negative-controls.txt) confirma que el auditor rechaza una referencia prohibida ficticia, un axioma de prueba y la ausencia de una dependencia requerida. Se ejecuta con `bash scripts/test-audit.sh` en un proceso aislado.
+El recorrido de la prueba condicional incluyó 224 declaraciones del proyecto. El de `New.IsPolar.nexus_window_transfer` incluyó 21. El [registro del lema integrado](Audit/lean-integrated.txt) confirma que `New.IsPolar.nexus_integrated` da $\int_2^\infty \mathcal Q(P)P^{-2\beta}\,dP<\infty$ bajo las hipótesis de ventana y medibilidad, para $\beta>\alpha$. Su recorrido incluyó 22 declaraciones. Las tres verificaciones registraron únicamente `propext`, `Classical.choice` y `Quot.sound`. El [control negativo](Audit/negative-controls.txt) confirma que el auditor rechaza una referencia prohibida ficticia, un axioma de prueba y la ausencia de una dependencia requerida. Se ejecuta con `bash scripts/test-audit.sh` en un proceso aislado.
 
 ### Qué comprueba cada ejecución
 
