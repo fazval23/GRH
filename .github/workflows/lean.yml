@@ -1,4 +1,4 @@
-name: NEXUS-Z I
+name: NEXUS-Z II
 on:
   push:
     branches: [main]
@@ -11,8 +11,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: nexus-z-${{ github.ref }}
-  cancel-in-progress: true
+  group: nexus-z-ii-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -30,8 +30,10 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
       - name: Negative controls
-        run: bash scripts/test-audit.sh
-      - name: Check the analytic proof and its dependencies
+        run: |
+          bash scripts/test-audit.sh
+          bash scripts/test-mean-audit.sh
+      - name: Verify the accumulated mean and the discrete window
         run: bash scripts/check.sh compact
-      - name: Check the arithmetic input and the Dirichlet conclusion
+      - name: Compile the arithmetic input and verify the mean proof with it
         run: bash scripts/check.sh full

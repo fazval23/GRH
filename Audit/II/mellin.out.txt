@@ -1,0 +1,1 @@
+Out[1]= {{True, True, True, True, True, True, True, True, True, True, True, True}, {1, 1, False, 2^(-1 - 2*h)/h, 0, -(m*q), 0, m^2*q*Log[x/2], (2^(-1 - 2*r)*m^2*q)/r, (4*h*r)/(h + r)^2, False, {0, 1}}}

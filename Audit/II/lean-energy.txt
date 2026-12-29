@@ -1,0 +1,72 @@
+New.IsPolar.nexus_integrated.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]
+  {α β C D : ℝ} {E : ℝ → ℝ} {r : ℂ → ℂ} (h : New.IsPolar E r) {a : ℝ} (ha : 0 < a) (hα : a < α) (hg : α < β)
+  (hr : ∀ (x : ℝ), a < x → 0 ≤ (r ↑x).re) (hE : ∀ᶠ (v : ℝ) in atTop, E v ≤ Real.exp ((a - 1) * v)) (F : ℝ → Ω → ℂ)
+  (K : ℝ → Ω → ℝ → ℂ) (hF : ∀ (P : ℝ), 2 < P → AEStronglyMeasurable (fun u => ‖F P u‖ ^ 2) ν)
+  (hK : ∀ (P : ℝ), 2 < P → ∀ᵐ (u : Ω) ∂ν, ∀ (v : ℝ), 0 < v → ‖K P u v‖ ≤ C * P ^ (α - 1 / 2) * Real.exp ((1 - α) * v))
+  (hID :
+    ∀ (P : ℝ),
+      2 < P →
+        ∀ᵐ (u : Ω) ∂ν,
+          IntegrableOn (fun v => ↑(E v) * K P u v) (Ioi 0) volume ∧
+            ‖F P u - ∫ (v : ℝ) in Ioi 0, ↑(E v) * K P u v‖ ≤ D * P ^ (α - 1 / 2))
+  (hmeas : AEStronglyMeasurable (fun P => (∫ (u : Ω), ‖F P u‖ ^ 2 ∂ν) * P ^ (-2 * β)) (volume.restrict (Ioi 2))) :
+  IntegrableOn (fun P => (∫ (u : Ω), ‖F P u‖ ^ 2 ∂ν) * P ^ (-2 * β)) (Ioi 2) volume
+'New.IsPolar.nexus_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS New.IsPolar.nexus_integrated | project declarations 22 | required [New.IsPolar.nexus_window_transfer,
+ New.nexus_window_bound,
+ New.IsPolar.nexus_transfer,
+ New.exists_Ioi_subset_integrableExpSet] | axioms [propext, Classical.choice, Quot.sound]
+def NexusZ.ArithmeticBound : Prop :=
+∀ {Q : ℕ} [inst : NeZero Q],
+  18480 ∣ Q →
+    ∀ {d : ℕ} [inst_1 : Fact (Nat.Prime d)],
+      d ≡ Q / 2 - 1 [MOD Q] → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder d Q x ≤ x ^ (-1 / 2 + ε)
+NexusZ.mean_residue_zero {E : ℝ → ℝ} {r : ℂ → ℂ} (hp : New.IsPolar E r) {α : ℝ} (ha : 0 < α)
+  (hi : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) {ρ : ℂ}
+  (hρ : α < ρ.re) : r ρ = 0
+NexusZ.onLineMean (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine
+'NexusZ.onLineMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NexusZ.onLineMean | local shortcuts excluded | project declarations 240 | required [NexusZ.onLineMean,
+ NexusZ.rightOfHalfMean,
+ New.nexus_nonvanishing_mean,
+ New.nexus_select_mean,
+ New.exists_entireL_quadTwist_ne_zero,
+ New.isPolar_primeRemainder,
+ New.primeRemainder,
+ New.lambdaKResidueClass,
+ New.IsPolar.nexus_mass_only,
+ New.exists_Ioi_subset_integrableExpSet,
+ NexusZ.mean_residue_zero,
+ NexusZ.primitive_bound,
+ NexusZ.laplace_extension,
+ NexusZ.laplace_primitive,
+ NexusZ.log_energy_zero,
+ NexusZ.log_energy_finite,
+ NexusZ.log_energy_limit,
+ NexusZ.log_energy_bound,
+ NexusZ.radial_shift] | axioms [propext, Classical.choice, Quot.sound]
+PASS NexusZ.mean_residue_zero | local shortcuts excluded | project declarations 19 | required [NexusZ.laplace_primitive,
+ NexusZ.log_energy_limit] | axioms [propext, Classical.choice, Quot.sound]
+PASS NexusZ.discrete_green | project declarations 39 | required [NexusZ.detector,
+ New.primeRemainder_eq_sum_posPart,
+ NexusZ.LogWindow.integral_atom,
+ NexusZ.correction] | axioms [propext, Classical.choice, Quot.sound]
+PASS NexusZ.discrete_mellin_contradiction | project declarations 80 | required [NexusZ.discrete_green,
+ NexusZ.correction_le,
+ New.IsPolar.nexus_integrated,
+ NexusZ.projected_energy,
+ NexusZ.mellin_residue,
+ NexusZ.mellin_energy_diverges,
+ NexusZ.mellin_kernel_mass] | axioms [propext, Classical.choice, Quot.sound]
+NexusZ.accumulated_sum (d : ℕ) [Fact (Nat.Prime d)] (q : ℕ) [NeZero q] {t : ℝ} (ht : 0 ≤ t) :
+  NexusZ.primitive (fun v => New.primeRemainder d q (Real.exp v)) t =
+    ∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, New.lambdaKResidueClass d q n * (Real.exp t / ↑n - 1 - (t - Real.log ↑n)) -
+      ((Real.exp t * (t - 1) + 1) / ↑q.totient + (New.logDerivMean d q 1).re * (Real.exp t - 1))
+PASS NexusZ.accumulated_sum | project declarations 20 | required [NexusZ.primitive,
+ New.primeRemainder_eq_sum_posPart] | axioms [propext, Classical.choice, Quot.sound]
+NexusZ.mean_energy_le {E : ℝ → ℝ} (hm : Measurable E) {ρ : ℂ} {α : ℝ} (ha : 0 < α)
+  (hi : IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Ioi 0) volume) (hgap : α < ρ.re) :
+  ∫ (t : ℝ) in Ioi 0, ‖↑(NexusZ.primitive E t) * Complex.exp (-ρ * ↑t)‖ ^ 2 ≤
+    New.weightedMass E α ^ 2 / (2 * (ρ.re - α))
+PASS NexusZ.mean_energy_le | local shortcuts excluded | project declarations 8 | required [NexusZ.log_energy_finite,
+ NexusZ.primitive_bound] | axioms [propext, Classical.choice, Quot.sound]

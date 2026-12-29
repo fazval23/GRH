@@ -1,0 +1,4 @@
+PASS rejection | prohibited dependency New.grh
+PASS rejection | prohibited dependency New.IsPolar.nexus_transfer
+PASS rejection | unexpected axiom newAssumption
+PASS rejection | expected dependency absent NexusZ.log_energy_limit

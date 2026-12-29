@@ -7,11 +7,15 @@ case "$mode" in compact|conditional|full) ;; *) echo "Use compact, conditional o
 python3 scripts/prepare.py
 python3 scripts/compact.py
 sha256sum -c Audit/compact.sha256
+if [[ "$mode" != conditional ]]; then
+  python3 scripts/energy.py "$mode"
+  sha256sum -c "Audit/energy-$mode.sha256"
+fi
 cd .build/grh
 lake exe cache get
 if [[ "$mode" == compact ]]; then
   lake env lean --tstack=400000 -o Compact.olean Compact.lean
-  LEAN_PATH="$PWD:${LEAN_PATH:-}" lake env lean --tstack=400000 "$root/Audit/Integrated.lean"
+  LEAN_PATH="$PWD:${LEAN_PATH:-}" lake env lean --tstack=400000 -o Energy.olean Energy.lean
   exit 0
 fi
 mkdir -p Audit
@@ -23,4 +27,5 @@ lake env lean --tstack=400000 "$root/Audit/Conditional.lean"
 if [[ "$mode" == full ]]; then
     lake build +NexusZ.Full
     lake env lean --tstack=400000 "$root/Audit/Full.lean"
+    lake env lean --tstack=400000 -o EnergyFull.olean Energy.lean
 fi

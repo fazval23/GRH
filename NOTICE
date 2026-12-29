@@ -20,3 +20,8 @@ See ATTRIBUTION.md.
 NEXUS-Z I modifies portions of the analytic reduction and its test harness.
 The pinned upstream release is lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207.
 The source preparation script fetches its attribution statements into .build/grh.
+
+NEXUS-Z II, by Fernando Zavala Zuloaga and ChatGPT, adds the accumulated
+mean, the energy argument, the discrete window and associated checks.
+The original upstream attributions above are preserved. ATTRIBUTION.md
+and docs/upstream-references.md are copies from the pinned distribution.

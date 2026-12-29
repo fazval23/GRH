@@ -10,7 +10,7 @@
   "chebyshev_nodes_per_window": 12,
   "working_dps_integrals": 50,
   "discrete_sum": "float64, accumulated in clongdouble",
-  "note": "La corrección usa la zeta de Hurwitz a 50 dígitos, independiente de la suma directa. La prueba polinómica de SymPy detecta el término de manera exacta. La comparación de energía emplea los mismos 12 nodos en ambos lados.",
+  "note": "The correction uses the Hurwitz zeta function at 50 digits, independently of the direct sum. The SymPy polynomial test detects this term exactly. Both energy estimates use the same 12 nodes.",
   "tolerance": 2e-10,
   "symbolic": {
     "P": 406560,
