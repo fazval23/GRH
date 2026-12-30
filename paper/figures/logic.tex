@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small,align=center},
+ base/.style={rounded corners=2pt,draw=line,fill=white,minimum height=1.15cm,text width=5.65cm,inner sep=3pt},
+ result/.style={base,draw=sea,fill=mist},flow/.style={-{Stealth[length=2mm]},thick,draw=sea},
+ opt/.style={flow,dashed,draw=slate}]
+\node[base] (a) at (-3.35,0) {\textbf{Arithmetic input}\\ \(R(x)\le x^{a-1}\) eventually};
+\node[base] (b) at (3.35,0) {\textbf{Selected prime twist}\\ \(\re r(x)\ge0\) for real \(x>a\)};
+\node[result,text width=7cm] (m) at (0,-1.9) {\textbf{Finite weighted mass}\\ \(M_\alpha=\int_1^\infty |R(x)|x^{-\alpha}\dd x<\infty\)};
+\node[result] (p) at (-3.35,-3.75) {\textbf{Accumulated mean}\\ \(\Phi(s)=sH(s)\) by Fubini};
+\node[base] (q) at (3.35,-3.75) {\textbf{Discrete window}\\ Green identity with correction};
+\node[result] (x) at (-3.35,-5.6) {\textbf{Radial limit}\\ \(r(\rho)=0\) forces zero multiplicity};
+\node[base] (y) at (3.35,-5.6) {\textbf{Projected obstruction}\\ conditional on a pole identity};
+\draw[flow] (a.south) -- ([xshift=-2.2cm]m.north);
+\draw[flow] (b.south) -- ([xshift=2.2cm]m.north);
+\draw[flow] ([xshift=-2.2cm]m.south) -- (p.north);
+\draw[flow] ([xshift=2.2cm]m.south) -- (q.north);
+\draw[flow] (p) -- (x);
+\draw[opt] (q) -- (y);
+\end{tikzpicture}

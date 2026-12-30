@@ -1,0 +1,91 @@
+\section{From an upper bound to absolute mass}\label{sec:mass}
+Let \(a>0\). The crucial input beyond the order of magnitude of \(E\)
+is the sign of the real residues. Even a function such as
+\(E(v)=-1\) meets the upper bound below for every \(a>0\), but its
+weighted mass diverges when \(\alpha\le1\). Its transform is
+\(-1/(s-1)\), whose residue at \(1\) has exactly the excluded sign.
+
+\begin{theorem}[One-sided transfer]\label{thm:mass}
+Suppose that \(\mathcal P(E,r)\) holds, that \(E(v)\le e^{(a-1)v}\)
+for all sufficiently large \(v\), and that \(\re r(x)\ge0\) for every
+real \(x>a\). Then for every \(\alpha>a\),
+\begin{equation}\label{eq:mass}
+ M_\alpha=\int_0^\infty|E(v)|e^{(1-\alpha)v}\dd v<\infty.
+\end{equation}
+For the prime remainder this is
+\(\int_1^\infty |R(x)|x^{-\alpha}\dd x\).
+\end{theorem}
+
+\begin{proof}
+The growth assumption on bounded intervals and the eventual bound
+give \(K\ge1\) with \(E(v)e^v\le K e^{av}\) for all \(v>0\).
+Introduce the positive measure
+\[
+ \dd\mu(v)=\bigl(K e^{av}-E(v)e^v\bigr)\dd v,\qquad v>0.
+\]
+Its Laplace transform \(F(s)=\int_0^\infty e^{-sv}\dd\mu(v)\)
+converges far to the right. There it coincides with
+\[
+ \Psi(s)=\frac K{s-a}-\Phi(s).
+\]
+In particular \(\Psi\) continues \(F\) meromorphically and every
+candidate residue at a real \(x>a\) has nonpositive real part.
+
+Suppose the real abscissa of convergence \(\sigma_0\) exceeds \(a\).
+It is finite by construction. On \(\re s>\sigma_0\), uniqueness
+identifies \(F\) with the continuation after removal of any removable
+singularities. For real \(h>0\), \(hF(\sigma_0+h)\) is nonnegative.
+Its limit is \(-r(\sigma_0)\), so the sign assumption forces this limit
+to vanish. The singularity is therefore removable by \eqref{eq:res}.
+
+For completeness, analyticity at the real abscissa is impossible here.
+Choose \(x_0>\sigma_0\) so close that the Taylor disk of \(F\) at
+\(x_0\) reaches a real \(x_0-u<\sigma_0\), with \(u>0\).
+Differentiation under the integral at \(x_0\) is justified by
+exponential decay relative to any point between \(\sigma_0\) and \(x_0\).
+All terms in the following Taylor sum are nonnegative, so monotone
+convergence gives
+\[
+ \sum_{k\ge0}\frac{(-u)^k F^{(k)}(x_0)}{k!}
+ =\int_0^\infty e^{-x_0 v}\sum_{k\ge0}\frac{(uv)^k}{k!}\dd\mu(v)
+ =\int_0^\infty e^{-(x_0-u)v}\dd\mu(v)<\infty .
+\]
+This contradicts the definition of \(\sigma_0\). It is the
+positive-measure form of Landau's argument
+\cite[Chapter II, Theorem 5b]{widder}. Lean uses the local extension
+lemma in \up{src/Lib/Analytic/Landau.lean}{the upstream Landau module}.
+
+Consequently every \(\alpha>a\) lies in the convergence region,
+including when the abscissa is \(-\infty\). The identity
+\[
+ E(v)e^{(1-\alpha)v}\dd v
+ =K e^{(a-\alpha)v}\dd v-e^{-\alpha v}\dd\mu(v)
+\]
+expresses the signed measure as a difference of two finite positive
+measures. Its total variation is finite.
+\end{proof}
+
+\begin{corollary}[Mass and multiplicities for the same twist]\label{thm:select}
+Fix \(a>1/2\), \(\rho\in\C\), and assume that \(R_{Q,d}(x)\le x^{a-1}\)
+eventually for each admissible \(d\) at this level. Some such \(d\)
+satisfies \eqref{eq:mass} for every \(\alpha>a\), and
+\[
+ r(z)=\frac{m(z)}{\ph z(1-z)}
+ \quad(\re z>a,\ |\im z|\le|\im\rho|,\ z\ne1).
+\]
+\end{corollary}
+
+\begin{proof}
+Take the twist of Lemma~\ref{thm:twist} with \(T=|\im\rho|\).
+Proposition~\ref{thm:polar} gives the formula. For real \(a<x<1\)
+the denominator is positive and \(m(x)\) is a sum of nonnegative
+integers. At \(1\) the singularity is removable. Beyond \(1\) the
+Euler products have no zeros. Thus the sign needed in
+Theorem~\ref{thm:mass} holds on the entire real half-line. The
+assumed upper bound gives its growth hypothesis after \(x=e^v\).
+\end{proof}
+
+The order of the choices matters. We first fix the candidate height
+and the exponent \(a\), then choose one twist, and only then pass to
+large \(x\). Neither uniformity in the twist nor a zero-free region
+at unbounded height for a single twist is required.

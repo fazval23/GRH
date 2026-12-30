@@ -1,0 +1,76 @@
+{
+  "unit": "Physical lines including comments and blanks, excluding Mathlib and toolchains.",
+  "local_scope": "Current NEXUS-Z source and adaptations. Excludes generated copies and paper tools.",
+  "local": {
+    "proofs": {
+      "files": 18,
+      "lines": 1651
+    },
+    "lean_audits": {
+      "files": 7,
+      "lines": 195
+    },
+    "python_audits": {
+      "files": 3,
+      "lines": 496
+    },
+    "wolfram_audits": {
+      "files": 7,
+      "lines": 160
+    },
+    "build_scripts": {
+      "files": 7,
+      "lines": 257
+    }
+  },
+  "source": "lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207/grh",
+  "external_scope": "Module reachability, not declarations used. Includes the edited NexusZ.Input.",
+  "external": {
+    "conditional": {
+      "files": 17,
+      "lines": 6829
+    },
+    "arithmetic": {
+      "files": 795,
+      "lines": 475068
+    },
+    "shared": {
+      "files": 12,
+      "lines": 4983
+    },
+    "conditional_only": {
+      "files": 5,
+      "lines": 1846
+    },
+    "arithmetic_only": {
+      "files": 783,
+      "lines": 470085
+    },
+    "union": {
+      "files": 800,
+      "lines": 476914
+    },
+    "edited_input_in_union": {
+      "files": 1,
+      "lines": 237
+    }
+  },
+  "compact_scope": "External bodies only. Includes blanked imports and generated scope endings. Excludes wrappers. Alternative to modular conditional input, never added to the union.",
+  "compact_external": {
+    "blocks": 11,
+    "lines": 2673,
+    "by_module": {
+      "Lib.Speed": 77,
+      "Lib.Base": 17,
+      "Statements": 16,
+      "Lib.General.NumberTheory.ImaginaryQuadraticField": 46,
+      "Lib.Analytic.EntireLFunction": 209,
+      "Lib.Analytic.Landau": 212,
+      "New.Reduction.Zeros.PrimeError": 445,
+      "Lib.Analytic.ZeroSymmetry": 82,
+      "Lib.Analytic.PolyaVinogradov": 205,
+      "Lib.Analytic.DirichletTheta": 527,
+      "Lib.Analytic.QuadraticTwist": 837
+    }
+  }
+}

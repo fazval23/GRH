@@ -1,0 +1,48 @@
+NEXUS-Z | Wolfram Language replay | 2026-12-29
+
+Each unmodified script ran separately in the Wolfram Language evaluator
+with a 90-second limit. All seven returned one Out[1] result each.
+The evaluator reported no errors or warnings. All test predicates resolved.
+For each script, appending one LF to the returned text reproduced the
+corresponding .out.txt file byte for byte. Both hashes below use SHA-256.
+Paths are relative to the repository root.
+
+PASS  Audit/wolfram/discrete.wl
+  Zero residual. The correction is nonzero and satisfies the variation bound.
+  Script  4073ad75c85ff7fc89e550e3abf0ca8ad8042fa8c9e0d450a781310f63365218
+  Output  20ecb53a8a04992e607f53633a2e467b1bbc777a6f4e1179d69ea1179b96e83c
+
+PASS  Audit/wolfram/identities.wl
+  Eight zero residuals. Both searches for counterexamples returned False.
+  Script  02b0ce9cb6946ca65e8b8333715b787f86de7346a7ac56e9057a83956dbe44b7
+  Output  b1112fe144b6c2feb8d2e517a35ea5fb49cf297ea35b1b2e5fee4d89b87c9bf9
+
+PASS  Audit/wolfram/window.wl
+  All three continuous transfer discrepancies are below 10^-25.
+  Script  61cb6574becbbe6e0a8a20cd8f367782824d563f0fe17cdaccd5108f63581511
+  Output  20181d0d58b80042607888430ade8d4c37885dec24f0871a6fca30b1fd418891
+
+PASS  Audit/II/mean.wl
+  All nine symbolic tests returned True.
+  Script  7cccb0dcd0207b41e237cdf0b4bf7ec3f38d07086681527f3d0e7aeeb80bacef
+  Output  5f4446eb2b24a2521075b07860595e75dbd901b16a19cbd205be1af922aac0e8
+
+PASS  Audit/II/mean_numeric.wl
+  Both arithmetic and both Laplace comparisons passed. The energy and radial
+  checks also passed their respective thresholds of 10^-10 and 10^-12.
+  Script  c7058ff446e7115de43870eada958f5fa166b9505d2a007fde9011e848e17730
+  Output  af5e0376613a87c8b406a88c5913ff275b6c061e8e46319084024de8f6170ca6
+
+PASS  Audit/II/mellin.wl
+  All twelve symbolic tests returned True, including the Hermitian pairing.
+  Script  87d1c71d857fbd1ee263ae2d32aab65240d8e54a1bf379a4b9b40d2e9c214831
+  Output  4f91a3dac517841a9a721ca52cb88bfd25a9ac9a085b7a5c8cbc24cf017786a1
+
+PASS  Audit/II/packet.wl
+  Both twist checks passed. All four Mellin discrepancies are below 10^-32.
+  Script  29beb2b8c9719ea0fa3b00f3031d51c704896453ab04a9bc1fde0fcffda8f946
+  Output  cc7da71a48108c2ad5ba33e6dc9351f9ab91a2d9d0e3b149bd58c39777d08d2a
+
+The numerical checks use finite precision. Agreement with the archived
+results certifies reproducibility of these examples only. The synthetic
+poles are inputs to the models.

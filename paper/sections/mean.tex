@@ -1,0 +1,152 @@
+\section{The accumulated mean and its energy}\label{sec:mean}
+For \(t\ge0\) put
+\begin{equation}\label{eq:primitive}
+ A(t)=\int_0^t E(v)e^v\dd v .
+\end{equation}
+In the arithmetic application \(A(t)=\int_1^{e^t} R(x)\dd x\).
+We use the term \emph{accumulated mean} for this unnormalized
+integral. The letter \(A\) with a time argument denotes a function.
+The parameter called \code{A} in the Lean statement of
+Theorem~\ref{thm:main} is a proof of Hypothesis A.
+
+\subsection{Exact finite evaluation}
+
+\begin{proposition}[Accumulated prime powers]\label{thm:sum}
+For \(E(v)=R(e^v)\), \(P=e^t\) and \(t\ge0\),
+\begin{align}
+ A(t)={}&\sum_{1\le n\le P}\lambda(n)
+        \left(\frac Pn-1-\log\frac Pn\right)\notag\\
+ &-\frac{P(\log P-1)+1}{\ph}-c_{Q,d}(P-1).\label{eq:sum}
+\end{align}
+\end{proposition}
+\begin{proof}
+Only finitely many integers enter before \(P\). The contribution after
+the entry of \(n\) is
+\[
+ \int_n^P (1/n-1/x)\dd x=P/n-1-\log(P/n).
+\]
+Integrating the logarithm and the constant on \([1,P]\) gives the
+remaining terms. The contribution for \(n=P\) vanishes, so the
+endpoint convention does not affect the value.
+\end{proof}
+
+For example, the kernel \(y-1-\log y\) is nonnegative on \(y\ge1\)
+and vanishes to second order at entry. This elementary observation
+explains the smooth onset of each term. The negative centering terms in
+\eqref{eq:sum} still matter. Positivity of the atom gives no fixed
+sign for \(A(t)\).
+
+\subsection{The transform identity}
+
+\begin{lemma}[Primitive and Laplace transform]\label{thm:laplace}
+Let \(E\) be measurable with \(M_\alpha<\infty\) for some
+\(\alpha>0\). Then \(A\) is measurable and
+\begin{equation}\label{eq:growth}
+ |A(t)|\le M_\alpha e^{\alpha t}.
+\end{equation}
+The function \(H(s)=\int_0^\infty A(t)e^{-st}\dd t\) is holomorphic
+for \(\re s>\alpha\). There,
+\begin{equation}\label{eq:laplace}
+ sH(s)=\int_0^\infty E(v)e^{(1-s)v}\dd v.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the measurable indicator of \(0<v<t\) in \eqref{eq:primitive}.
+On this interval \(e^{\alpha v}\le e^{\alpha t}\), yielding
+\eqref{eq:growth} by integration. For \(\sigma=\re s>\alpha\), the
+absolute double integral needed for Fubini equals
+\[
+ \int_0^\infty |E(v)|e^v
+     \int_v^\infty e^{-\sigma t}\dd t\dd v
+  =\frac1\sigma\int_0^\infty |E(v)|e^{(1-\sigma)v}\dd v
+  \le \frac{M_\alpha}{\sigma}.
+\]
+Changing the order for the complex integral gives the inner integral
+\(e^{-sv}/s\), proving \eqref{eq:laplace}. For each compact subset
+of the half-plane, some \(\eta>0\) makes
+\(M_\alpha e^{-\eta t}\) an integrable majorant. The corresponding
+majorant for the derivative has one extra factor of \(t\).
+Lean establishes holomorphy via the Laplace transform of the positive
+and negative parts.
+\end{proof}
+
+For \(\mathcal P(E,r)\), the original transform is specified only for
+\(\re s>2\). It follows from \eqref{eq:laplace} that \(\Phi=sH\)
+on \(\re s>\max(2,\alpha)\). Uniqueness for meromorphic functions
+on the connected half-plane \(\re s>\alpha\) identifies their germs
+on a punctured neighborhood of every point there. This is the exact
+form needed for the radial limit, including when a value at the point
+itself has been assigned by convention.
+
+\subsection{An explicit energy budget}
+
+\begin{proposition}[Energy constant]\label{thm:constant}
+Under the hypotheses of Lemma~\ref{thm:laplace}, let
+\(\rho=\beta+i\gamma\) with \(\beta>\alpha\).
+Then \(f_\rho(t)=A(t)e^{-\rho t}\) belongs to \(L^2(0,\infty)\) and
+\begin{equation}\label{eq:energy}
+ \mathcal E_\rho=\int_0^\infty|f_\rho(t)|^2\dd t
+ \le \frac{M_\alpha^2}{2(\beta-\alpha)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Squaring \eqref{eq:growth} with the weight \(e^{-2\beta t}\)
+gives the integrable majorant \(M_\alpha^2e^{-2(\beta-\alpha)t}\).
+Its integral is the stated bound.
+\end{proof}
+
+The strict gap matters to this estimate. At \(\beta=\alpha\)
+the same majorant is constant. In the Dirichlet argument we can
+choose \(\alpha\) strictly between the upper-bound exponent \(a\)
+and the real part of a hypothetical zero.
+
+\begin{lemma}[Radial energy estimate]\label{thm:radial}
+For \(f\in L^2(0,\infty;\C)\) and \(h>0\),
+\begin{equation}\label{eq:young}
+ \left|h\int_0^\infty f(t)e^{-ht}\dd t\right|
+ \le\frac{\sqrt h}{2}\left(\int_0^\infty |f(t)|^2\dd t+\frac12\right).
+\end{equation}
+In particular the expression on the left tends to zero as \(h\downarrow0\).
+\end{lemma}
+\begin{proof}
+Apply \(2uv\le u^2+v^2\) with \(u=|f(t)|\) and
+\(v=\sqrt h\,e^{-ht}\). Multiply by \(\sqrt h/2\), integrate and use
+\(h\int_0^\infty e^{-2ht}\dd t=1/2\).
+\end{proof}
+
+The sharper homogeneous bound \(\sqrt{h/2}\,\|f\|_2\) follows
+from Cauchy--Schwarz. We display \eqref{eq:young} because it is the
+estimate used in the formal proof. Its decay suffices for the
+contradiction.
+
+\subsection{The residue contradiction}
+\begin{theorem}[Vanishing by the mean]\label{thm:zero}
+Suppose that \(\mathcal P(E,r)\) holds and \(M_\alpha<\infty\) for
+some \(\alpha>0\). If \(\re\rho>\alpha\), then \(r(\rho)=0\).
+\end{theorem}
+
+\begin{proof}
+Take \(s=\rho+h\) with \(h>0\). The ray tends to \(\rho\) in a
+punctured neighborhood. By Lemma~\ref{thm:laplace} and uniqueness
+of continuation we have for all sufficiently small \(h>0\)
+\begin{equation}\label{eq:ray}
+ h\Phi(\rho+h)=(\rho+h)\,h\int_0^\infty
+                           f_\rho(t)e^{-ht}\dd t .
+\end{equation}
+The right side tends to zero by Proposition~\ref{thm:constant}
+and Lemma~\ref{thm:radial}. The left side tends to \(r(\rho)\) by
+\eqref{eq:res}. Uniqueness of the limit proves the claim.
+\end{proof}
+
+\paragraph{What the energy argument adds.}
+A nonzero residue would force \(hH(\rho+h)\to r(\rho)/\rho\ne0\),
+incompatible with square integrability of the weighted mean.
+There is also a shorter argument. Absolute mass already implies that
+the defining integral for \(E\) is holomorphic on \(\re s>\alpha\).
+Thus analytic continuation alone rules out the pole. We chose the
+longer route to exhibit a finite detector, the scale of its energy,
+and the precise transform identity it needs. The energy calculation
+does not weaken Hypothesis A. The Lean proof invokes qualitative
+finiteness in \eqref{eq:ray}. The exact constant in
+\eqref{eq:energy} is a separate checked refinement.

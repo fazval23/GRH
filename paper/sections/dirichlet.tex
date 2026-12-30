@@ -1,0 +1,49 @@
+\section{Returning to Dirichlet characters}\label{sec:dirichlet}
+
+\begin{proposition}[Nonvanishing at the enlarged level]\label{thm:enlarged}
+Assume the upper bounds of Corollary~\ref{thm:select} for one level
+\(Q\) and exponent \(a>1/2\). For every character \(\psi\bmod Q\)
+and every \(\rho\ne1\) with \(\re\rho>a\), \(L(\rho,\psi)\ne0\).
+\end{proposition}
+\begin{proof}
+Choose \(a<\alpha<\re\rho\). Corollary~\ref{thm:select} supplies one
+twist for the candidate and finite mass at \(\alpha\). By
+Theorem~\ref{thm:zero} the residue vanishes. Thus
+\[
+ 0=\ph\rho(1-\rho)\,r(\rho)
+  =\sum_{\psi\bmod Q}\operatorname{ord}_\rho\mathcal L_\psi .
+\]
+Every summand is a nonnegative integer. Each must be zero, and the
+factor used to regularize a principal character is nonzero at \(\rho\).
+\end{proof}
+
+\begin{corollary}[Right half-plane]\label{thm:right}
+Under Hypothesis A, \(L(s,\chi)\ne0\) for each character modulo
+\(q\ge1\) and \(\re s>1/2\), excluding the principal pole at \(1\).
+\end{corollary}
+\begin{proof}
+At \(s=1\) use the classical nonvanishing theorem for nonprincipal
+characters. Otherwise put \(Q=18480q\), choose \(1/2<a<\re s\)
+and use \(\eps=a-1/2\) in Hypothesis A. The character induced by
+\(\chi\) at level \(Q\) has \(L\)-function
+\[
+ L(s,\chi^{(Q)})=L(s,\chi)
+    \prod_{\substack{p\mid Q\\p\nmid q}}(1-\chi(p)p^{-s}).
+\]
+The left side is nonzero by Proposition~\ref{thm:enlarged}. The
+product is finite. Hence \(L(s,\chi)\ne0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(s\) be a zero in the open strip. The reflection theorem for
+Dirichlet characters yields a zero at \(1-s\) for \(\chi^{-1}\),
+since the gamma factor has no zero in this region. The upstream
+\up{src/Lib/Analytic/ZeroSymmetry.lean}{symmetry lemma} covers
+imprimitive characters as well. Corollary~\ref{thm:right} applied to
+both zeros gives
+\(\re s\le1/2\) and \(1-\re s\le1/2\). They imply equality.
+\end{proof}
+
+For \(q=1\) the change of level starts with the zeta function.
+The proof uses only zeros strictly inside the strip. It makes no
+assertion about values assigned at a pole by a formal library.

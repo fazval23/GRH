@@ -1,0 +1,32 @@
+% Exact profiles of the projected model, in dimensionless units.
+\begin{tikzpicture}[x=.317cm,y=.254cm,font=\footnotesize]
+\begin{scope}
+\node[anchor=west,font=\small\bfseries,text=ink] at (-1.8,14.4) {Energy through scale \(2e^\ell\)};
+\foreach \y in {0,4,8,12}{
+ \draw[line] (0,\y)--(18,\y);
+ \node[anchor=east] at (0,\y){\(\y\)};}
+\draw[slate] (0,12.25)--(0,0)--(18,0);
+\foreach \x in {0,4,8,12}{\draw[slate] (1.5*\x,0)--++(0,-.25);
+\node[below] at (1.5*\x,-.25){\(\x\)};}
+\draw[sea,very thick] (0,0)--(18,12);
+\draw[ink,very thick,dashed] plot[domain=0:12,samples=60] ({1.5*\x},{4*pow(2,-.25)*(1-exp(-.25*\x))});
+\node[text=sea,anchor=east] at (14.5,11.0) {\(r=0\)};
+\node[text=ink,anchor=east] at (18,4.7) {\(r=1/8\)};
+\node at (9,-2.65){Log width \(\ell\)};
+\end{scope}
+\begin{scope}[xshift=7.8cm]
+\node[anchor=west,font=\small\bfseries,text=ink] at (-2.2,14.4) {Radial test at \(h=2^{-j}\)};
+\foreach \y/\lab in {0/0,3/0.25,6/0.5,9/0.75,12/1}{
+ \draw[line] (0,\y)--(18,\y);
+ \node[anchor=east] at (0,\y){\(\lab\)};}
+\draw[slate] (0,12.25)--(0,0)--(18,0);
+\foreach \x in {0,4,8,12}{\draw[slate] (1.5*\x,0)--++(0,-.25);
+\node[below] at (1.5*\x,-.25){\(\x\)};}
+\draw[sea,very thick] plot[domain=0:12,samples=60] ({1.5*\x},{12*pow(2,-pow(2,-\x))});
+\draw[ink,very thick,dashed] plot[domain=0:12,samples=60]
+ ({1.5*\x},{12*pow(2,-pow(2,-\x)-.125)/(1+pow(2,\x)/8)});
+\node[text=sea,anchor=east] at (17,10.4) {\(r=0\)};
+\node[text=ink,anchor=east] at (17,2.1) {\(r=1/8\)};
+\node at (9,-2.65){Step \(j\)};
+\end{scope}
+\end{tikzpicture}

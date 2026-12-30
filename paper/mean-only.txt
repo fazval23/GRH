@@ -1,0 +1,41 @@
+MeanOnly.lean  f68f2c6c005c95aa4658eeefa282fdb088f525da690d4568ed84c9a3e85cbf37
+support and header    2722
+definitions             16
+proof modules          577
+audit                   61
+total                 3376
+def NexusZ.ArithmeticBound : Prop :=
+∀ {Q : ℕ} [inst : NeZero Q],
+  18480 ∣ Q →
+    ∀ {d : ℕ} [inst_1 : Fact (Nat.Prime d)],
+      d ≡ Q / 2 - 1 [MOD Q] → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder d Q x ≤ x ^ (-1 / 2 + ε)
+NexusZ.mean_residue_zero {E : ℝ → ℝ} {r : ℂ → ℂ} (hp : New.IsPolar E r) {α : ℝ} (ha : 0 < α)
+  (hi : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) {ρ : ℂ}
+  (hρ : α < ρ.re) : r ρ = 0
+NexusZ.onLineMean (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine
+'NexusZ.onLineMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NexusZ.onLineMean | local shortcuts excluded | project declarations 240 | required [NexusZ.onLineMean,
+ NexusZ.rightOfHalfMean,
+ New.nexus_nonvanishing_mean,
+ New.nexus_select_mean,
+ New.exists_entireL_quadTwist_ne_zero,
+ New.isPolar_primeRemainder,
+ New.primeRemainder,
+ New.lambdaKResidueClass,
+ New.IsPolar.nexus_mass_only,
+ New.exists_Ioi_subset_integrableExpSet,
+ NexusZ.mean_residue_zero,
+ NexusZ.primitive_bound,
+ NexusZ.laplace_extension,
+ NexusZ.laplace_primitive,
+ NexusZ.log_energy_zero,
+ NexusZ.log_energy_finite,
+ NexusZ.log_energy_limit,
+ NexusZ.log_energy_bound,
+ NexusZ.radial_shift] | axioms [propext, Classical.choice, Quot.sound]
+PASS NexusZ.mean_residue_zero | local shortcuts excluded | project declarations 19 | required [NexusZ.laplace_primitive,
+ NexusZ.log_energy_limit] | axioms [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose MeanOnly
+replaying MeanOnly
+Exit status 0 (module replay over its imports)

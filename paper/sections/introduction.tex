@@ -1,0 +1,124 @@
+\thispagestyle{empty}
+\noindent{\color{sea}\rule{\linewidth}{1.4pt}}\par
+\vspace{.55em}
+\noindent{\sffamily\bfseries\color{sea} NEXUS-Z\quad / \quad RESEARCH PAPER}
+\hfill{\sffamily\small\color{slate}29 DECEMBER 2026}\par
+\vspace{1.6em}
+{\raggedright\color{ink}\fontsize{23}{27}\selectfont\bfseries
+NEXUS-Z: An Energy-Based Reduction of the Generalized Riemann Hypothesis via Accumulated Prime Remainders\par}
+\vspace{1.3em}
+\noindent{\large Fernando Zavala Zuloaga\quad\textcolor{sea}{\textbullet}\quad ChatGPT}\par
+\vspace{1.8em}
+\noindent\named{Abstract}\par\smallskip
+\noindent
+We give a conditional reduction of the generalized Riemann hypothesis
+for Dirichlet \(L\)-functions to a one-sided estimate for a twisted
+prime-power remainder. For each hypothetical zero, a single prime
+twist removes the twisted multiplicities at the candidate and along a
+real half-line. A positive Laplace transform then turns the one-sided
+estimate into finite weighted absolute mass. We integrate the remainder
+once. The accumulated function has an explicit finite sum, a computable
+energy bound and a transform whose residue at a nonzero point differs
+from the original residue by a factor \(1/\rho\). Finite energy forces
+that residue to vanish. We also derive the exact correction for a discrete
+window and identify the extra hypothesis needed by its projected Mellin
+argument. The accompanying Lean proof checks the implication with the
+arithmetic estimate as an explicit argument. We identify its proposed
+source in the readable edition of Alp\"oge's development and distinguish
+the formal proof from finite checks in Python and Wolfram Language.
+
+\vspace{1.5em}
+\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\vspace{.5em}\hspace{.75em}\begin{minipage}{.945\linewidth}
+\named{The checked implication}\par\smallskip
+\(\displaystyle
+\left[\Rqd(x)\le x^{-1/2+\eps}\ \text{eventually for all admissible }Q,d,\eps\right]
+\)\par\smallskip
+\(\displaystyle\qquad\Longrightarrow\quad
+\left[L(\rho,\chi)=0,\quad 0<\re\rho<1
+\quad\Longrightarrow\quad \re\rho=\tfrac12\right].\)\par\smallskip
+{\small The arithmetic estimate remains a hypothesis of
+\repo{NexusZ/MeanDirichlet.lean}{\code{NexusZ.onLineMean}}.}
+\end{minipage}\par\vspace{.5em}}}
+\vfill
+\noindent{\small\textbf{Keywords}\quad Dirichlet characters, prime powers, Mellin transform,
+one-sided bounds, Lean.}\par\medskip
+\noindent{\small\textbf{Companion repository}\quad
+\href{https://github.com/fazval23/GRH}{github.com/fazval23/GRH}\hfill
+\hyperref[sec:map]{Lean concordance, p.~\pageref*{sec:map}}}
+\clearpage
+\section{The reduction}\label{sec:intro}
+A one-sided inequality for a signed prime sum leaves its negative
+excursions uncontrolled. Why should it tell us anything about an
+oscillatory zero? The answer uses two facts about residues.
+On the real axis the sign controls the abscissa of convergence of a
+positive transform. Off the real axis a twist keeps the multiplicities
+we want to detect from cancelling. Integrating the original signal once
+then gives a scalar function on which to test the surviving residue.
+
+\subsection{The arithmetic hypothesis}
+
+Throughout, \(Q\) is a positive multiple of \(18480\), \(d\) is a prime
+congruent to \(Q/2-1\bmod Q\), and \(\ph=\ph(Q)\) is Euler's totient.
+Write \(\chi_d(n)=(\frac nd)\) for the Legendre symbol. With the von
+Mangoldt function \(\Lambda\), define
+\begin{align}
+ \lambda(n)&=\Lambda(n)\ind_{n\equiv1\bmod Q}(1-\chi_d(n)),&
+ b(n)&=\ph\lambda(n)-1,\label{eq:weights}\\
+ \Rqd(x)&=\sum_{1\le n\le x}\lambda(n)(1/n-1/x)
+           -\frac{\log x}{\ph}-c_{Q,d},\qquad x\ge1.\label{eq:R}
+\end{align}
+The constant is specified by \eqref{eq:center} below. Prime powers,
+including those divisible by \(d\), are retained. We suppress the
+indices of \(R\) when a pair has been fixed.
+
+\medskip\noindent\named{Hypothesis A \enspace (one-sided arithmetic estimate).}
+For every such \(Q,d\) and every \(\eps>0\) there exists a real
+\(X=X(Q,d,\eps)\) such that
+\begin{equation}\label{eq:A}
+ \Rqd(x)\le x^{-1/2+\eps}\qquad(x\ge X).
+\end{equation}
+No absolute value occurs on the left. The scale \(X\) need not be uniform.
+
+\begin{theorem}[Conditional Dirichlet GRH]\label{thm:main}
+Assume Hypothesis A. For every integer \(q\ge1\) and every Dirichlet
+character \(\chi\) modulo \(q\), each zero \(\rho\) of \(L(s,\chi)\)
+with \(0<\re\rho<1\) satisfies \(\re\rho=1/2\).
+\end{theorem}
+
+The theorem includes imprimitive characters and modulus one. The
+formal target is \code{DirichletLZerosOnLine}. The proof in
+Section~\ref{sec:dirichlet} uses the mean argument in
+Section~\ref{sec:mean}. The separate window argument in
+Section~\ref{sec:windows} explains why we chose this particular mean.
+
+\subsection{Origins and scope}
+The arithmetic objects, the prime-twist selection and the real-axis
+argument come from the readable Lean edition of the development
+attributed to Levent Alp\"oge with Claude \cite{alpo,readable}.
+That edition credits Claude for its Lean text and documentation.
+Our files adapt portions of the selection, abscissa, change of
+level and reflection proofs. We isolate an intermediate mass estimate
+and route the remaining implication through the accumulated function.
+The contribution is a decomposition of an existing argument and an
+explicit formal check of that route. We make no priority claim for the
+analytic criterion. Suzuki's work on signed weighted prime sums
+\cite{suzuki} provides related context. Classical background on
+Dirichlet characters and zero symmetry is in
+\cite[Chapters 9, 10 and 15]{mv}.
+
+\begin{figure}[ht]
+\centering
+\input{figures/logic}
+\caption{The checked mean argument follows the left branch. The
+dashed step needs a projected transform identity. A prime \(d\) may
+depend on the candidate \(\rho\).}\label{fig:logic}
+\end{figure}
+
+The distinction between a conditional proof and a supplied hypothesis
+matters here. The implication can be checked using only analytic
+excerpts, local Lean code and Mathlib. Connecting it to an arithmetic
+construction requires a substantially larger collection of files.
+Section~\ref{sec:verify} gives both counts and the criterion for
+recognizing a successful full check. Appendix~\ref{sec:map}
+links every numbered result to its Lean declarations.

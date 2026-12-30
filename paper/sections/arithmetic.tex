@@ -1,0 +1,138 @@
+\section{The arithmetic input and the poles}\label{sec:arithmetic}
+
+\subsection{Normalizing the remainder}
+Put \(\mathcal L_\psi(s)=L(s,\psi)\) for a nonprincipal character.
+For the principal character take the holomorphic extension of
+\((s-1)L(s,\psi)\) at \(1\). Define
+\begin{align}
+ G(s)&=\frac{1}{\ph}\left[
+ \sum_{\psi\bmod Q}\left(
+ \frac{\mathcal L'_{\psi\chi_d}}{\mathcal L_{\psi\chi_d}}(s)-
+ \frac{\mathcal L'_{\psi}}{\mathcal L_{\psi}}(s)\right)-1\right],
+ &c_{Q,d}&=\re G(1).\label{eq:center}
+\end{align}
+The final \(-1\) is outside the character sum. Each twist is
+nonprincipal. Indeed, an integer congruent to \(1\bmod Q\) can be
+chosen to be a quadratic nonresidue modulo \(d\) by the Chinese
+remainder theorem. The conditions on \(d\) give \((d,Q)=1\).
+Conjugation permutes the characters, so \(G(1)\) is real.
+
+For \(\re s>1\), orthogonality and the absolutely convergent Euler
+products give
+\begin{align}
+ D(s)&=\sum_{n\ge1}\frac{\lambda(n)}{n^s}
+ =\frac1\ph\sum_{\psi\bmod Q}
+ \left(-\frac{L'}L(s,\psi)+\frac{L'}L(s,\psi\chi_d)\right)\notag\\
+ &=G(s)+\frac1\ph+\frac1{\ph(s-1)}.\label{eq:D}
+\end{align}
+Thus if \(a_0\) is the constant Laurent coefficient of \(D\) at \(1\),
+then \(c_{Q,d}=a_0-1/\ph\). The shift by \(1/\ph\) compensates for
+the smoothing factor \(1/s\). Changing this constant adds a simple pole
+at \(1\) to the transform of the remainder.
+
+\subsection{The polar representation}
+
+For a measurable real function \(E\), write \(\mathcal P(E,r)\) for
+the following statement, called \code{New.IsPolar} in Lean. There
+are a constant \(C\) and a meromorphic function \(\Phi\) on \(\C\)
+such that \(|E(v)|\le C e^v\) for \(v\ge0\),
+\begin{align}
+ \Phi(s)&=\int_0^\infty E(v)e^{(1-s)v}\dd v &&(\re s>2),\label{eq:polar}\\
+ \lim_{s\to z,\ s\ne z}(s-z)\Phi(s)&=r(z) &&(\re z>0).\label{eq:res}
+\end{align}
+In particular, poles in the right half-plane are at most simple.
+The definition fixes the value of the punctured limit even when the
+singularity is removable.
+
+\begin{proposition}[Prime-remainder transform, upstream]\label{thm:polar}
+Let \(E(v)=R(e^v)\). Then \(\mathcal P(E,r)\) holds. Write
+\(m(z)\) and \(m_d(z)\) for the sums over \(\psi\bmod Q\) of the
+orders at \(z\) of \(\mathcal L_{\psi}\) and
+\(\mathcal L_{\psi\chi_d}\), respectively. For \(\re z>0\), \(z\ne1\),
+\begin{equation}\label{eq:mult}
+ r(z)=\frac{m(z)-m_d(z)}{\ph z(1-z)},\qquad r(1)=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give the calculation behind the upstream
+\up{src/New/Reduction/Zeros/PrimeError.lean}{prime-remainder lemma}.
+Local measurability follows from the finite sum on bounded intervals.
+The bound \(\lambda(n)\le 2\log n\) gives the required growth.
+For \(\re s>2\), change variables \(x=e^v\). Absolute convergence
+permits integration of the terms separately. The atom at \(n\) yields
+\[
+ \int_n^\infty(1/n-1/x)x^{-s}\dd x
+ =n^{-s}\left(\frac1{s-1}-\frac1s\right)=\frac{n^{-s}}{s(s-1)}.
+\]
+Using \eqref{eq:D} for the resulting series gives
+\begin{align}
+ \Phi(s)&=\frac{D(s)}{s(s-1)}
+  -\frac{1}{\ph(s-1)^2}-\frac{c_{Q,d}}{s-1}
+  =\frac{G(s)/s-c_{Q,d}}{s-1}.\label{eq:Phi}
+\end{align}
+The right side supplies the continuation and the numerator vanishes
+at \(1\). A zero of order \(k\) contributes \(k/(s-z)\) to a
+logarithmic derivative up to a holomorphic term. Inserting the two
+signs from \eqref{eq:center} gives \eqref{eq:mult}.
+\end{proof}
+
+\subsection{A single twist for two purposes}
+
+\begin{lemma}[Prime-twist selection, upstream]\label{thm:twist}
+For \(a>1/2\) and \(T\ge0\), there is an admissible prime \(d\) such
+that \(\mathcal L_{\psi\chi_d}(s)\ne0\) for every character modulo \(Q\)
+and all \(s\) satisfying \(\re s\ge a\), \(|\im s|\le T\).
+\end{lemma}
+
+\begin{proof}
+Apply \up{src/Lib/Analytic/QuadraticTwist.lean}{the quadratic-twist
+selection lemma} of \cite{readable}. Its hypotheses concern the residue
+class. For \(d_0=Q/2-1\) we have \(Q=2(d_0+1)\), \(d_0\) odd and
+\(d_0\equiv7\bmod 8\) since \(16\mid Q\). Hence \(d_0\) is a unit
+modulo \(Q\) and the entire class meets both requirements.
+\end{proof}
+
+The imported existence result contains the analytic work. Its proof
+counts primes whose twists have a zero in the prescribed region,
+using theta series and the P\'olya--Vinogradov inequality. The
+upstream discussion relates this to real character mean values
+\cite{jutila,hb}. We use only the stated existence conclusion.
+Choosing \(T=|\im\rho|\) ensures both that \(m_d(\rho)=0\) and that
+\(m_d(x)=0\) at every real \(x>a\). A twist that worked only at the
+candidate would leave a gap in the real-axis argument.
+
+\subsection{Where Hypothesis A enters the larger development}\label{sec:origin}
+The following account traces the source of \eqref{eq:A}. It describes
+the arithmetic modules of \cite{readable} separately from the conditional
+proof. For admissible data with integer scale \(x\), an auxiliary scale
+\(x_1\), \(B=\log b_{\rm aux}\), and \(m_{\rm aux}\) lifts, the upstream
+\up{src/New/Reduction/MainInequality.lean}{geometric inequality} has
+the form
+\[
+ m_{\rm aux}\,\mathrm{totalRemainder}\le f\,a_{\rm aux} B^5 .
+\]
+Here the auxiliary variables belong to the data of that inequality.
+In particular \(a_{\rm aux}\) is unrelated to the exponent \(a\).
+The comparison of the two sets of places costs one additional factor
+of \(B\). After division the arithmetic estimate reads
+\begin{equation}\label{eq:scales}
+ R_{Q,d}(x)\le \frac{\ph B^6}{m_{\rm aux}}
+       +|R_{Q,d}(x_1)|+B|R_{1,d}(x_1)|.
+\end{equation}
+Here \(R_{1,d}\) uses the same definition at level one. See
+\up{src/New/Reduction/OneSidedBound.lean}{the proof of the one-sided bound}
+for the admissibility conditions and construction.
+
+For \(0<\delta<1/100\) the scale selection gives
+\(B\le 2x^\delta\), \(m_{\rm aux}\ge\sqrt x\) and
+\(\log x_1\ge x^{\delta/12}\). A prime number theorem estimate at the
+larger scale bounds each absolute remainder there by \(x^{-2}\).
+Thus \eqref{eq:scales} gives at most
+\((64\ph+3)x^{-1/2+6\delta}\) for all sufficiently large integers.
+For real \(y\ge2\), the upstream floor comparison costs \(26/y\).
+Taking \(7\delta\le\eps\) leaves \(y^\delta\) to absorb all fixed
+constants. This explains the exponent in \eqref{eq:A} and why the
+argument supplies only an upper bound. The construction of admissible
+data and the geometric inequality are substantial external inputs.
+The implication proved here begins at \eqref{eq:A}.

@@ -1,0 +1,146 @@
+\clearpage
+\section{What Lean checks}\label{sec:verify}
+
+\subsection{The conclusion and the arithmetic argument}
+The formal statements in \cite{nexus} use Lean 4.35.0 and the Mathlib
+revision in \cite{lean,mathlib}. The following is the type printed by
+the compact verification.
+\begin{center}
+\colorbox{mist}{\parbox{.97\linewidth}{\smallskip\centering
+\code{NexusZ.onLineMean (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine}
+\par\smallskip}}
+\end{center}
+An axiom audit alone cannot show that the one-sided estimate has been
+proved. It is an explicit argument of this function. The check of
+\code{onLineMean} finds only \code{propext}, \code{Classical.choice}
+and \code{Quot.sound} as axioms. The separate traversal follows
+constants in types and proof terms within the project and the selected
+upstream modules. It records 240 declarations, including the target,
+in the compact build.
+
+The \repo{Audit/Energy.lean}{mean auditor} requires the twist selection,
+polar representation, real-abscissa argument, Laplace identity,
+continuation and radial energy limit. It rejects the upstream
+\code{New.grh}, the final prime-remainder criterion and the complete
+\code{New.IsPolar.landau} theorem. It also rejects the earlier local
+route through \code{New.IsPolar.nexus_transfer} and
+\code{NexusZ.onLine}. In contrast, local lemmas about continuation and
+the real abscissa are deliberately retained. The
+\repo{Audit/II/negative-controls.txt}{negative controls} test a forbidden
+upstream name, a forbidden local dependency, a new axiom and a missing
+required dependency. This check concerns the specified declarations
+and axioms. It cannot decide whether two differently named propositions
+are mathematically equivalent.
+
+\paragraph{What the full build must supply.}
+The \repo{scripts/prepare.py}{preparation script} extracts the
+arithmetic portion of the one-sided bound, removes the import of the
+upstream criterion and stops before the main theorem.
+The \repo{Audit/EnergyFull.lean}{full adapter}
+\code{NexusZ.dirichletMean} passes the upstream estimate to
+\code{onLineMean}. Its audit additionally requires
+\code{New.eventually_primeRemainder_le_rpow} and
+\code{New.star_inequality}. The certificate reported here covers the
+conditional implication. A successful full check must separately record
+\code{PASS NexusZ.dirichletMean} for the relevant revision. The
+\href{https://github.com/fazval23/GRH/actions/runs/52640303971}{workflow
+for the source snapshot} distinguishes these stages. We do not infer a
+full certificate from the existence of the adapter.
+
+\subsection{Source counts and the smaller verification}
+All counts below use physical lines, including blanks and comments.
+They exclude Mathlib, build caches, generated duplicate files and the
+paper's own tooling. Local sources include adaptations with upstream
+attribution. The source of an argument, the author of a file and the
+number of declarations used in a term are different questions.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Local project source & Files & Lines\\
+\midrule
+Lean development and adaptations & 18 & 1,651\\
+Lean audits and adapters & 7 & 195\\
+Python checks & 3 & 496\\
+Wolfram Language checks & 7 & 160\\
+Build and preparation scripts & 7 & 257\\
+\midrule
+Total & 42 & 2,759\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The external count comes from imports reachable in the prepared
+readable edition. It includes a shortened 237-line arithmetic input.
+The first two rows below overlap. The union subtracts that overlap once.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Auxiliary Lean sources from the readable edition & Files & Lines\\
+\midrule
+Conditional support, modular form & 17 & 6,829\\
+Arithmetic input and its imports & 795 & 475,068\\
+Shared by both sets & 12 & 4,983\\
+Arithmetic sources additional to conditional support & 783 & 470,085\\
+\midrule
+Distinct auxiliary sources in the union & 800 & 476,914\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+These 476,914 lines belong to the selected distribution and include
+adaptations from other libraries. They cannot be attributed individually
+to Alp\"oge. The compact conditional build retains 2,673 lines of
+external bodies in eleven excerpts. This count excludes the wrapping
+sections and headers. It is an alternative representation of the
+analytic support, so it is never added to the union.
+
+\paragraph{Mean-only compilation.}
+The two generated compact files contain \(3{,}172+1{,}451=4{,}623\)
+lines. The smaller build has 3,376 lines, comprising 2,722 lines of
+support and headers, 16 lines containing two definitions and their
+scopes, 577 lines for six proof modules with wrappers, and 61 lines of
+auditing. This removes 1,247 generated lines (26.97\%) by omitting the
+earlier proof, the discrete window branch and separate quantitative
+refinements. The new file imports Mathlib directly. It retains the
+conditional theorem and its 240-declaration audit. The complete sources
+remain available for the other results, including
+Propositions~\ref{thm:sum} and~\ref{thm:constant}. This reduction has
+no effect on the size of the geometric argument.
+
+\subsection{Reproduction and attribution}
+Run the following from the repository root. The first command prepares
+and verifies the two compact files. The next two commands rebuild the
+inventory and the table of declarations. The last commands compile the
+reduced entry point and resolve the names used in the appendix.
+\begin{small}
+\begin{verbatim}
+bash scripts/check.sh compact
+python3 paper/tools/count_lines.py
+python3 paper/tools/concordance.py
+python3 paper/tools/mean_only.py
+cd .build/grh
+lake env lean --tstack=400000 -o MeanOnly.olean MeanOnly.lean
+LEAN_PATH="$PWD" lake env lean PaperNames.lean
+\end{verbatim}
+\end{small}
+To test the arithmetic adapter, use \code{bash scripts/check.sh full}
+from the root. The two compact input hashes are checked before the
+mean-only extraction. The companion directory includes both Lean logs, the inventory,
+the Wolfram replay and the \LaTeX{} sources. The command
+\code{leanchecker MeanOnly} also replayed the reduced module over
+its imports.
+
+Fernando Zavala Zuloaga set the research direction and the restriction
+on permissible auxiliary results. ChatGPT assisted with derivations,
+formalization, audits and exposition. The upstream edition identifies
+Anthropic, PBC as its copyright holder. The repository preserves the
+\repo{NOTICE}{notice}, \repo{LICENSE}{license},
+\repo{ATTRIBUTION.md}{declaration-level attribution},
+\repo{docs/mathlib-authors.md}{Mathlib author index} and
+\repo{docs/upstream-references.md}{upstream bibliography}.
+The latter records the original verification status of its entries.
+The selected references here indicate the sources used for this paper.

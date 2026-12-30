@@ -1,0 +1,25 @@
+\clearpage
+\section{Theorem-to-Lean concordance}\label{sec:map}
+Each linked declaration opens the exact source line at the pinned
+revision. Files are in \path{NexusZ/} unless marked U (upstream) or
+named Integrated (\path{Audit/Integrated.lean}). A row may combine a
+general lemma with its specialization. Upstream results are used at
+our admissible parameters. The table covers all numbered statements.
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Result & Lean declaration & File stem\\
+\midrule
+\tableinput sections/rows.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent\textbf{Statement types.}
+Hypothesis A is \repo{NexusZ/Conditional.lean}{\code{NexusZ.ArithmeticBound}}.
+The definition of the Dirichlet target appears in \up{src/Statements.lean}{\code{Statements.lean}}.
+The polar hypothesis is \up{src/Lib/Analytic/EntireLFunction.lean}{\code{New.IsPolar}}.
+The arithmetic estimates traced in Section~\ref{sec:origin} belong to
+the separate input and are outside this conditional table.

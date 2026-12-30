@@ -1,0 +1,180 @@
+NexusZ.onLineMean (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine
+New.integral_primeRemainder {d : ℕ} [Fact (Nat.Prime d)] {q : ℕ} [NeZero q] (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}
+  (hs : 2 < s.re) :
+  ∫ (v : ℝ) in Set.Ioi 0, ↑(New.primeRemainder d q (Real.exp v)) * Complex.exp ((1 - s) * ↑v) =
+    (New.logDerivMean d q s / s - ↑(New.logDerivMean d q 1).re) / (s - 1)
+New.isPolar_primeRemainder {d : ℕ} [Fact (Nat.Prime d)] {q : ℕ} [NeZero q] (hd : d % 8 = 7) (h_cop : q.Coprime d) :
+  New.IsPolar (fun v => New.primeRemainder d q (Real.exp v)) fun s =>
+    (∑ ψ, (↑(analyticOrderNatAt (New.entireL ψ) s) - ↑(analyticOrderNatAt (New.entireL (New.quadTwist ψ d)) s))) /
+        ↑q.totient /
+      (s * (1 - s))
+New.exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N} (hβ : 1 / 2 < β) (ha : IsUnit a)
+  (h_class : ∀ (d : Nat.Primes), ↑↑d = a → ↑d % 8 = 7 ∧ N.Coprime ↑d) :
+  ∃ d, ↑↑d = a ∧ ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ), β ≤ s.re → |s.im| ≤ H → New.entireL (New.quadTwist ξ ↑d) s ≠ 0
+New.IsPolar.nexus_mass_only {E : ℝ → ℝ} {r : ℂ → ℂ} (h : New.IsPolar E r) {β : ℝ} (hβ : 0 < β)
+  (hr : ∀ (x : ℝ), β < x → 0 ≤ (r ↑x).re) (hE_le : ∀ᶠ (v : ℝ) in Filter.atTop, E v ≤ Real.exp ((β - 1) * v)) (α : ℝ) :
+  β < α → MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume
+New.exists_Ioi_subset_integrableExpSet {μ : MeasureTheory.Measure ℝ} {X : ℝ → ℝ} (hX : Measurable X)
+  (hX_nonpos : ∀ (y : ℝ), X y ≤ 0) {a : ℝ} (ha : Set.Ioi a ⊆ interior (ProbabilityTheory.integrableExpSet X μ))
+  {Ψ : ℂ → ℂ} (hΨ : MeromorphicAt Ψ ↑a)
+  (hΨ_eq : ∀ (x : ℝ), a < x → Ψ =ᶠ[nhdsWithin ↑x {↑x}ᶜ] ProbabilityTheory.complexMGF X μ) {c : ℂ} (hc : c.re ≤ 0)
+  (hΨ_res : Filter.Tendsto (fun z => (z - ↑a) * Ψ z) (nhdsWithin ↑a {↑a}ᶜ) (nhds c)) :
+  ∃ b < a, Set.Ioi b ⊆ ProbabilityTheory.integrableExpSet X μ
+New.nexus_select_mean {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ} (hd₀_mod : d₀ % 8 = 7) (hd₀_cop : d₀.Coprime q₀)
+  {β : ℝ} (hβ : 1 / 2 < β)
+  (h_bound :
+    ∀ (d : Nat.Primes), ↑d ≡ d₀ [MOD q₀] → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder (↑d) q₀ x ≤ x ^ (β - 1))
+  (ρ : ℂ) :
+  ∃ d r,
+    ↑d ≡ d₀ [MOD q₀] ∧
+      New.IsPolar (fun v => New.primeRemainder (↑d) q₀ (Real.exp v)) r ∧
+        (∀ (s : ℂ),
+            β < s.re →
+              |s.im| ≤ |ρ.im| → r s = ↑(∑ χ, analyticOrderNatAt (New.entireL χ) s) / ↑q₀.totient / (s * (1 - s))) ∧
+          ∀ (α : ℝ),
+            β < α →
+              MeasureTheory.IntegrableOn (fun v => New.primeRemainder (↑d) q₀ (Real.exp v) * Real.exp ((1 - α) * v))
+                (Set.Ioi 0) MeasureTheory.volume
+NexusZ.accumulated_sum (d : ℕ) [Fact (Nat.Prime d)] (q : ℕ) [NeZero q] {t : ℝ} (ht : 0 ≤ t) :
+  NexusZ.primitive (fun v => New.primeRemainder d q (Real.exp v)) t =
+    ∑ n ∈ Finset.Icc 1 ⌊Real.exp t⌋₊, New.lambdaKResidueClass d q n * (Real.exp t / ↑n - 1 - (t - Real.log ↑n)) -
+      ((Real.exp t * (t - 1) + 1) / ↑q.totient + (New.logDerivMean d q 1).re * (Real.exp t - 1))
+NexusZ.measurable_primitive {E : ℝ → ℝ} (hm : Measurable E) : Measurable (NexusZ.primitive E)
+NexusZ.primitive_bound {E : ℝ → ℝ} {α : ℝ} (ha : 0 < α)
+  (hi : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) (t : ℝ) :
+  |NexusZ.primitive E t| ≤ New.weightedMass E α * Real.exp (α * t)
+NexusZ.laplace_primitive {E : ℝ → ℝ} {s : ℂ} {α : ℝ} (hm : Measurable E) (ha : 0 < α) (hs : α < s.re)
+  (hi : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) :
+  ∫ (v : ℝ) in Set.Ioi 0, ↑(E v) * Complex.exp ((1 - s) * ↑v) =
+    s * ∫ (t : ℝ) in Set.Ioi 0, ↑(NexusZ.primitive E t) * Complex.exp (-s * ↑t)
+NexusZ.laplace_extension {A : ℝ → ℝ} {α M : ℝ} (hA : Measurable A)
+  (hb : ∀ (t : ℝ), 0 < t → |A t| ≤ M * Real.exp (α * t)) :
+  ∃ H, ∀ (s : ℂ), α < s.re → AnalyticAt ℂ H s ∧ H s = ∫ (t : ℝ) in Set.Ioi 0, ↑(A t) * Complex.exp (-s * ↑t)
+NexusZ.log_energy_finite {A : ℝ → ℝ} {ρ : ℂ} {α M : ℝ} (hA : Measurable A) (ha : α < ρ.re)
+  (hbound : ∀ (t : ℝ), 0 < t → |A t| ≤ M * Real.exp (α * t)) :
+  MeasureTheory.IntegrableOn (fun t => ‖↑(A t) * Complex.exp (-ρ * ↑t)‖ ^ 2) (Set.Ioi 0) MeasureTheory.volume
+NexusZ.mean_energy_le {E : ℝ → ℝ} (hm : Measurable E) {ρ : ℂ} {α : ℝ} (ha : 0 < α)
+  (hi : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume)
+  (hgap : α < ρ.re) :
+  ∫ (t : ℝ) in Set.Ioi 0, ‖↑(NexusZ.primitive E t) * Complex.exp (-ρ * ↑t)‖ ^ 2 ≤
+    New.weightedMass E α ^ 2 / (2 * (ρ.re - α))
+NexusZ.log_energy_bound {f : ℝ → ℂ}
+  (hE : MeasureTheory.IntegrableOn (fun t => ‖f t‖ ^ 2) (Set.Ioi 0) MeasureTheory.volume) {h : ℝ} (hh : 0 < h) :
+  ‖↑h * ∫ (t : ℝ) in Set.Ioi 0, f t * Complex.exp (-↑h * ↑t)‖ ≤ √h / 2 * ((∫ (t : ℝ) in Set.Ioi 0, ‖f t‖ ^ 2) + 1 / 2)
+NexusZ.log_energy_limit {f : ℝ → ℂ}
+  (hE : MeasureTheory.IntegrableOn (fun t => ‖f t‖ ^ 2) (Set.Ioi 0) MeasureTheory.volume) :
+  Filter.Tendsto (fun h => ↑h * ∫ (t : ℝ) in Set.Ioi 0, f t * Complex.exp (-↑h * ↑t)) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds 0)
+NexusZ.mean_residue_zero {E : ℝ → ℝ} {r : ℂ → ℂ} (hp : New.IsPolar E r) {α : ℝ} (ha : 0 < α)
+  (hi : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) {ρ : ℂ}
+  (hρ : α < ρ.re) : r ρ = 0
+NexusZ.radial_shift (ρ : ℂ) : Filter.Tendsto (fun h => ρ + ↑h) (nhdsWithin 0 (Set.Ioi 0)) (nhdsWithin ρ {ρ}ᶜ)
+NexusZ.log_energy_zero {A : ℝ → ℝ} {ρ : ℂ} {α M : ℝ} (hA : Measurable A) (ha : α < ρ.re)
+  (hbound : ∀ (t : ℝ), 0 < t → |A t| ≤ M * Real.exp (α * t)) :
+  Filter.Tendsto (fun h => ↑h * ∫ (t : ℝ) in Set.Ioi 0, ↑(A t) * Complex.exp (-(ρ + ↑h) * ↑t))
+    (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+New.eventuallyEq_of_eq_far_right {f g : ℂ → ℂ} {a b : ℝ} (hf : MeromorphicOn f {z | a < z.re})
+  (hg : MeromorphicOn g {z | a < z.re}) (hfg : ∀ (z : ℂ), b < z.re → f z = g z) {ρ : ℂ} (hρ : a < ρ.re) :
+  f =ᶠ[nhdsWithin ρ {ρ}ᶜ] g
+New.nexus_nonvanishing_mean {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ} (hd₀_mod : d₀ % 8 = 7)
+  (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 < β)
+  (h_bound :
+    ∀ (d : Nat.Primes), ↑d ≡ d₀ [MOD q₀] → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder (↑d) q₀ x ≤ x ^ (β - 1))
+  (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β < ρ.re) : DirichletCharacter.LFunction ψ ρ ≠ 0
+NexusZ.rightOfHalfMean (A : NexusZ.ArithmeticBound) : DirichletLNonvanishingRightOfHalf
+NexusZ.LogWindow.integral_atom {N : ℕ} {h G L : ℝ → ℂ} (hw : NexusZ.LogWindow N h G L) {n : ℕ} (hn : 1 ≤ n) :
+  ∫ (v : ℝ) in Set.Ioi 0, NexusZ.LogWindow.atom n v * L v = h (Real.log ↑n)
+NexusZ.discrete_green (d : ℕ) [Fact (Nat.Prime d)] (q : ℕ) [NeZero q] {N : ℕ} {h G L : ℝ → ℂ}
+  (hw : NexusZ.LogWindow N h G L) :
+  MeasureTheory.IntegrableOn (fun v => ↑(New.primeRemainder d q (Real.exp v)) * NexusZ.kernel q L v) (Set.Ioi 0)
+      MeasureTheory.volume ∧
+    NexusZ.detector d q N h - ∫ (v : ℝ) in Set.Ioi 0, ↑(New.primeRemainder d q (Real.exp v)) * NexusZ.kernel q L v =
+      NexusZ.correction N h
+NexusZ.correction_le {N : ℕ} {h G L : ℝ → ℂ} (hw : NexusZ.LogWindow N h G L) :
+  ‖NexusZ.correction N h‖ ≤ ∫ (v : ℝ) in Set.Ioi 0, Real.exp (-v) * ‖G v‖
+New.nexus_window_bound.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure ν] {α P C D : ℝ} (hP : 0 < P) {E : ℝ → ℝ}
+  (hE : MeasureTheory.IntegrableOn (fun v => E v * Real.exp ((1 - α) * v)) (Set.Ioi 0) MeasureTheory.volume) (F : Ω → ℂ)
+  (K : Ω → ℝ → ℂ) (hF : MeasureTheory.AEStronglyMeasurable (fun u => ‖F u‖ ^ 2) ν)
+  (hK : ∀ᵐ (u : Ω) ∂ν, ∀ (v : ℝ), 0 < v → ‖K u v‖ ≤ C * P ^ (α - 1 / 2) * Real.exp ((1 - α) * v))
+  (hID :
+    ∀ᵐ (u : Ω) ∂ν,
+      MeasureTheory.IntegrableOn (fun v => ↑(E v) * K u v) (Set.Ioi 0) MeasureTheory.volume ∧
+        ‖F u - ∫ (v : ℝ) in Set.Ioi 0, ↑(E v) * K u v‖ ≤ D * P ^ (α - 1 / 2)) :
+  MeasureTheory.Integrable (fun u => ‖F u‖ ^ 2) ν ∧
+    ∫ (u : Ω), ‖F u‖ ^ 2 ∂ν ≤ (C * New.weightedMass E α + D) ^ 2 * P ^ (2 * α - 1)
+New.IsPolar.nexus_window_transfer.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure ν] {α P C D : ℝ} (hP : 0 < P) {E : ℝ → ℝ} {r : ℂ → ℂ} (h : New.IsPolar E r)
+  {a : ℝ} (ha : 0 < a) (hα : a < α) (hr : ∀ (x : ℝ), a < x → 0 ≤ (r ↑x).re)
+  (hE : ∀ᶠ (v : ℝ) in Filter.atTop, E v ≤ Real.exp ((a - 1) * v)) (F : Ω → ℂ) (K : Ω → ℝ → ℂ)
+  (hF : MeasureTheory.AEStronglyMeasurable (fun u => ‖F u‖ ^ 2) ν)
+  (hK : ∀ᵐ (u : Ω) ∂ν, ∀ (v : ℝ), 0 < v → ‖K u v‖ ≤ C * P ^ (α - 1 / 2) * Real.exp ((1 - α) * v))
+  (hID :
+    ∀ᵐ (u : Ω) ∂ν,
+      MeasureTheory.IntegrableOn (fun v => ↑(E v) * K u v) (Set.Ioi 0) MeasureTheory.volume ∧
+        ‖F u - ∫ (v : ℝ) in Set.Ioi 0, ↑(E v) * K u v‖ ≤ D * P ^ (α - 1 / 2)) :
+  MeasureTheory.Integrable (fun u => ‖F u‖ ^ 2) ν ∧
+    ∫ (u : Ω), ‖F u‖ ^ 2 ∂ν ≤ (C * New.weightedMass E α + D) ^ 2 * P ^ (2 * α - 1)
+New.IsPolar.nexus_integrated.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure ν] {α β C D : ℝ} {E : ℝ → ℝ} {r : ℂ → ℂ} (h : New.IsPolar E r) {a : ℝ}
+  (ha : 0 < a) (hα : a < α) (hg : α < β) (hr : ∀ (x : ℝ), a < x → 0 ≤ (r ↑x).re)
+  (hE : ∀ᶠ (v : ℝ) in Filter.atTop, E v ≤ Real.exp ((a - 1) * v)) (F : ℝ → Ω → ℂ) (K : ℝ → Ω → ℝ → ℂ)
+  (hF : ∀ (P : ℝ), 2 < P → MeasureTheory.AEStronglyMeasurable (fun u => ‖F P u‖ ^ 2) ν)
+  (hK : ∀ (P : ℝ), 2 < P → ∀ᵐ (u : Ω) ∂ν, ∀ (v : ℝ), 0 < v → ‖K P u v‖ ≤ C * P ^ (α - 1 / 2) * Real.exp ((1 - α) * v))
+  (hID :
+    ∀ (P : ℝ),
+      2 < P →
+        ∀ᵐ (u : Ω) ∂ν,
+          MeasureTheory.IntegrableOn (fun v => ↑(E v) * K P u v) (Set.Ioi 0) MeasureTheory.volume ∧
+            ‖F P u - ∫ (v : ℝ) in Set.Ioi 0, ↑(E v) * K P u v‖ ≤ D * P ^ (α - 1 / 2))
+  (hmeas :
+    MeasureTheory.AEStronglyMeasurable (fun P => (∫ (u : Ω), ‖F P u‖ ^ 2 ∂ν) * P ^ (-2 * β))
+      (MeasureTheory.volume.restrict (Set.Ioi 2))) :
+  MeasureTheory.IntegrableOn (fun P => (∫ (u : Ω), ‖F P u‖ ^ 2 ∂ν) * P ^ (-2 * β)) (Set.Ioi 2) MeasureTheory.volume
+NexusZ.projected_energy.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure ν] {V : Ω → ℂ} {F : ℝ → Ω → ℂ} {B : ℝ} (ρ : ℂ) (hv : ∀ᵐ (u : Ω) ∂ν, ‖V u‖ ≤ B)
+  (hi : ∀ (P : ℝ), 2 < P → MeasureTheory.Integrable (fun u => ‖F P u‖ ^ 2) ν)
+  (hmeas :
+    MeasureTheory.AEStronglyMeasurable (fun P => ‖NexusZ.normalized ν ρ V F P‖ ^ 2)
+      (MeasureTheory.volume.restrict (Set.Ioi 2)))
+  (he :
+    MeasureTheory.IntegrableOn (fun P => (∫ (u : Ω), ‖F P u‖ ^ 2 ∂ν) * P ^ (-2 * ρ.re)) (Set.Ioi 2)
+      MeasureTheory.volume) :
+  MeasureTheory.IntegrableOn (fun P => ‖NexusZ.normalized ν ρ V F P‖ ^ 2) (Set.Ioi 2) MeasureTheory.volume
+NexusZ.mellin_kernel_mass {h : ℝ} (hh : 0 < h) : h * ∫ (P : ℝ) in Set.Ioi 2, P ^ (-1 - 2 * h) = 2 ^ (-2 * h) / 2
+NexusZ.mellin_residue {f A W J : ℝ → ℂ} {r w c : ℂ}
+  (hID : ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0), NexusZ.mellinTail f h = A h * W h - J h)
+  (hA : Filter.Tendsto (fun h => ↑h * A h) (nhdsWithin 0 (Set.Ioi 0)) (nhds r))
+  (hW : Filter.Tendsto W (nhdsWithin 0 (Set.Ioi 0)) (nhds w))
+  (hJ : Filter.Tendsto J (nhdsWithin 0 (Set.Ioi 0)) (nhds c)) :
+  Filter.Tendsto (fun h => ↑h * NexusZ.mellinTail f h) (nhdsWithin 0 (Set.Ioi 0)) (nhds (r * w))
+NexusZ.mellin_energy_diverges {f : ℝ → ℂ} {r : ℂ} (hr : r ≠ 0)
+  (hpole : Filter.Tendsto (fun h => ↑h * NexusZ.mellinTail f h) (nhdsWithin 0 (Set.Ioi 0)) (nhds r)) :
+  ¬MeasureTheory.IntegrableOn (fun P => ‖f P‖ ^ 2) (Set.Ioi 2) MeasureTheory.volume
+NexusZ.discrete_mellin_contradiction.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (ν : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure ν] (d : ℕ) [Fact (Nat.Prime d)] (q : ℕ) [NeZero q] (N : ℝ → ℕ)
+  (H G L : ℝ → Ω → ℝ → ℂ) {a α C D B : ℝ} {ρ : ℂ} {r : ℂ → ℂ}
+  (hp : New.IsPolar (fun v => New.primeRemainder d q (Real.exp v)) r) (ha : 0 < a) (haα : a < α) (hgap : α < ρ.re)
+  (hr : ∀ (x : ℝ), a < x → 0 ≤ (r ↑x).re)
+  (hE : ∀ᶠ (v : ℝ) in Filter.atTop, New.primeRemainder d q (Real.exp v) ≤ Real.exp ((a - 1) * v))
+  (hw : ∀ (P : ℝ), 2 < P → ∀ᵐ (u : Ω) ∂ν, NexusZ.LogWindow (N P) (H P u) (G P u) (L P u))
+  (hk :
+    ∀ (P : ℝ),
+      2 < P →
+        ∀ᵐ (u : Ω) ∂ν, ∀ (v : ℝ), 0 < v → ‖NexusZ.kernel q (L P u) v‖ ≤ C * P ^ (α - 1 / 2) * Real.exp ((1 - α) * v))
+  (hv : ∀ (P : ℝ), 2 < P → ∀ᵐ (u : Ω) ∂ν, ∫ (v : ℝ) in Set.Ioi 0, Real.exp (-v) * ‖G P u v‖ ≤ D * P ^ (α - 1 / 2))
+  (hf : ∀ (P : ℝ), 2 < P → MeasureTheory.AEStronglyMeasurable (fun u => ‖NexusZ.signal d q N H P u‖ ^ 2) ν)
+  (he :
+    MeasureTheory.AEStronglyMeasurable (fun P => (∫ (u : Ω), ‖NexusZ.signal d q N H P u‖ ^ 2 ∂ν) * P ^ (-2 * ρ.re))
+      (MeasureTheory.volume.restrict (Set.Ioi 2)))
+  (V : Ω → ℂ) (hb : ∀ᵐ (u : Ω) ∂ν, ‖V u‖ ≤ B)
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun P => ‖NexusZ.normalized ν ρ V (NexusZ.signal d q N H) P‖ ^ 2)
+      (MeasureTheory.volume.restrict (Set.Ioi 2)))
+  {A W J : ℝ → ℂ} {b w c : ℂ}
+  (hID :
+    ∀ᶠ (h : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      NexusZ.mellinTail (NexusZ.normalized ν ρ V (NexusZ.signal d q N H)) h = A h * W h - J h)
+  (hA : Filter.Tendsto (fun h => ↑h * A h) (nhdsWithin 0 (Set.Ioi 0)) (nhds b))
+  (hW : Filter.Tendsto W (nhdsWithin 0 (Set.Ioi 0)) (nhds w))
+  (hJ : Filter.Tendsto J (nhdsWithin 0 (Set.Ioi 0)) (nhds c)) (hb0 : b ≠ 0) (hw0 : w ≠ 0) : False

@@ -2,7 +2,7 @@
 
 **Authors of NEXUS-Z: Fernando Zavala Zuloaga and ChatGPT**
 
-[Proof in English](docs/mean.md) · [Lean verification](Audit/II/lean-energy.txt) · [Independent checks](Audit/II/README.md) · [Sources and authors](SOURCES.md)
+[Paper PDF](paper/NEXUS-Z.pdf) · [LaTeX and verification guide](paper/README.md) · [Proof in English](docs/mean.md) · [Lean verification](Audit/II/lean-energy.txt) · [Independent checks](Audit/II/README.md) · [Sources and authors](SOURCES.md)
 
 The central result is a **conditional reduction**. A one-sided estimate for a twisted prime remainder implies that every zero of a Dirichlet L-function in the open critical strip has real part one half. The proof uses auxiliary arithmetic from the pinned readable edition of the work of Levent Alpöge with Claude. It excludes the upstream main theorem and its final nonvanishing criterion.
 
@@ -32,6 +32,12 @@ The Laplace transform of the accumulated mean is the Mellin transform of the rem
 | [Arithmetic adapter](Audit/EnergyFull.lean) | The full build is configured to supply the one-sided estimate from its geometric proof. The local certificate covers the conditional theorem. A successful full run must also report `PASS NexusZ.dirichletMean`. See [Actions](https://github.com/fazval23/GRH/actions/workflows/lean.yml) for the status of each revision. |
 
 The conditional check traced 240 project declarations for `NexusZ.onLineMean`. Only `propext`, `Classical.choice` and `Quot.sound` were found. The [negative controls](Audit/II/negative-controls.txt) exercise the exclusions on isolated fixtures. The project makes no claim of an independent arithmetic proof.
+
+## Paper and source counts
+
+The [18-page paper](paper/NEXUS-Z.pdf) links 15 numbered results to 33 Lean declarations. Appendix B lists eight additional upstream declarations behind the arithmetic input. The [mean-only build](paper/README.md#run-the-smaller-proof-independently) checks the conditional implication in 3,376 generated lines, down from 4,623 for the two compact files. The full project retains the window proof and quantitative refinements.
+
+The [source inventory](paper/inventory.json) distinguishes 1,651 lines of local Lean development and 195 lines of Lean auditing from 476,914 distinct auxiliary lines in the pinned readable edition, including 475,068 reachable from the arithmetic input. Counts include blanks and comments and exclude Mathlib. The external files include adaptations and cannot be attributed to an individual author by line count.
 
 ## Reproduce the checks
 
