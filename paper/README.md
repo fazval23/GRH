@@ -2,6 +2,12 @@
 
 **Fernando Zavala Zuloaga and ChatGPT**
 
+## Technical review draft · 31 December 2026
+
+[NEXUS-Z-Technical.pdf](technical/NEXUS-Z-Technical.pdf) · [Source and reproduction guide](technical/README.md) · [LaTeX](technical/main.tex) · [New numerical tests](technical/check_kernel.py)
+
+The first page states the question for review. The second page offers three reading routes. The draft traces the comparison of determinants and the simultaneous twist selection to their Lean sources, gives a sharp bound for the accumulated energy and works out the projected Mellin identity for one concrete window. The sharp estimate, the criterion using the positive part and the concrete projection are paper proofs. The existing Lean results are unchanged.
+
 ## Reader’s edition · 30 December 2026
 
 [NEXUS-Z-v2.pdf](v2/NEXUS-Z-v2.pdf) · [LaTeX source](v2/main.tex) · [Worked examples in Python](v2/check_examples.py) · [Selected Lean log lines](v2/lean-ci-excerpt.txt)

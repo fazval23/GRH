@@ -1,0 +1,138 @@
+\section{The sharp energy bound and the endpoint}\label{sec:kernel}
+
+The denominator in \eqref{eq:energy} tends to zero as
+\(\beta\downarrow\alpha\). The estimate used there takes a pointwise
+supremum before integrating in \(t\). If we keep the entry time of
+each contribution, the resulting operator has a finite norm even
+at equality. We give the calculation for complex data. The arithmetic
+application takes \(E\) real. This section is an analytic supplement
+to the Lean development. We claim no novelty for the convolution
+inequality.
+
+\begin{extension}\label{ext:kernel}
+Let \(0<\alpha\le\beta\), let \(E\) be measurable on the positive
+half-line, and suppose \(M_\alpha<\infty\) as in \eqref{eq:mass}.
+With \(A\) as in \eqref{eq:primitive}, set
+\(g_b(v)=E(v)e^{(1-b)v}\) for \(v>0\) and zero elsewhere. Then for
+every \(\rho=\beta+i\gamma\),
+\begin{align}
+ \mathcal E_\rho
+ &=\frac{1}{2\beta}\int_0^\infty\!\!\int_0^\infty
+    g_\beta(u)\overline{g_\beta(v)}
+       e^{-\beta|u-v|}\dd u\dd v,\label{eq:gram}\\
+ \mathcal E_\rho&\le \frac{M_\beta^2}{2\beta}
+             \le\frac{M_\alpha^2}{2\beta}.\label{eq:sharp}
+\end{align}
+For fixed \(\alpha,\beta\) in this range the constant \(1/(2\beta)\)
+in the bound by \(M_\alpha^2\) is optimal over the class of measurable
+data with finite \(M_\alpha\).
+\end{extension}
+
+\begin{proof}
+Let \(k_\beta(t)=\ind_{t\ge0}e^{-\beta t}\). Extending the accumulated
+signal by zero to \(t<0\) gives
+\[
+ e^{-\rho t}A(t)=e^{-i\gamma t}(k_\beta*g_\beta)(t).
+\]
+The phase has modulus one, and \(M_\beta=\|g_\beta\|_1\le M_\alpha\).
+Young's convolution inequality already gives \eqref{eq:sharp} since
+\(\|k_\beta\|_2^2=1/(2\beta)\). For an exact calculation take two
+entry times \(u,v>0\). The overlap of the corresponding kernels is
+\[
+ \int_{\max(u,v)}^\infty e^{-\beta(t-u)}e^{-\beta(t-v)}\dd t
+   =\frac{e^{-\beta(2\max(u,v)-u-v)}}{2\beta}
+   =\frac{e^{-\beta|u-v|}}{2\beta}.
+\]
+Tonelli applied with absolute values bounds the triple integral by
+\(M_\beta^2/(2\beta)\). Fubini now permits expansion of the square
+for complex data, giving \eqref{eq:gram}. This also proves the inequality
+directly. For a nonzero density the first inequality is strict. Its
+absolute majorant assigns no mass to the diagonal \(u=v\) and the kernel
+is strictly smaller off that diagonal.
+
+To prove sharpness take \(g_\alpha(v)=\lambda e^{-\lambda v}\)
+on \(v>0\), with \(\lambda>\alpha\). Then \(M_\alpha=1\) and
+\(E(v)=\lambda e^{(\alpha-1-\lambda)v}\). Thus
+\[
+ A(t)=\frac{\lambda}{\lambda-\alpha}
+          \left(1-e^{-(\lambda-\alpha)t}\right).
+\]
+Write \(c=\lambda-\alpha\). Expanding the square gives
+\begin{align}
+ \mathcal E_\rho
+ &=\frac{\lambda^2}{c^2}
+   \left(\frac1{2\beta}-\frac{2}{2\beta+c}+
+         \frac1{2\beta+2c}\right)\notag\\
+ &=\frac{\lambda^2}
+    {2\beta(\lambda+\beta-\alpha)(\lambda+2\beta-\alpha)}
+ \ \longrightarrow\ \frac1{2\beta}
+       \quad(\lambda\to\infty).\label{eq:sharp-test}
+\end{align}
+These examples concentrate at the initial time. The limiting constant
+therefore cannot be decreased for the stated class.
+\end{proof}
+
+\subsection{Which endpoint is available?}\label{sec:edge}
+
+There are three distinct exponents. The upper bound uses \(a\).
+The mass uses \(\alpha\). The proposed zero has real part \(\beta\).
+The transfer theorem gives \(M_\alpha<\infty\) for every
+\(\alpha>a\). When \(\beta>a\) we can use that conclusion directly
+at \(\alpha=\beta\) in \eqref{eq:sharp}. No claim about \(M_a\)
+follows. In particular, this estimate is compatible with a pole
+on the line \(\re s=a\).
+
+Here is the radial argument if the only given information is
+\(M_\beta<\infty\) together with \(\mathcal P(E,r)\). For
+\(\re s>\beta\), Lemma~\ref{thm:laplace} at \(\alpha=\beta\)
+gives the unique continuation of \(\Phi\) as \(sH(s)\) in that
+open half-plane. The point \(\rho\) itself is on the boundary.
+For small \(h>0\) there is equality along the ray inside the open
+half-plane. Indeed, the meromorphic germ at \(\rho\) has a representative
+holomorphic on a punctured disk. On the right half of that disk
+the representative agrees with \(sH(s)\) by continuation. Thus
+\[
+ \left|hH(\rho+h)\right|
+ \le \sqrt{h/2}\,\mathcal E_\rho^{1/2}
+ \le \frac{M_\beta}{2}\sqrt{\frac h\beta}.
+\]
+The punctured limit \eqref{eq:res} again gives \(r(\rho)=0\).
+This reasoning needs no open disk of convergence centered at \(\rho\).
+
+In fact the mass supplies a stronger estimate directly on that ray.
+The exact transform identity gives
+\begin{equation}\label{eq:direct-rate}
+ |h\Phi(\rho+h)|
+   =h\left|\int_0^\infty g_\beta(v)e^{-(h+i\gamma)v}\dd v\right|
+   \le hM_\beta .
+\end{equation}
+The integral even has a finite limit by dominated convergence. For
+\(\rho\ne0\), divide by \(|\rho+h|\) to bound \(|hH(\rho+h)|\).
+The linear rate uses the full \(L^1\) information. The square-root
+estimate can instead be applied whenever an independent argument
+supplies finite energy and the requisite transform identity. The
+current arithmetic argument supplies mass first.
+
+\subsection{Failure on the other side of the endpoint}
+For \(0<\beta<\alpha\) choose \(\beta<b<\alpha\) and take
+\(E(v)=e^{(b-1)v}\). Then \(M_\alpha=1/(\alpha-b)\) while
+\(A(t)=(e^{bt}-1)/b\). The rescaled function grows exponentially
+and its energy diverges. Hence even an arbitrarily small reversal of
+the weak inequality \(\beta\ge\alpha\) prevents a general estimate.
+The sharpness family and this counterexample range over analytic
+test signals. Neither asserts extremality among prime remainders.
+
+\paragraph{A check in the original scale.}
+Substituting \(x=e^u\), \(y=e^v\) and \(P=e^t\) in \eqref{eq:gram}
+gives a second useful form of the identity,
+\[
+ \int_1^\infty\left|\int_1^P R(x)\dd x\right|^2
+      \frac{\dd P}{P^{1+2\beta}}
+ =\frac1{2\beta}\iint_{[1,\infty)^2}
+       \frac{R(x)\overline{R(y)}}{\max(x,y)^{2\beta}}\dd x\dd y .
+\]
+The denominator comes from integrating over \(P\ge\max(x,y)\).
+Using \(\max(x,y)^2\ge xy\) recovers \eqref{eq:sharp} without
+passing through a pointwise estimate of the primitive. The right
+side is independent of the imaginary part of the candidate. The
+oscillatory phase matters again when taking the radial average.

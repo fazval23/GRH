@@ -1,0 +1,95 @@
+% NEXUS-Z.  Compile with "make" in this directory.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=447pt,textheight=663pt,headheight=23pt,headsep=13pt,footskip=29pt,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage{booktabs,array,graphicx,xcolor,tikz,fancyhdr,titlesec,microtype,xurl}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{132F47}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{496075}
+\definecolor{line}{HTML}{BDCFD5}
+\hypersetup{pdftitle={NEXUS-Z: One-Sided Prime Remainders, Accumulated Energy and Dirichlet Zeros},
+pdfauthor={Fernando Zavala Zuloaga and ChatGPT},colorlinks,urlcolor=sea,citecolor=sea,linkcolor=sea,bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}NEXUS-Z\quad\textcolor{sea}{TECHNICAL EDITION}}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}FERNANDO ZAVALA ZULOAGA\quad / \quad ChatGPT}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\sffamily\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\sffamily\color{sea}\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .9ex minus .3ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2.1ex plus .7ex minus .3ex}{.75ex}
+\newtheoremstyle{nx}{10pt plus 3pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{nx}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\repourl}{https://github.com/fazval23/GRH/blob/15ca7dfaf4e5aa81e2a67e5e4d52ef1480f9818c}
+\newcommand{\upurl}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh}
+\newcommand{\repo}[2]{\href{\repourl/#1}{#2}}
+\newcommand{\up}[2]{\href{\upurl/#1}{#2}}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\abs}[1]{\lvert#1\rvert}\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ph}{\varphi}\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Rqd}{R_{Q,d}}
+\newcommand{\named}[1]{\textsf{\bfseries\color{sea}#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\nxname}{NEXUS-Z}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.3pt plus .35pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\ensuremath{\square}}}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 3pt}
+\clubpenalty=7000 \widowpenalty=7000
+\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\runurl}{https://github.com/fazval23/GRH/actions/runs/52640303971/job/162900173969}
+\newcommand{\vlink}[2]{\href{https://github.com/fazval23/GRH/blob/6188597d61ba4579c37d39674faca2da84f07382/paper/#1}{#2}}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\small\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\route}[2]{\hyperref[#1]{#2}\nobreak\hfill\pageref{#1}\par}
+\newtheorem*{extension}{Analytic refinement}
+\newtheorem*{application}{Application}
+\newcommand{\spot}[2]{\hyperref[#1]{#2, p.~\pageref*{#1}}}
+\begin{document}
+\input{opening}
+\input{reduction}
+\input{poles}
+\input{selection}
+\input{geometric}
+\input{../sections/mass}
+\input{boundary}
+\input{mean}
+\input{kernel}
+\clearpage
+\input{positive}
+\input{../sections/dirichlet}
+\input{window}
+\input{projection}
+\clearpage
+\input{checks}
+\clearpage
+\input{experiment}
+\input{verification}
+\appendix
+\input{concordance}
+\clearpage
+\input{auxiliary}
+\phantomsection\addcontentsline{toc}{section}{References}
+\markboth{References}{}
+\bibliographystyle{plain}
+\bibliography{references}
+\label{lastpage}
+\end{document}

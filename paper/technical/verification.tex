@@ -1,0 +1,214 @@
+\clearpage
+\section{What Lean checks}\label{sec:verify}
+
+\subsection{The conclusion and the arithmetic argument}
+The formal statements in \cite{nexus} use Lean 4.35.0 and the Mathlib
+revision in \cite{lean,mathlib}. The following is the type printed by
+the compact verification.
+\begin{center}
+\colorbox{mist}{\parbox{.97\linewidth}{\smallskip\centering
+\code{NexusZ.onLineMean (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine}
+\par\smallskip}}
+\end{center}
+An axiom audit alone cannot show that the one-sided estimate has been
+proved. It is an explicit argument of this function. The check of
+\code{onLineMean} finds only \code{propext}, \code{Classical.choice}
+and \code{Quot.sound} as axioms. The separate traversal follows
+constants in types and proof terms within the project and the selected
+upstream modules. It records 240 declarations, including the target,
+in the compact build.
+
+The \repo{Audit/Energy.lean}{mean auditor} requires the twist selection,
+polar representation, real-abscissa argument, Laplace identity,
+continuation and radial energy limit. It rejects the upstream
+\code{New.grh}, the final prime-remainder criterion and the complete
+\code{New.IsPolar.landau} theorem. It also rejects the earlier local
+route through \code{New.IsPolar.nexus_transfer} and
+\code{NexusZ.onLine}. Local lemmas about continuation and
+the real abscissa are deliberately retained. The
+\repo{Audit/II/negative-controls.txt}{negative controls} test a forbidden
+upstream name, a forbidden local dependency, a new axiom and a missing
+required dependency. This check concerns the specified declarations
+and axioms. It cannot decide whether two differently named propositions
+are mathematically equivalent.
+
+\subsection{The full build and the proof term}
+The \repo{scripts/prepare.py}{preparation script} extracts the
+arithmetic portion of the one-sided bound, removes the import of the
+upstream criterion and stops before the main theorem.
+The \repo{Audit/EnergyFull.lean}{full adapter}
+\code{NexusZ.dirichletMean} passes the upstream estimate to
+\code{onLineMean}. Its audit additionally requires
+\code{New.eventually_primeRemainder_le_rpow} and
+\code{New.star_inequality}. The
+\href{\runurl}{full GitHub Actions job} recorded
+\code{PASS NexusZ.dirichletMean} at 03:03:36 UTC on 30 December 2026.
+The checkout was the project revision
+\repo{README.md}{\code{15ca7df}}. The selected
+\vlink{v2/lean-ci-excerpt.txt}{log lines} include the checkout,
+the negative controls, and the two dependency lists.
+
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Audited target & Arithmetic proof & Project declarations\\
+\midrule
+\code{NexusZ.onLineMean} & explicit parameter & 240\\
+\code{NexusZ.dirichletMean} & supplied via adapter & 49,831\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Both targets report the same three axioms. In the second declaration
+the bound is supplied as a theorem. Its complete type is
+\begin{center}
+\repo{Audit/EnergyFull.lean\#L2}{\code{NexusZ.dirichletMean : DirichletLZerosOnLine}}.
+\end{center}
+Expanding the
+\up{src/Statements.lean\#L10}{predicate} gives
+\[
+ \forall q\in\N_{>0}\ \forall\chi\bmod q\ \forall s\in\C,\quad
+ 0<\re s<1\ \land\ L(s,\chi)=0\quad\Longrightarrow\quad \re s=1/2.
+\]
+This concerns the open strip and Dirichlet characters. It includes
+the trivial modulus. It makes no assertion about general automorphic
+\(L\)-functions. The checked file does not assert the sharp inequality
+\eqref{eq:sharp}, the criterion \eqref{eq:many-good} or the concrete identity \eqref{eq:paired-tail}.
+
+\subsection{What is actually traversed?}
+The \repo{Audit/Energy.lean\#L6}{module predicate} accepts declarations
+local to the current environment and imported declarations whose
+module name has one of the designated prefixes
+\code{New}, \code{Lib}, \code{Statements}, \code{NexusZ}, \code{Compact}.
+The recursive visit follows constants used by the declaration and
+stops at excluded modules. An independent axiom collection inspects
+the target over its imports. Thus the two cardinalities above count a
+filtered dependency graph. They give neither the population of the
+whole Lean environment nor a bound on the size of an irreducible
+mathematical proof.
+
+The distinction between importing a file and using a declaration is
+particularly important here. In the upstream distribution the bound
+and its downstream application share a file. The prepared input stops
+before that application. Independently, the graph test rejects the
+specified shortcut names and requires evidence of the desired route.
+A reviewer can check the
+\repo{Audit/Energy.lean\#L25}{forbidden list} and the
+\repo{Audit/Energy.lean\#L41}{required list} against the log. Negative
+fixtures exercise both directions. An equivalent result under another
+name, or a mathematical consequence of the selected lemmas, would
+require separate scrutiny.
+
+\paragraph{Matching the argument to the code.}
+The formal abscissa proof takes the least upper bound of the failure
+set with the exponent adjoined. Thus its variable named \(a\)
+corresponds to the maximum of our boundary and lower threshold.
+The variable of integration in \code{nexus_mass_only} is \(v=\log x\).
+Its exponential factor \(e^{(1-\alpha)v}\) includes the Jacobian \(e^v\). In the proof of the energy limit a
+real parameter tends to zero through positive values. The punctured
+complex limit applies because this ray is eventually distinct from
+its endpoint. Totalized division at \(s=1\) has no role in recovering
+multiplicities at a strip zero.
+
+\subsection{Source counts and the smaller verification}
+At the cited source revision the counts use physical lines, including blanks and comments.
+They exclude Mathlib, build caches, generated duplicate files and the
+paper's own tooling. Local sources include adaptations with upstream
+attribution. The source of an argument, the author of a file and the
+number of declarations used in a term are different questions.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Local project source & Files & Lines\\
+\midrule
+Lean development and adaptations & 18 & 1,651\\
+Lean audits and adapters & 7 & 195\\
+Python checks & 3 & 496\\
+Wolfram Language checks & 7 & 160\\
+Build and preparation scripts & 7 & 257\\
+\midrule
+Total & 42 & 2,759\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The external count comes from imports reachable in the prepared
+readable edition. It includes a shortened 237-line arithmetic input.
+The first two rows below overlap. The union subtracts that overlap once.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Auxiliary Lean sources from the readable edition & Files & Lines\\
+\midrule
+Conditional support, modular form & 17 & 6,829\\
+Arithmetic input and its imports & 795 & 475,068\\
+Shared by both sets & 12 & 4,983\\
+Arithmetic sources additional to conditional support & 783 & 470,085\\
+\midrule
+Distinct auxiliary sources in the union & 800 & 476,914\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+These 476,914 lines belong to the selected distribution and include
+adaptations from other libraries. They cannot be attributed individually
+to Alp\"oge. The compact conditional build retains 2,673 lines of
+external bodies in eleven excerpts. This count excludes the wrapping
+sections and headers. It is an alternative representation of the
+analytic support, so it is never added to the union.
+
+\paragraph{Mean-only compilation.}
+The two generated compact files contain \(3{,}172+1{,}451=4{,}623\)
+lines. The smaller build has 3,376 lines, comprising 2,722 lines of
+support and headers, 16 lines containing two definitions and their
+scopes, 577 lines for six proof modules with wrappers, and 61 lines of
+auditing. This removes 1,247 generated lines (26.97\%) by omitting the
+earlier proof, the discrete window branch and separate quantitative
+refinements. The new file imports Mathlib directly. It retains the
+conditional theorem and its 240-declaration audit. The complete sources
+remain available for the other results, including
+Propositions~\ref{thm:sum} and~\ref{thm:constant}. This reduction has
+no effect on the size of the geometric argument.
+
+\subsection{Reproduction and attribution}
+Run the following from the repository root. The first command prepares
+and verifies the two compact files. The next two commands rebuild the
+inventory and the table of declarations. The last commands compile the
+reduced entry point and resolve the names used in the appendix.
+\begin{small}
+\begin{verbatim}
+bash scripts/check.sh compact
+python3 paper/tools/count_lines.py
+python3 paper/tools/concordance.py
+python3 paper/tools/mean_only.py
+cd .build/grh
+lake env lean --tstack=400000 -o MeanOnly.olean MeanOnly.lean
+LEAN_PATH="$PWD" lake env lean PaperNames.lean
+\end{verbatim}
+\end{small}
+To test the arithmetic adapter, use \code{bash scripts/check.sh full}
+from the root. The two compact input hashes are checked before the
+mean-only extraction. The paper directory preserves the corresponding Lean logs, source inventory and recorded Wolfram replay. The archived check also replayed the reduced module over
+its imports. After compilation, the invocation from \path{.build/grh}
+is
+\begin{small}
+\begin{verbatim}
+LEAN_PATH="$PWD" lake env leanchecker --verbose MeanOnly
+\end{verbatim}
+\end{small}
+
+Fernando Zavala Zuloaga set the research direction and the restriction
+on permissible auxiliary results. ChatGPT assisted with derivations,
+formalization, audits and exposition. The upstream edition identifies
+Anthropic, PBC as its copyright holder. The repository preserves the
+\repo{NOTICE}{notice}, \repo{LICENSE}{license},
+\repo{ATTRIBUTION.md}{declaration-level attribution},
+\repo{docs/mathlib-authors.md}{Mathlib author index} and
+\repo{docs/upstream-references.md}{upstream bibliography}.
+The latter records the original verification status of its entries.
+The selected references here indicate the sources used for this paper.

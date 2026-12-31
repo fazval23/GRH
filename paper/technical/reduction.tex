@@ -1,0 +1,73 @@
+\section{The reduction}\label{sec:intro}
+A one-sided inequality for a signed prime sum leaves its negative
+excursions uncontrolled. Why should it tell us anything about an
+oscillatory zero? The answer uses two facts about residues.
+On the real axis the sign controls the abscissa of convergence of a
+positive transform. Off the real axis a twist keeps the multiplicities
+we want to detect from cancelling. Integrating the original signal once
+then gives a scalar function on which to test the surviving residue.
+
+\subsection{The arithmetic hypothesis}
+
+Throughout, \(Q\) is a positive multiple of \(18480\), \(d\) is a prime
+congruent to \(Q/2-1\bmod Q\), and \(\ph=\ph(Q)\) is Euler's totient.
+Write \(\chi_d(n)=(\frac nd)\) for the Legendre symbol. With the von
+Mangoldt function \(\Lambda\), define
+\begin{align}
+ \lambda(n)&=\Lambda(n)\ind_{n\equiv1\bmod Q}(1-\chi_d(n)),&
+ b(n)&=\ph\lambda(n)-1,\label{eq:weights}\\
+ \Rqd(x)&=\sum_{1\le n\le x}\lambda(n)(1/n-1/x)
+           -\frac{\log x}{\ph}-c_{Q,d},\qquad x\ge1.\label{eq:R}
+\end{align}
+The constant is specified by \eqref{eq:center} below. Prime powers,
+including those divisible by \(d\), are retained. We suppress the
+indices of \(R\) when a pair has been fixed.
+
+\medskip\noindent\named{Hypothesis A \enspace (one-sided arithmetic estimate).}
+For every such \(Q,d\) and every \(\eps>0\) there exists a real
+\(X=X(Q,d,\eps)\) such that
+\begin{equation}\label{eq:A}
+ \Rqd(x)\le x^{-1/2+\eps}\qquad(x\ge X).
+\end{equation}
+No absolute value occurs on the left. The scale \(X\) need not be uniform.
+
+\begin{theorem}[Conditional Dirichlet GRH]\label{thm:main}
+Assume Hypothesis A. For every integer \(q\ge1\) and every Dirichlet
+character \(\chi\) modulo \(q\), each zero \(\rho\) of \(L(s,\chi)\)
+with \(0<\re\rho<1\) satisfies \(\re\rho=1/2\).
+\end{theorem}
+
+The theorem includes imprimitive characters and modulus one. The
+formal target is \code{DirichletLZerosOnLine}. The proof in
+Section~\ref{sec:dirichlet} uses the mean argument in
+Section~\ref{sec:mean}. The separate window argument in
+Section~\ref{sec:windows} explains why we chose this particular mean.
+
+\subsection{Origins and scope}
+The arithmetic objects, the prime-twist selection and the real-axis
+argument come from the readable Lean edition of the development
+attributed to Levent Alp\"oge with Claude \cite{alpo,readable}.
+That edition credits Claude for its Lean text and documentation.
+Our files adapt portions of the selection, abscissa, change of
+level and reflection proofs. We isolate an intermediate mass estimate
+and route the remaining implication through the accumulated function.
+The contribution is a decomposition of an existing argument and an
+explicit formal check of that route. We make no priority claim for the
+analytic criterion. Suzuki's work on signed weighted prime sums
+\cite{suzuki} provides related context. Classical background on
+Dirichlet characters and zero symmetry is in
+\cite[Chapters 9, 10 and 15]{mv}.
+
+\paragraph{Additional results for review.}
+The formal implication can be read without the later refinements.
+Sections~\ref{sec:kernel} and~\ref{sec:positive} examine its analytic
+hypotheses. The calculation on page~\pageref{sec:projection} treats
+a concrete frequency projection and explains when a single frequency
+suffices.
+\clearpage\begin{figure}[!ht]
+\centering
+\input{../figures/logic}
+\caption{The checked mean argument follows the left branch. The
+dashed step needs a projected transform identity. A prime \(d\) may
+depend on the candidate \(\rho\).}\label{fig:logic}
+\end{figure}

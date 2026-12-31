@@ -1,0 +1,133 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Review brief}{brief}
+\noindent{\color{sea}\rule{\linewidth}{1.5pt}}\par\smallskip
+\noindent{\sffamily\small\bfseries\color{sea}NEXUS-Z\quad / \quad TECHNICAL EDITION}
+\hfill{\sffamily\small\color{slate}31 DECEMBER 2026}\par
+\vspace{1.25em}
+{\raggedright\fontsize{24}{27}\selectfont\color{ink}\bfseries
+One-sided prime remainders, accumulated energy and Dirichlet zeros\par}
+\vspace{.8em}
+\noindent{\large Fernando Zavala Zuloaga\quad\textcolor{sea}{\textbullet}\quad ChatGPT}\par
+
+\tagline{ABSTRACT}
+\noindent
+We study the implication from a one-sided bound for a twisted
+prime-power remainder to the critical-line assertion for Dirichlet
+\(L\)-functions. A single quadratic twist preserves the multiplicity
+of a hypothetical zero and controls real residues. Positivity then
+gives finite weighted absolute mass. We analyze what is gained by
+integrating the remainder once, derive the exact energy kernel of the
+primitive, and give a second calculation for a compactly supported
+window. The arithmetic estimate, twist selection and antecedents of
+the real-axis argument come from the development of Levent Alp\"oge
+with Claude \cite{alpo,readable}. We trace the inputs and identify
+which claims the Lean verification covers.
+
+\tagline{A SPECIFIC QUESTION FOR REVIEW}
+\noindent
+For the centered prime remainder \(R\) in \eqref{eq:R}, put
+\[
+ M_\alpha=\int_1^\infty |R(x)|x^{-\alpha}\dd x,
+ \qquad A(t)=\int_1^{e^t}R(x)\dd x .
+\]
+Given \(M_\alpha<\infty\), how much of a gap between the weight
+\(\alpha\) and the real part \(\beta\) of a proposed zero does the energy
+estimate require?
+\begin{center}
+\colorbox{mist}{\parbox{.94\linewidth}{\vspace{2pt}
+\[
+ \int_0^\infty |A(t)|^2e^{-2\beta t}\dd t
+ \ \le\ \frac{M_\alpha^2}{2\beta},
+ \qquad 0<\alpha\le\beta .
+\]
+\small The overlap of the exponential kernels gives the constant.
+Concentrating the mass at the initial time shows sharpness for general
+measurable inputs. See \spot{sec:kernel}{the proof} and
+\spot{sec:edge}{the boundary argument}.\par\vspace{3pt}}}
+\end{center}
+
+\noindent
+We also derive a \spot{sec:positive}{sufficient condition} using only the
+integrated positive part on a subset of twists. Its proof depends on
+a residue sign at the endpoint and a quantitative exceptional-set estimate.
+
+\medskip\noindent
+The formal estimate has denominator \(2(\beta-\alpha)\). The sharp
+bound, integrated criterion and concrete window calculation are paper
+proofs for review. Absolute mass alone already suffices to exclude
+an interior pole by analytic continuation.
+
+\tagline{SCOPE OF THE FORMAL RESULT}
+\noindent
+The compact proof takes the bound as an argument. A separate
+\href{\runurl}{full build} supplies it from the upstream auxiliary
+development while excluding the upstream main theorem in the audited
+dependency graph. This reconstructs the argument for Dirichlet
+characters. We make no claim to an independent proof of the
+arithmetic estimate.
+\vfill
+\noindent{\small\sffamily\color{slate}
+\hyperref[sec:guide]{Review guide}\quad/\quad
+\hyperref[sec:intro]{Conditional theorem}\quad/\quad
+\hyperref[sec:verify]{Verification}\quad/\quad
+\href{https://github.com/fazval23/GRH}{Project repository}
+\hfill 1 \enspace / \enspace \pageref{lastpage}}
+\clearpage
+
+\section*{Review guide}\markboth{Review guide}{}\phantomsection\label{sec:guide}
+\pdfbookmark[0]{Review guide}{reading}
+\noindent
+The argument separates into two questions. Given an estimate for
+each admissible prime twist, can one twist force the desired
+nonvanishing? What is the source of that estimate? The first
+question can be reviewed independently of the large construction
+behind the second.
+
+\tagline{THREE WAYS TO READ THE PAPER}
+\noindent\textbf{Check the analytic contribution.}
+Start with the identity \eqref{eq:gram} and its sharpness test
+\eqref{eq:sharp-test}. Then compare \eqref{eq:young} and
+\eqref{eq:direct-rate}. They use different information about the
+input. Check in particular which integral remains controlled at
+\(\alpha=\beta\) and whether the continuation is used only on its
+legitimate domain.
+
+\medskip\noindent\textbf{Check the reduction.}
+Read the statement, the polar calculation and the mass argument.
+Treat Lemma~\ref{thm:twist} and Hypothesis A as inputs on a first
+pass. The proof of Theorem~\ref{thm:main} does not require the
+quantitative refinement or the discrete window. Revisit
+Sections~\ref{sec:selection} and~\ref{sec:geometric} to inspect the
+two arithmetic inputs and their different quantifiers.
+
+\medskip\noindent\textbf{Check the formal claim.}
+Compare the types on page~\pageref{sec:verify} and open the source
+links in the appendices. The recorded dependency traversal checks
+the presence or absence of particular constants. The mathematical
+question of how strong the imported estimates are requires inspecting
+their statements and proofs.
+
+\tagline{CONTENTS \hfill PAGE}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{3.2pt}
+\route{sec:intro}{Statement, weights and attribution}
+\route{sec:arithmetic}{Centering and polar representation}
+\route{sec:selection}{Simultaneous selection of a quadratic twist}
+\route{sec:geometric}{Geometric comparison and arithmetic scales}
+\route{sec:mass}{Positive transform and weighted mass}
+\route{sec:stress}{Counterexamples to weaker transfer assumptions}
+\route{sec:mean}{Accumulated prime sums and the formal energy estimate}
+\route{sec:kernel}{Exact kernel, sharp norm and the endpoint}
+\route{sec:positive}{Positive-part mass and a sufficient count of admissible twists}
+\route{sec:dirichlet}{Change of level and reflection}
+\route{sec:windows}{Discrete Green identity and projected obstruction}
+\route{sec:projection}{The concrete projected Mellin identity}
+\route{sec:checks}{Arithmetic examples and prescribed poles}
+\route{sec:experiments}{Numerical tests of the sharp constant}
+\route{sec:verify}{Lean verification, dependencies and reproduction}
+\route{sec:map}{Appendix A. Theorem-to-Lean concordance}
+\route{sec:aux}{Appendix B. Arithmetic sources and references}}
+\vfill
+\noindent{\small\color{slate}Earlier versions\quad
+\vlink{NEXUS-Z.pdf}{Original technical paper}\enspace/\enspace
+\vlink{v2/NEXUS-Z-v2.pdf}{Reader's edition with worked examples}}
+\clearpage

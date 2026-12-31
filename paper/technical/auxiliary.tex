@@ -1,0 +1,25 @@
+\section{Arithmetic source guide}\label{sec:aux}
+These links locate the arithmetic statements behind
+Section~\ref{sec:geometric} at the upstream revision. The source guide
+records where to inspect the external proof of Hypothesis A.
+None of these eight declarations is needed to compile the conditional
+theorem in Appendix~\ref{sec:map}.
+
+\newcommand{\arithref}[2]{\up{src/New/Reduction/OneSidedBound.lean\#L#1}{\texttt{\detokenize{New.#2}}}}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Step & Upstream Lean declaration\\
+\midrule
+Admissible data & \up{src/New/Reduction/Data/Existence.lean\#L898}{\texttt{\detokenize{New.eventually_exists_data}}}\\
+Geometric inequality & \up{src/New/Reduction/MainInequality.lean\#L87}{\texttt{\detokenize{New.star_inequality}}}\\
+Remainder comparison & \arithref{33}{Data.primeRemainder_le}\\
+Choice of scales & \arithref{74}{eventually_exists_data_scales}\\
+Large-scale estimate & \arithref{95}{eventually_abs_primeRemainder_exp_le}\\
+Integer arguments & \arithref{125}{eventually_primeRemainder_natCast_le}\\
+Real interpolation & \arithref{159}{primeRemainder_sub_primeRemainder_floor_le}\\
+One-sided bound & \arithref{200}{eventually_primeRemainder_le_rpow}\\
+\bottomrule
+\end{tabular*}
+\end{center}

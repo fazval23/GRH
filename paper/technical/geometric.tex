@@ -1,0 +1,184 @@
+\section{From the geometric comparison to Hypothesis A}\label{sec:geometric}
+
+This section reconstructs the final inequalities in the arithmetic
+argument of \cite{readable}. We take the existence of the geometric
+data, the estimates on forms and the prime number theorem for the
+smoothed sums from that source. The calculation below isolates the sign
+of the remainder, the origin of the square root and the losses incurred
+before applying \eqref{eq:A}.
+
+\subsection{How the progression enters the geometry}
+
+Fix \(Q,d\) as in \eqref{eq:R}. The congruence gives \(Q\mid 2(d+1)\)
+and \(Q\nmid d+1\), the two conditions used by the
+\up{src/New/Reduction/OneSidedBound.lean\#L185}{parameter construction}.
+Write \(R_j=R_{j,d}\) for \(j=1,Q\), with the same prime \(d\).
+At integer scale \(x\) the auxiliary data supply a larger cutoff \(x_1\),
+a weight \(b\), a long order \(A_*=xb\), and \(m\) lifts. Write
+\(B=\log b\). In the set of \(f\) infinite places of the auxiliary
+field there are two distinguished subsets \(\Phi_a,\Phi_b\) of sizes
+\(u,v\), respectively. The
+\up{src/New/Reduction/PrimeSums.lean\#L83}{cardinality identity}
+and \up{src/New/Reduction/OneSidedBound.lean\#L44}{size comparison}
+give
+\begin{equation}\label{eq:geom-count}
+ f=u\ph,\qquad 0<u\le vB,\qquad B>0.
+\end{equation}
+The weight \(\kappa\) equals \(A_*/x\) on \(\Phi_b\) and \(A_*/x_1\)
+elsewhere. Put \(w(n)=\Lambda(n)(1-\chi_d(n))\) and
+\[
+ S_j(z)=\sum_{\substack{1\le n\le z\\n\equiv1\bmod j}}
+ w(n)(1/n-1/z)=R_j(z)+\frac{\log z}{\varphi(j)}+c_{j,d}.
+\]
+
+For each \(n\), write \((-n)\tau\) for multiplication by the group
+element \code{placeOfInt} applied to \(-n\). This permutes the places.
+Among \(\tau\in\Phi_a\), exactly
+\(v\ind_{n\equiv1\bmod Q}\) have \((-n)\tau\in\Phi_b\).
+Indeed, \(\Phi_a\) is the full class \(1\), and \(\Phi_b\) is a subset
+of class \(-1\). The
+\up{src/New/Reduction/PrimeSums.lean\#L101}{counting lemma}
+uses the specified action on places, so it requires no inversion of an
+arbitrary integer modulo \(Q\). For \(t_+=\max(t,0)\), summing the
+individual contributions therefore gives
+\begin{align*}
+ \sum_{\tau\in\Phi_a}\sum_{n=1}^{A_*}
+ w(n)\big(A_*/n-\kappa((-n)\tau)\big)_+
+ &=A_*\{u S_1(x_1)+v[S_Q(x)-S_Q(x_1)]\}.
+\end{align*}
+Here \(x,x_1\le A_*\). The two level-\(Q\) constants cancel. The
+remaining main term divided by \(A_*\) is
+\[
+ u(\log x_1+c_{1,d})+\frac v\ph\log(x/x_1)
+ =u\left(\log A_*-\frac1f\sum_{\tau}\log\kappa(\tau)+c_{1,d}\right),
+\]
+where the last sum uses all \(f\) places. This identifies the exact
+centering used in the
+\up{src/New/Reduction/PrimeSums.lean\#L177}{total remainder}
+\(\mathcal T\), namely
+\begin{equation}\label{eq:geom-rem}
+ \frac{\mathcal T}{A_*}=v\{R_Q(x)-R_Q(x_1)\}+uR_1(x_1).
+\end{equation}
+In particular the sign in front of \(R_1(x_1)\) reverses when solving
+for \(R_Q(x)\).
+
+\subsection{Comparison of a single family of forms}
+
+Write \(D>0\) for the target dimension, \(D_s\) for the source
+dimension and \(M\) for the geometric main amount
+\up{src/New/Reduction/PrimeSums.lean\#L295}{known to be nonnegative}.
+Set
+\[
+ U=f A_*B^3,\qquad L=BU,\qquad
+ J=10\log(1+2b^2)\,U .
+\]
+Here \(L\) is a loss in the logarithm of a squared norm.
+The following three inputs from \cite{readable} concern the
+\emph{same} admissible data.
+
+\smallskip\noindent
+\textbf{Spanning and size.}
+By the \up{src/New/Reduction/ShortAndEnough.lean\#L448}{dimension bound}
+one can take a set \(t\) of translates with
+\(\#t\,D_s\le5D\log(1+2b^2)\) whose images together span at least
+\((1-4/b^2)D\) dimensions. The
+\up{src/New/Reduction/ShortAndEnough.lean\#L254}{short integral forms}
+span the source. Under each of these translates their lifts have
+squared norm at most \(\exp(M-m\mathcal T+L)\) at every conjugate.
+Choose a basis of the image span from those images. Its cardinality
+\(n\) satisfies \((1-4/b^2)D\le n\le D\). Hadamard's inequality bounds
+the absolute Gram determinant at every conjugate by \(e^c\), with
+\(c=n(M-m\mathcal T+L)\).
+
+\smallskip\noindent
+\textbf{Index.}
+The \up{src/New/Reduction/ShortAndEnough.lean\#L373}{index estimate}
+allows total logarithmic index cost
+\(I=2U\,\#t\,D_s\le DJ\) for this family. The index accounts for
+determinant valuations of the local changes needed to obtain integral
+target forms. It enters twice in the squared covolume comparison.
+
+\smallskip\noindent
+\textbf{Lower bound.}
+For such an independent family,
+\up{src/New/Determinant/Twist/LongForms.lean\#L214}{the lower estimate}
+gives
+\begin{equation}\label{eq:geom-both}
+ D(M-3L)\le c+2I\le n(M-m\mathcal T+L)+2DJ .
+\end{equation}
+The lower estimate uses the full near-spanning condition above.
+Replacing it at the outset by \(n\ge D/2\) would leave that
+application unjustified. Only \emph{after} \eqref{eq:geom-both} do we
+use \(D/n\le2\). Since \((n-D)M\le0\),
+\[
+ nm\mathcal T\le(n-D)M+(3D+n)L+2DJ\le D(4L+2J).
+\]
+For \(B\) large, \(\log(1+2b^2)\le3B\), so that
+\(2(4L+2J)\le128f A_*B^4\le f A_* B^5\).
+This gives the \up{src/New/Reduction/MainInequality.lean\#L87}{geometric
+inequality} \(m\mathcal T\le f A_*B^5\). The comparison gives no
+corresponding lower bound on \(\mathcal T\).
+
+Combining \eqref{eq:geom-count} and \eqref{eq:geom-rem}, dividing by
+positive quantities and taking absolute values only at \(x_1\), we obtain
+\begin{align}
+ R_Q(x)&=\frac{\mathcal T}{A_*v}+R_Q(x_1)-\frac uv R_1(x_1)\notag\\
+ &\le\frac{\ph B^6}{m}+|R_Q(x_1)|+B|R_1(x_1)|.\label{eq:scales}
+\end{align}
+The sixth logarithm comes from the ratio \(u/v\).
+
+\subsection{Scales, quantifiers and interpolation}
+
+Fix \(0<\delta<1/100\). The
+\up{src/New/Reduction/Data/Existence.lean\#L898}{existence theorem}
+supplies admissible data for \emph{every sufficiently large integer}
+\(x\). In particular \(m\) is the least power of two at least \(\sqrt x\),
+\(x_1=\lfloor\exp(x^{\delta/6})\rfloor\), and
+\(x^\delta\le B\le x^\delta+1\). The construction also supplies the
+sparse set of places, the auxiliary field and the required primes with
+norm relations. Merely choosing the displayed numerical scales would
+leave all these requirements open.
+
+For large \(x\), \(\log x_1\ge x^{\delta/6}-1\ge x^{\delta/12}\).
+Choose an integer \(k\ge24/\delta\) before sending \(x\) to infinity.
+The \up{src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L217}{smoothed
+prime number theorem} applies at the two fixed levels, since \(d\)
+is odd and coprime to \(Q\). It gives, eventually,
+\[
+ |R_j(x_1)|\le(\log x_1)^{-k}\le x^{-k\delta/12}\le x^{-2}
+ \qquad(j=1,Q).
+\]
+There is no power saving asserted here at the original cutoff \(x\).
+The saving there enters via \(m\) in \eqref{eq:scales}. Using
+\(B\le2x^\delta\), we get
+\[
+ R_Q(x)\le64\ph x^{-1/2+6\delta}+(1+2x^\delta)x^{-2}
+ \le C_Q x^t,\qquad C_Q=64\ph+3,\quad t=-1/2+6\delta .
+\]
+
+For real \(y\ge2\) put \(x=\lfloor y\rfloor\). The
+\up{src/New/Reduction/Zeros/PrimeNumberTheorem.lean\#L116}{variation
+bound} yields
+\[
+ |R_Q(y)-R_Q(x)|\le13(y-x)/x\le26/y.
+\]
+Since \(-1\le t\le0\) and \(x\ge y/2\), we have \(x^t\le2y^t\).
+Given \(\eps>0\), use \(\delta=\min(1/200,\eps/7)\). Once all preceding
+thresholds hold and \(y^\delta\ge2C_Q+26\), we conclude
+\[
+ R_Q(y)\le(2C_Q+26)y^t\le y^{t+\delta}\le y^{-1/2+\eps}.
+\]
+The resulting threshold may depend on the fixed pair and on \(\eps\).
+No simultaneous bound over all twists is required.
+
+\smallskip\noindent
+\textbf{Source boundary.}
+The pinned \up{src/New/Reduction/OneSidedBound.lean\#L200}{one-sided
+estimate} ends before the upstream application to
+nonvanishing. The \repo{scripts/prepare.py\#L31}{preparation script}
+checks the original file digest, keeps the prefix, removes the
+criterion and statements imports from that prefix and closes its
+namespace. The \repo{Audit/EnergyFull.lean\#L2}{full application}
+supplies the resulting estimate to \code{NexusZ.onLineMean}.
+The geometric comparison and the construction supporting it remain
+external mathematical inputs.

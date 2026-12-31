@@ -1,0 +1,61 @@
+\subsection{Tests of the sharp energy constant}\label{sec:experiments}
+We use a family for which the time integral can be evaluated independently
+of the kernel expansion. Set \(\alpha=3/5\) and use the exponentials
+from the proof of \eqref{eq:sharp}. We integrate
+\[
+  e^{-2\beta t}
+  \left(\frac{\lambda(1-e^{-(\lambda-\alpha)t})}{\lambda-\alpha}\right)^2
+\]
+directly on \([0,\infty)\). The reference value comes from the rational
+expression in \eqref{eq:sharp-test}. The dimensionless ratio
+\(2\beta\mathcal E_\rho/M_\alpha^2\) must lie below one and approach
+one with concentration. At the boundary its exact value reduces to
+\(\lambda/(\lambda+\alpha)\).
+
+\begin{center}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Concentration rate \(\lambda\)}\\
+\cmidrule(l){2-6}
+Weight & \(1\) & \(4\) & \(16\) & \(64\) & \(256\) \\
+\midrule
+\(\beta=7/10\) & .505051 & .813008 & .946466 & .986114 & .996495 \\
+\(\beta=3/5\) & .625000 & .869565 & .963855 & .990712 & .997662 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+At 70 working digits in mpmath 1.3.0, the largest observed absolute
+difference between direct quadrature and the exact rational ratio
+was below \(1.8\times10^{-64}\). This checks both the strict case
+and the case for which the denominator in \eqref{eq:energy} vanishes.
+
+\paragraph{A complex control for conjugation.}
+A real exponential alone cannot detect a missing conjugate in
+\eqref{eq:gram}. Take \(\beta=7/10\) and
+\(g_\beta(v)=\sum_j c_j e^{-r_jv}\) for \(v>0\), with pairs
+\[
+ (c_j,r_j)\in\{(1+2i,1+i),(2-i,2-3i),(-i,\beta)\}.
+\]
+In the time integral each term gives
+\(c_j(e^{-r_jt}-e^{-\beta t})/(\beta-r_j)\), interpreted as
+\(c_j t e^{-\beta t}\) at \(r_j=\beta\). For the second calculation
+split the \((u,v)\) quadrant at \(u=v\). Integrating in the difference
+variable on each triangle gives
+\[
+ \mathcal E_\rho=\sum_{j,k}
+   \frac{c_j\overline{c_k}}{2\beta(r_j+\overline{r_k})}
+   \left(\frac1{\beta+r_j}+\frac1{\beta+\overline{r_k}}\right).
+\]
+The two evaluations give \(2.5969137489706\) to the displayed precision.
+Their discrepancy was below \(5\times10^{-72}\).
+Dropping conjugation in the second factor changes the result by about
+\(0.792354\) in absolute value.
+
+\paragraph{Reproduction.}
+The files \path{check_kernel.py} and \path{kernel-results.txt} in
+\path{paper/technical/} give the program and its output.
+The companion \path{check_kernel.wl} contains symbolic checks for the
+overlap, sharpness family and endpoint. It awaits a Wolfram replay.
+The seven earlier Wolfram results cited above concern the original
+experiments only. None of these numerical checks supplies a Lean
+certificate for the refinements.

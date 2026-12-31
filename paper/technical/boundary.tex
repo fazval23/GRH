@@ -1,0 +1,50 @@
+\subsection{Testing the transfer hypotheses}\label{sec:stress}
+
+Two separate obstructions can occur at a real point. A wrong additive
+constant in \eqref{eq:R} introduces a pole at \(1\). A wrong sign for
+a real residue can introduce a convergence boundary anywhere between
+\(a\) and \(1\), even if the centering at \(1\) is correct. The following
+tests distinguish the two failures.
+
+\paragraph{Change the centering.}
+Change \(c_{Q,d}\) to \(c_{Q,d}+\delta\), with \(\delta>0\).
+The new error is smaller at every \(x\), so the same one-sided
+upper bound holds. Its transform and its primitive change by
+\[
+ \Phi_\delta(s)-\Phi(s)=-\frac{\delta}{s-1},
+ \qquad A_\delta(t)-A(t)=-\delta(e^t-1).
+\]
+Thus the new residue at \(1\) is negative. If both errors had finite
+absolute mass at some \(\alpha\le1\), so would their difference,
+contradicting \(\delta\int_1^\infty x^{-\alpha}\dd x=\infty\).
+The exact shift in \eqref{eq:center} is essential even for a purely
+qualitative implication.
+
+\paragraph{Retain the centering but change the sign.}
+Fix \(1/2<a<b<1\) and use \(E(v)=-e^{(b-1)v}\). The upper bound
+\(E(v)\le e^{(a-1)v}\) holds for every \(v\ge0\). Its transform
+\(-1/(s-b)\) is regular at \(1\) with residue \(-1\) at \(b\).
+For every \(a<\alpha\le b\) the mass diverges. The positive gap has
+transform \(K/(s-a)+1/(s-b)\), precisely the positive pole that
+the real-axis sign rule forbids. This also shows why a comparison
+chosen solely to avoid cancellation at a nonreal candidate would
+leave a logical gap.
+
+\paragraph{Approach the threshold from above.}
+Even with the correct sign, \(E(v)=e^{(a-1)v}\) gives
+\(M_\alpha=1/(\alpha-a)\) for \(\alpha>a\) and \(M_a=\infty\).
+Its only pole is at \(a\), outside the open half-plane to which
+the sign condition applies. Passing to the limit in \eqref{eq:mass}
+requires extra information.
+
+\paragraph{What can be bounded explicitly?}
+For \(\alpha>a\) the proof gives
+\[
+ M_\alpha\le\frac{2K}{\alpha-a}
+       -\int_0^\infty E(v)e^{(1-\alpha)v}\dd v .
+\]
+Indeed the absolute value of a difference of positive densities is
+bounded by their sum. The right side still contains a signed integral
+and the initial-interval constant \(K\). Neither is given numerically
+by the eventual bound. The conclusion is finiteness for a fixed
+twist, without a uniform estimate as \(\alpha\downarrow a\).

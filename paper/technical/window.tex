@@ -1,0 +1,138 @@
+\section{The discrete DUG detector}\label{sec:windows}
+The accumulated mean integrates every atom from its entry up to the
+current scale. The original DUG detector instead restricts the sum to
+a window and tests several frequencies. We record the exact finite
+identity and the extra input needed to make the frequency test decisive.
+
+\subsection{An exact Green identity}
+
+For \(N\ge1\), let \(h,G_0,L_0:\R\to\C\) satisfy
+\[
+ h'(v)=e^{-v}G_0(v),\qquad G_0'(v)=L_0(v),\qquad h(0)=G_0(0)=0.
+\]
+Require \(L_0\) continuous and all three functions zero for
+\(v>\log N\). These are the conditions of \code{NexusZ.LogWindow}.
+If \(h(v)=H_0(e^v)\), then \(G_0(v)=x^2H_0'(x)\) and
+\(L_0(v)=x(x^2H_0'(x))'\) at \(x=e^v\). The last factor of \(x\)
+accounts for the Jacobian.
+
+\begin{theorem}[Discrete transfer]\label{thm:green}
+Let \(E(v)=R(e^v)\) and \(F=\sum_{1\le n\le N}b(n)h(\log n)\).
+For such a window,
+\begin{align}
+ F&=\ph\int_0^\infty E(v)L_0(v)\dd v+\Delta,\label{eq:green}\\
+ \Delta&=\int_0^\infty e^v h(v)\dd v-\sum_{1\le n\le N}h(\log n),
+ &|\Delta|&\le\int_0^\infty e^{-v}|G_0(v)|\dd v.\label{eq:correction}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The kernel of the \(n\)-th atom is \(1/n-e^{-v}\) for
+\(v\ge\log n\) and zero before entry. Integration by parts gives
+\[
+ \int_{\log n}^\infty(1/n-e^{-v})L_0(v)\dd v
+ =-\int_{\log n}^\infty e^{-v}G_0(v)\dd v=h(\log n).
+\]
+The boundary term vanishes at entry and at infinity. Also
+\(\int_0^\infty L_0=0\), while
+\[
+ \int_0^\infty vL_0(v)\dd v
+ =-\int_0^\infty G_0(v)\dd v=\int_0^\infty e^v h(v)\dd v .
+\]
+Insert these identities into \eqref{eq:R}. This gives the continuous
+centering in the integral term of \eqref{eq:green}. Replacing it by the
+discrete centering adds \(\Delta\), with the sign shown.
+
+For the bound put \(H_0(x)=h(\log x)\), \(x\ge1\).
+On each interval \([n,n+1]\),
+\[
+ \left|\int_n^{n+1}(H_0(x)-H_0(n))\dd x\right|
+ \le \int_n^{n+1}|H_0'(x)|\dd x .
+\]
+Sum over the cells and change variables back to \(v\).
+The endpoint at \(N\) is zero by continuity.
+\end{proof}
+
+\subsection{An energy bound for a family of windows}
+
+Let \(\nu\) be a probability measure on frequencies \(u\). For \(P>2\)
+allow \(N=N(P)\) and let the window vary with \((P,u)\).
+Write \(F(P,u)\) for the resulting sum and
+\(\mathcal Q(P)=\int |F(P,u)|^2\dd\nu(u)\). For this exposition assume jointly measurable complex
+signals on the product space, with finite second moment in \(u\)
+for each \(P\). The concrete family below is continuous locally
+in the two variables.
+For each \(P>2\), impose the window conditions almost everywhere in
+\(u\) and, with fixed \(C,D\ge0\), require
+\begin{align}
+ \ph |L_0(v)|&\le C P^{\alpha-1/2} e^{(1-\alpha)v}
+                  &&(v>0),\notag\\
+ \int_0^\infty e^{-v}|G_0(v)|\dd v&\le D P^{\alpha-1/2}.\label{eq:env}
+\end{align}
+
+\begin{proposition}[Window energy]\label{thm:window}
+Assume the hypotheses of Theorem~\ref{thm:mass} for this remainder.
+For \(a<\alpha<\beta\) and the family above,
+\[
+ \mathcal Q(P)\le(CM_\alpha+D)^2P^{2\alpha-1},
+ \qquad
+ \int_2^\infty\mathcal Q(P)P^{-2\beta}\dd P<\infty .
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{eq:green}--\eqref{eq:env}, the absolute value of the
+integral term is at most \(CM_\alpha P^{\alpha-1/2}\), and the error
+is at most \(DP^{\alpha-1/2}\). Square and average. The weighted
+integrand is dominated by a constant times
+\(P^{-1-2(\beta-\alpha)}\), integrable at infinity.
+\end{proof}
+
+\paragraph{An example of the hypotheses.}
+The following scale calculation illustrates the abstract Lean inputs.
+Take \(w\in C_c^2((0,\infty))\) supported in \([1/2,2]\), \(u\in[-1,1]\)
+and \(H_0(x)=P^{-1/2}f_u(x/P)\) with \(f_u(y)=y^{-1/2-iu}w(y)\).
+For \(y=x/P\) the logarithmic kernel equals
+\(P^{1/2}y(y^2 f'_u(y))'\). Its support gives the first estimate
+in \eqref{eq:env}, and the variation is
+\(P^{-1/2}\int|f'_u(y)|\dd y\). All constants here are uniform on the
+compact frequency interval. This specialization and the Mellin
+calculation below are explanatory calculations outside the formal
+window theorem.
+
+\subsection{The additional projected identity}
+
+For \(\rho=\beta+i\gamma\) and a bounded measurable function \(V\),
+define the projection and the tail
+\begin{align}
+ f(P)&=P^{-\rho}\int F(P,u)\overline{V(u)}\dd\nu(u),\notag\\
+ T(h)&=\int_2^\infty f(P)P^{-1/2-h}\dd P,\qquad h>0.\label{eq:tail}
+\end{align}
+The factor \(P^{-\rho}\) includes the oscillating phase.
+The stated measurability guarantees that the complex projection
+itself is measurable. A measurable squared modulus alone would
+leave the phase uncontrolled.
+
+\begin{theorem}[Projected Mellin obstruction]\label{thm:obstruction}
+Under the hypotheses of Proposition~\ref{thm:window}, it is impossible
+to have, for every sufficiently small \(h>0\),
+\begin{equation}\label{eq:projected}
+ T(h)=U(h)W_0(h)-J(h),\quad hU(h)\to b_0,\quad
+ W_0(h)\to w_0,\quad J(h)\to c_0
+\end{equation}
+with finite limits and \(b_0w_0\ne0\) as \(h\downarrow0\).
+\end{theorem}
+\begin{proof}
+Cauchy--Schwarz on the probability space gives
+\(|f(P)|^2\le\|V\|_\infty^2 P^{-2\beta}\mathcal Q(P)\), hence \(f\)
+is square integrable. The exact identity
+\[
+ h\int_2^\infty P^{-1-2h}\dd P=\frac{2^{-2h}}2
+\]
+and the same scaled Young inequality as in Lemma~\ref{thm:radial}
+give \(hT(h)\to0\). But \eqref{eq:projected} gives \(hT(h)\to b_0w_0\).
+\end{proof}
+
+The theorem takes \eqref{eq:projected} as a hypothesis. The next
+calculation verifies it for a particular family under the assumed
+zero and the same arithmetic input. The formal proof through the
+mean uses \eqref{eq:laplace} directly and has no window hypothesis.

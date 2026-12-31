@@ -1,0 +1,124 @@
+\section{Why one prime works for an entire family}\label{sec:selection}
+
+The quantifier over \(d\) in Lemma~\ref{thm:twist} precedes both the
+character and the point. Choosing a separate prime after fixing a
+character would not control the sum in \eqref{eq:mult}. We trace the
+external proof in \cite{readable} to identify the uniformity that the
+reduction actually uses. The estimates in this section belong to the
+upstream quadratic-twist module.
+
+Fix \(Q\), the reduced class \(d_0=Q/2-1\), a height \(H\ge0\), and
+\(1/2<a<1\). For \(a\ge1\) one may use the larger region with
+left edge \(3/4\). Put \(\eta=(a-1/2)/9\) and
+\(\mathcal B=\{s:\re s\ge a,\ |\im s|\le H\}\).
+Call an admissible prime \(d\) exceptional if \emph{some}
+\(\psi\bmod Q\) has \(\mathcal L_{\psi\chi_d}(s)=0\) at \emph{some}
+\(s\in\mathcal B\). The
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L732}{density estimate} is
+\begin{equation}\label{eq:exceptional-twists}
+ \#\{d\le X:d\text{ exceptional}\}
+ \ll_{Q,a,H} X^{1-\eta/2}.
+\end{equation}
+This counts primes with an obstruction, regardless of how many zeros
+each one contributes. The exponent comes from two different bounds
+on the same positive integral.
+
+\subsection{A zero forces a large theta integral}
+Use \(U\ge1\) for a conductor scale, independent of the fixed height
+\(H\). For a primitive nonprincipal character \(\xi\) of conductor
+\(r\le U^2\) take \(j\in\{0,1\}\) with \(\xi(-1)=(-1)^j\). Write
+\(w_j(y)=y^j e^{-\pi y^2}\) and
+\(\Gamma_j(s)=\int_0^\infty w_j(y)y^s\,\dd y/y\). For a sequence \(c\)
+and the M\"obius function \(\mu\), put
+\begin{align*}
+ \theta_c(u)&=\sqrt u\sum_{n\ge1} c(n)w_j(nu),&
+ J(c,U)&=\int_{1/U}^\infty
+   \bigl(|\theta_c(u)|+|\theta_{\mu c}(u)|\bigr)\,\frac{\mathrm{d}u}{u},\\
+ \mathcal M(s)&=\int_{1/U}^\infty \theta_{\mu\xi}(u)
+             u^{s-1/2}\,\frac{\mathrm{d}u}{u},&
+ \Psi(s)&=\Gamma_j(s)L(s,\xi)\mathcal M(s)-\Gamma_j(s)^2 .
+\end{align*}
+On \(\re s=2\), the full integral for \(\mathcal M\), with lower
+limit zero, equals \(\Gamma_j/L\) by absolute convergence. The omitted
+piece has modulus at most \(3/U\), and
+\(|\Gamma_j L|\le3\), giving
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L141}{\(|\Psi|\le9/U\)}.
+This is the only boundary on which the reciprocal is needed.
+On \(\re s=1/2\), the theta functional equation exchanges the two
+halves of the absolute integral at \(u=r^{-1/2}\ge1/U\), giving
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L180}{\(|\Gamma_j L|\le2J(\xi,U)\)}.
+Here \(|\mathcal M|\le J(\xi,U)\) directly.
+
+Suppose \(J(\xi,U)\le U^{2\eta}\). Then \(|\Psi|\ll U^{4\eta}\)
+on the left boundary. The truncated integral and completed factors
+give a bounded holomorphic function in the strip, continuous up to
+its edges. For a zero \(s\in\mathcal B\), classical nonvanishing gives
+\(\re s<1\). The right boundary has interpolation weight
+\(\tau=(\re s-1/2)/(3/2)\ge6\eta\).
+The \up{src/Lib/Analytic/QuadraticTwist.lean\#L206}{three-lines bound}
+at the zero reads
+\[
+ |\Gamma_j(s)|^2=|\Psi(s)|
+   \ll U^{4\eta(1-\tau)-\tau}\le U^{-2\eta}.
+\]
+The Gaussian Mellin factor has a positive minimum in modulus on
+\(1/2\le\re s\le1,\ |\im s|\le H\). Thus for sufficiently large \(U\)
+a zero forces
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L275}{\(J(\xi,U)>U^{2\eta}\)},
+uniformly in the zero and in all these conductors.
+
+\subsection{An average over integers bounds the exceptional primes}
+Fix a primitive character \(\psi_*\) of conductor \(M\mid Q\).
+For an admissible \(d\) the twist \(\psi_*\chi_d\) is
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L644}{primitive of conductor \(Md\)}
+and its parity is opposite to that of \(\psi_*\). Thus \(j\) is fixed.
+Writing \(n^\circ\) for the odd part of \(n\), quadratic reciprocity
+and \(\chi_d(2)=1\) give
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L628}{\(\chi_d(n)=
+(\frac{-d}{n^\circ})\)}. This identifies the twist with the member
+\(v=d\) of \(c_v(n)=\psi_*(n)(\frac{-v}{n^\circ})\) indexed by all
+positive integers \(v\).
+
+For \(u\ge1/U\), the
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L536}{mean square} satisfies
+\[
+ \sum_{1\le v\le U^2}|\theta_{c_v}(u)|^2
+       \ll_\eta U^2 u^{-2\eta},
+\]
+also with \(c_v\) replaced by \(\mu c_v\).
+To see the scale of this estimate, expand the square and set
+\(b=(nm)^\circ\). The inner sum is \(\sum_{v\le U^2}(\frac{-v}{b})\).
+For square \(b\) the trivial bound \(U^2\) suffices, since
+\(u|w_j(nu)w_j(mu)|\ll_\eta u^{-2\eta}(nm)^{-1/2-\eta}\).
+Summability over these pairs follows by writing
+\(n=2^i k\ell^2,\ m=2^{i'}k(\ell')^2\) with the same odd squarefree \(k\).
+For nonsquare \(b\), P\'olya--Vinogradov bounds the inner sum by
+\(O_\eta((nm)^{1/2+\eta/2})\). Using
+\(|w_j(y)|\ll_\eta y^{-3/2-\eta}\) and \(u^{-2}\le U^2\) leaves the
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L483}{summable majorant}
+\(O_\eta(U^2u^{-2\eta}(nm)^{-1-\eta/2})\).
+
+Cauchy--Schwarz in \(v\) followed by integration now gives the
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L615}{first moment}
+\[
+ \sum_{v\le U^2} J(c_v,U)
+    \ll_\eta U^2\int_{1/U}^\infty u^{-\eta}\,\frac{\mathrm{d}u}{u}
+    \ll_\eta U^{2+\eta}.
+\]
+Dividing by the cost \(U^{2\eta}\) per exceptional twist leaves
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L679}{\(O(U^{2-\eta})\)}
+primes for this primitive character with \(Md\le U^2\).
+Take \(U^2=QX\). Each \(\psi\bmod Q\) is induced by some \(\psi_*\)
+as above. The extra Euler factors in its twist have no zeros for
+\(\re s>0\). A finite union over the characters therefore gives
+\eqref{eq:exceptional-twists}, with no discretization of \(\mathcal B\).
+
+Finally, the exceptional primes in \((2^k,2^{k+1}]\) contribute at
+most \(O_{Q,a,H}((k+1)2^{-k\eta/2})\) to \(\sum_d(\log d)/d\).
+The sum over the full reduced class diverges by Dirichlet's theorem
+in weighted form. This proves the
+\up{src/Lib/Analytic/QuadraticTwist.lean\#L796}{required selection}.
+Taking \(H=|\im\rho|\) covers both \(\rho\) and the real ray
+\((a,\infty)\), including the case \(H=0\). The chosen prime may
+depend on \(Q,a,H\). Only after fixing it do we need the threshold
+in \eqref{eq:A}.

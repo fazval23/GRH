@@ -1,0 +1,111 @@
+\section{An integrated alternative to the pointwise input}\label{sec:positive}
+
+The sharp estimate in Section~\ref{sec:kernel} can use mass at the
+very exponent under examination. This suggests a separate question.
+How much information about the \emph{positive part} of the original
+remainder would supply such mass? Here we isolate a sufficient
+condition. The argument is an alternative on paper. The formal proof
+of Theorem~\ref{thm:main} continues to use Hypothesis A.
+
+\subsection{The negative part at the boundary}
+
+Write \(E=E_+-E_-\) with \(E_\pm=\max(\pm E,0)\), and define
+\[
+ F_\pm(s)=\int_0^\infty E_\pm(v)e^{(1-s)v}\dd v
+\]
+where absolutely convergent. Both converge far to the right under
+\(\mathcal P(E,r)\).
+
+\begin{application}[One-sided mass at a fixed exponent]
+Suppose \(\mathcal P(E,r)\) holds, \(b>0\), and
+\(\re r(x)\ge0\) for every real \(x\ge b\). If \(F_+(b)<\infty\),
+then \(M_b<\infty\). In particular, \(r(\rho)=0\) whenever
+\(\re\rho\ge b\).
+\end{application}
+
+\begin{proof}
+The integral \(F_+\) is holomorphic on \(\re s>b\) and continuous
+up to its boundary by dominated convergence. On the open half-plane
+it supplies the meromorphic continuation \(F_+-\Phi\) of \(F_-\).
+If the real abscissa of convergence of \(F_-\) were \(u>b\),
+the positive-measure argument of Theorem~\ref{thm:mass} would force
+a singularity there. It could only be a simple pole, with residue
+\(-r(u)\). The positive real values to its right require a strictly
+positive residue, contradicting \(\re r(u)\ge0\). Thus \(F_-\)
+converges at every real \(s>b\).
+
+There is still a possible singularity at \(b\). The preceding step
+does not continue \(F_+\) to the left of that point. Instead, on the
+positive ray, use \(0\le F_+(b+h)\le F_+(b)\) and write
+\begin{equation}\label{eq:endpoint-sign}
+ 0\le hF_-(b+h)=hF_+(b+h)-h\Phi(b+h)\ \longrightarrow\ -r(b).
+\end{equation}
+The limit is real and nonnegative. The sign condition at \(b\)
+forces \(r(b)=0\). Since \(\Phi\) is meromorphic with at most a
+simple pole there, its punctured germ has a removable singularity.
+Denote the continued value by \(\Phi^{\rm reg}(b)\). Monotone
+convergence on the left of \(F_-(b+h)=F_+(b+h)-\Phi(b+h)\) gives
+\[
+ F_-(b)=F_+(b)-\Phi^{\rm reg}(b)<\infty,\qquad
+ M_b=2F_+(b)-\Phi^{\rm reg}(b).
+\]
+The last assertion follows from \eqref{eq:direct-rate} with
+\(\beta=\re\rho\ge b\) and \(M_\beta\le M_b\).
+\end{proof}
+
+The closed interval in the sign assumption is necessary for this
+argument. With \(E(v)=-e^{(b-1)v}\) and \(0<b<1\), the positive
+part vanishes and \(r(x)=0\) for real \(x>b\). Yet \(r(b)=-1\)
+and the mass at \(b\) diverges. Conversely, a positive pole at \(b\)
+is already excluded by the finiteness of \(F_+(b)\) and
+\eqref{eq:endpoint-sign}.
+
+\subsection{How many admissible twists would suffice?}\label{sec:sparse}
+
+Fix an admissible level \(Q\) and \(1/2<b<1\). For this subsection
+let \(\mathcal G_{Q,b}(X)\) be the set of admissible primes \(d\le X\)
+for which
+\begin{equation}\label{eq:one-part}
+       \int_1^\infty \max(R_{Q,d}(x),0)x^{-b}\dd x<\infty .
+\end{equation}
+The change of variables \(x=e^v\) identifies this with \(F_+(b)\)
+for that pair. The exceptional-set bound \eqref{eq:exceptional-twists}
+at \(a=b\) has exponent \(1-\delta_b\), where
+\(\delta_b=(b-1/2)/18\).
+
+\begin{application}[A sufficient counting condition]
+Suppose that for each \(Q\) divisible by \(18480\) there are
+\(b\in(1/2,1)\) arbitrarily close to \(1/2\) from above such that
+\begin{equation}\label{eq:many-good}
+ \limsup_{X\to\infty}
+ \frac{\#\mathcal G_{Q,b}(X)}{X^{1-\delta_b}}=\infty .
+\end{equation}
+Together with the upstream polar and twist estimates, this implies
+the conclusion of Theorem~\ref{thm:main}.
+\end{application}
+
+\begin{proof}
+Given a putative zero \(\rho\) at level \(Q\) in the open strip
+with \(\re\rho>1/2\), choose such a \(b<\re\rho\). Fix the height
+\(H=|\im\rho|\). By \eqref{eq:exceptional-twists}, at most
+\(C(Q,b,H)X^{1-\delta_b}\) admissible primes up to \(X\) fail the
+simultaneous twist condition. For some \(X\) the set in
+\eqref{eq:many-good} is larger. Choose one nonexceptional member.
+Its real residues are nonnegative on \([b,\infty)\), including
+\(b\) because the twist estimate includes the left edge.
+The preceding argument now gives \(M_b<\infty\) and \(r(\rho)=0\).
+But \(m_d(\rho)=0\) and \(m(\rho)>0\), contradicting
+\eqref{eq:mult}. Change of level and reflection proceed as in
+Section~\ref{sec:dirichlet}.
+\end{proof}
+
+Hypothesis A implies \eqref{eq:one-part} for every admissible twist
+by choosing \(0<\eps<b-1/2\). The integral on the initial interval
+is finite for each fixed pair. All admissible primes together satisfy
+\eqref{eq:many-good}, since an \(O(X^{1-\delta_b})\) count would
+imply convergence of the weighted prime sum used in
+Section~\ref{sec:selection}. The alternative condition asks only for
+a sufficiently large subset. We have no independent arithmetic proof
+of that condition here, and no strict separation result for the actual
+Dirichlet family. The point of the count is to make the required
+intersection with the simultaneous twist set explicit.

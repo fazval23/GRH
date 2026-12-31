@@ -1,0 +1,122 @@
+\subsection*{A concrete projection with a nonzero pairing}
+\phantomsection\label{sec:projection}
+
+We now derive the extra identity for a specific family. This is a
+paper calculation. The Lean declaration
+\repo{NexusZ/WindowMellin.lean}{\code{discrete_mellin_contradiction}}
+accepts the identity and its limiting data as arguments. The accumulated
+mean proof uses none of the following specialization.
+
+\paragraph{Fixing the arithmetic data.}
+Fix the enlarged modulus \(Q\) and suppose a character modulo \(Q\)
+has a zero at \(\rho=\beta+i\gamma\) with \(1/2<\beta<1\).
+Take \(1/2<a<\alpha<\beta\). Apply Lemma~\ref{thm:twist} with height
+\(|\gamma|\), then fix the resulting prime \(d\) throughout.
+The original multiplicity \(m(\rho)\) is positive and the twisted
+multiplicity \(m_d(\rho)\) vanishes. Both \(D(s)\) in \eqref{eq:D}
+and the coefficients \(b(n)\) now refer to this single pair \(Q,d\).
+We need the eventual upper bound \(R_{Q,d}(x)\le x^{a-1}\) for this
+pair. Hypothesis A supplies it with \(\eps=a-1/2\).
+The same selection gives the real residue signs, so
+Theorem~\ref{thm:mass} gives \(M_\alpha<\infty\).
+
+\paragraph{A fixed test function in frequency.}
+Take \(\dd\nu(u)=\dd u/2\) on \([-1,1]\) and a nonnegative, nonzero
+\(w\in C_c^2((0,\infty))\) supported in \([1/2,2]\).
+Write \(W(z)=\int_0^\infty w(y)y^z\dd y/y\).
+For all \(P>0\) set
+\begin{align*}
+ F(P,u)&=\sum_{n\ge1} b(n)n^{-1/2}(n/P)^{-iu}w(n/P),\\
+ V(u)&=W(\rho-1/2-iu),\qquad
+ B(P)=\int_{-1}^1 F(P,u)\overline{V(u)}\dd\nu(u).
+\end{align*}
+The sum is locally finite in \(P\), so the signal is jointly continuous.
+For \(P>2\) choose \(N(P)=\lceil 2P\rceil\). The support in \(x\)
+starts above \(1\), giving both initial conditions in the Green identity.
+The scale estimates above imply \eqref{eq:env}. The extra definition
+on \(0<P\le2\) will only be used to calculate a cutoff integral.
+
+The compact support makes \(W\) entire. Define the entire function
+\[
+ K_\rho(s)=\int_{-1}^1 W(s-1/2-iu)\overline{V(u)}\dd\nu(u).
+\]
+Indeed the integrand and its derivatives in \(s\) are uniformly bounded
+on every compact set of \(s\) and the full frequency interval.
+The conjugated factor stays fixed as \(s\) varies. At \(s=\rho\)
+the integral is \(\int |V|^2\dd\nu>0\). Otherwise continuity and full
+support would force \(W\) to vanish on an entire line segment, hence
+identically, contradicting \(W(0)>0\). A probability measure supported
+on isolated frequencies need not have this property.
+
+\paragraph{Continuation of the paired transform.}
+Write \(\mathcal D(s)=\ph D(s)-\zeta(s)\) and put
+\[
+ J_0(s)=\int_0^2 B(P)P^{1/2-s}\frac{\dd P}{P},\qquad
+ T_0(s)=\int_2^\infty B(P)P^{1/2-s}\frac{\dd P}{P}.
+\]
+The first integral is entire. Its integrand vanishes for \(P<1/2\),
+and at most the terms \(1\le n\le4\) remain up to \(P=2\).
+For \(\sigma=\re s>1\), the absolute integral of the termwise
+expansion over all scales and frequencies is bounded by
+\[
+ \|V\|_\infty
+ \sum_{n\ge1}|b(n)|n^{-\sigma}
+ \int_{1/2}^2 |w(y)|y^{\sigma-1/2}\frac{\dd y}{y}<\infty .
+\]
+Here \(|b(n)|\le 1+2\ph\log n\). Fubini and \(y=n/P\) give
+\begin{equation}\label{eq:paired-tail}
+ T_0(s)=\mathcal D(s)K_\rho(s)-J_0(s).
+\end{equation}
+The power \(y^{s-1/2-iu}\) accounts for the sign of the frequency.
+
+Proposition~\ref{thm:window} and Cauchy--Schwarz give
+\(|B(P)|\le\|V\|_2(CM_\alpha+D)P^{\alpha-1/2}\) for \(P>2\),
+where \(D\) without an argument is the variation constant.
+Consequently \(T_0\) is holomorphic on \(\re s>\alpha\). On a compact
+subset with \(\re s\ge\alpha+\eta\), \(\eta>0\), a constant times
+\(P^{-1-\eta}(1+\log P)\) dominates both \(B(P)P^{-1/2-s}\) and
+its derivative in \(s\). This bound is integrable in \(P\). The right side of
+\eqref{eq:paired-tail} is meromorphic there by \eqref{eq:D}.
+The identity theorem gives equality of the punctured germs at
+\(\rho\), without evaluating a Dirichlet series in the strip.
+
+\paragraph{Radial data and scope.}
+At \(\rho\) the zeta term is regular. The signs of the two logarithmic
+derivatives in \eqref{eq:D} give
+\[
+ \operatorname*{Res}_{s=\rho}\mathcal D(s)
+ =m_d(\rho)-m(\rho)=-m(\rho).
+\]
+Since \(f(P)=P^{-\rho}B(P)\), \eqref{eq:tail} reads
+\(T(h)=T_0(\rho+h)\). In \eqref{eq:projected} take
+\(U(h)=\mathcal D(\rho+h)\), \(W_0(h)=K_\rho(\rho+h)\) and
+\(J(h)=J_0(\rho+h)\). Thus \(b_0=-m(\rho)\),
+\(w_0=\|V\|_2^2>0\) and \(c_0=J_0(\rho)\). This contradicts
+Theorem~\ref{thm:obstruction}. In fact holomorphy of \(T_0\)
+already excludes the pole. The projection supplies an explicit
+frequency test once the arithmetic estimate and the simultaneous
+twist selection are available. It proves neither of those inputs.
+
+\paragraph{One frequency is enough when the height is fixed.}
+The last nonvanishing check has a shorter variant. The hypothetical
+zero has already fixed \(\gamma\), so take the probability measure
+\(\nu=\delta_\gamma\). Use the same \(w\), with the signs and
+exponents in the displayed expression for \(F\) unchanged. Now
+\[
+ V(\gamma)=W(\beta-1/2)
+ =\int_{1/2}^2 w(y)y^{\beta-1/2}\frac{\dd y}{y}>0,\qquad
+ K_\rho(\rho)=W(\beta-1/2)^2 .
+\]
+For this variant the frequency set is the singleton \(\{\gamma\}\)
+in place of \([-1,1]\). The envelope constants can depend on \(\gamma\).
+Indeed applying up to two derivatives to \(y^{-1/2-i\gamma}w(y)\)
+on its compact support costs at most \(C_w(1+|\gamma|)^2\). No
+simultaneous estimate as \(|\gamma|\to\infty\) enters the proof.
+For the polynomial window used below, one even has the lower bound
+\(V(\gamma)\ge 2^{-1/2}W(0)>0\) since \(1/2<\beta<1\).
+
+This choice explains a limitation of numerical searches. Knowing
+the height lets us remove the imaginary part from the Mellin argument.
+A fixed finite frequency grid need not contain the height of an unknown
+zero. The preceding proof for a continuous interval uses the identity
+theorem to avoid any such matching assumption.

@@ -1,0 +1,195 @@
+\section{Computational checks}\label{sec:checks}
+
+Two errors can survive a plausible numerical comparison.  The discrete
+centering correction can be smaller than the rounding error in a direct sum,
+and a sign error in the Mellin frequency is invisible at frequency zero.
+The checks below use exact arithmetic for the first issue and nonzero
+frequencies for the second.  A separate signal with prescribed poles tests
+the energy calculation under controlled conditions.
+
+\subsection{The discrete correction}
+
+The arithmetic tests use \(Q=18480\), the prime \(d=9239=Q/2-1\), and
+\(\varphi=\varphi(Q)=3840\).  Write
+\[
+ \lambda(n)=\Lambda(n)\mathbf{1}_{n\equiv1\pmod Q}
+       \bigl(1-\bigl(\tfrac{n}{d}\bigr)\bigr),\qquad
+ b(n)=\varphi\lambda(n)-1.
+\]
+Take \(w(t)=[(t-1/2)(2-t)]^3\) on \([1/2,2]\), extended by zero.
+For the exact test set \(P=406560\) and \(h(x)=P^{-1/2}w(x/P)\).
+Since \(h\) is polynomial on its support, both systems compute the
+correction exactly.  Its rounded value is
+\[
+ \Delta=\int_0^\infty h(x)\,dx-\sum_{n\ge1}h(n)
+       \simeq -1.3127627948\times10^{-21}.
+\]
+Wolfram Language integrates the full remainder between consecutive
+jumps.  SymPy evaluates the jump and logarithmic terms separately.  Both
+obtain zero residual after adding \(\Delta\) to the transferred expression
+for \(\sum_n b(n)h(n)\).  Omitting it gives a nonzero residual even though
+the detector value, about \(-76.8042\), is unchanged to the displayed digits.
+
+For the modulated window \(h_{P,u}(x)=x^{-1/2}(x/P)^{-iu}w(x/P)\),
+Python compares direct summation with the transfer formula at
+\(P/Q=12,22,31,42\).  It evaluates the correction separately using
+differences of Hurwitz zeta values.  Both energies use the same twelve
+Chebyshev nodes.  The largest value of
+\(\lvert E_{\rm direct}-E_{\rm transfer}\rvert/\max(1,E_{\rm direct})\)
+is \(2.18\times10^{-16}\) after rounding.  This comparison leaves the
+error of the frequency quadrature unmeasured.  At \(P=22Q\) the Wolfram
+log also records absolute discrepancies below \(10^{-25}\) for the
+continuously centered identity at \(u=0,2/3,-1\).
+
+\subsection{A finite Mellin transform}
+
+Let \(S=\{1,2,258720,258721,258722,794641,d^2\}\).  The last term checks
+both the prime-power convention and the zero of the quadratic character,
+since \(b(d^2)=\varphi\log d-1\).  Put
+\(W(a)=\int_0^\infty w(t)t^a\,dt/t\).  Substituting \(t=n/P\) gives
+\[
+ \int_0^\infty \biggl(\sum_{n\in S}b(n)h_{P,u}(n)\biggr)
+       P^{1/2-s}\,\frac{dP}{P}
+   = W(s-1/2-iu)\sum_{n\in S}b(n)n^{-s}.
+\]
+Python integrates in \(\log P\) with a 72-point Gauss--Legendre rule on
+each interval between support endpoints and evaluates \(W\) by integrating
+the polynomial expansion.  Wolfram integrates in \(P\) term by term and
+evaluates \(W\) numerically.  For the four pairs
+\[
+ (s,u)\in\{(6/5+i/3,2/3),\ (9/8-4i/3,-1/2),\
+                 (7/6,0),\ (5/8+7i/3,3/5)\},
+\]
+the largest Python discrepancy is \(4.55\times10^{-64}\) at 65 working
+digits.  Each Wolfram comparison passes its \(10^{-32}\) threshold.
+Replacing \(-iu\) by \(+iu\) in \(W\) gives discrepancies above \(10^{-7}\)
+in all three nonzero-frequency Python trials.  The finite sum has compact
+support in \(P\), so even the last trial requires no analytic continuation.
+
+\subsection{The accumulated mean}
+
+For this test the additive constant subtracted in the remainder \(R_c\)
+is fixed at \(c=1/17\).  This choice tests the centering term without
+estimating the arithmetic constant.  Integrating from each entry point
+\(x=n\) yields
+\begin{align*}
+ A_c(\log P)&=\int_1^P R_c(x)\,dx\\
+ &=\sum_{n\le P}\lambda(n)\bigl(P/n-1-\log(P/n)\bigr)
+    -\frac{P(\log P-1)+1}{\varphi}-c(P-1).
+\end{align*}
+\noindent At \(P=406560\) only \(258721\) contributes to the sum.  At \(P=813120\)
+the term \(794641\) also contributes.  The values of \(A_c\)
+are about \(-25173.8104\) and \(-50475.5306\).
+Splitting the integral at the active integers, Python integrates in
+\(\log x\) and Wolfram in \(x\).  The Python discrepancies are below
+\(1.6\times10^{-56}\) at 60 working digits.  Both Wolfram comparisons
+pass the \(10^{-30}\) threshold.
+
+\subsection{A prescribed pair of poles}
+
+Set \(z=\beta+i\gamma=5/8+7i/3\), \(C=2/[\varphi z(1-z)]\) and \(U=C/z\).
+The model \(R_*(e^t)=2\operatorname{Re}(Ce^{(z-1)t})\) gives
+\[
+ A_*(t)=2\operatorname{Re}\bigl(U(e^{zt}-1)\bigr),\qquad
+ H_*(s)=\int_0^\infty e^{-st}A_*(t)\,dt
+   =\frac{1}{s}\left(\frac{C}{s-z}+
+             \frac{\overline C}{s-\overline z}\right)
+\]
+for \(\operatorname{Re}s>\beta\).  At \(s=2+i,3-i/2\), Python integrates
+over forty periods, while Wolfram integrates to infinity.  With
+\(T=80\pi/\gamma\) and \(\sigma=\operatorname{Re}s\), the discarded tail
+is bounded by \(4|U|e^{-(\sigma-\beta)T}/(\sigma-\beta)\), below
+\(5.3\times10^{-69}\) in both cases.  Suppressing the factor \(1/s\)
+raises both Python discrepancies above \(10^{-7}\).
+
+The weighted signal \(e^{-\beta t}A_*(t)\) is the sum of a sinusoid and
+an exponentially decaying term.  Hence
+\(E_*(T)=\int_0^T |e^{-\beta t}A_*(t)|^2\,dt=2|U|^2T+O(1)\).
+The table compares two independent sequences from the Python log.
+Wolfram also checks the average at sixteen periods and the radial error
+at \(h=2^{-30}\).
+
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+\multicolumn{2}{c}{\(T_k=2\pi k/\gamma\)} &
+\multicolumn{2}{c}{\(h_j=2^{-j}\)}\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+\(k\) & \(10^9 E_*(T_k)/T_k\) & \(j\) & \(\lvert h_j H_*(z+h_j)-U\rvert\)\\
+\midrule
+1  & 2.554574 &  3 & \(1.109\times10^{-6}\)\\
+4  & 2.751590 & 12 & \(2.236\times10^{-9}\)\\
+16 & 2.827626 & 30 & \(8.532\times10^{-15}\)\\
+64 & 2.846682 & 60 & \(7.946\times10^{-24}\)\\
+\midrule
+\(\infty\) & 2.853034 & \(\infty\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{How the two limits encode the residue.}
+The table gives two views of the same residue. Write
+\(g(t)=Ue^{i\gamma t}+\overline Ue^{-i\gamma t}\). Then
+\[
+ e^{-\beta t}A_*(t)=g(t)-2(\operatorname{Re}U)e^{-\beta t}.
+\]
+Over \(k\) full periods the integrals of \(e^{\pm2i\gamma t}\) vanish.
+The constant term of \(g(t)^2\) is \(2|U|^2\). All contributions of the
+decaying term have absolutely bounded integrals, independently of \(k\).
+Thus the error in the energy average is \(O(1/T_k)\). On the transform
+side we can subtract the limiting residue explicitly,
+\[
+ hH_*(z+h)-U
+ =-\frac{hC}{z(z+h)}
+  +\frac{h\overline C}{(z+h)(2i\gamma+h)}.
+\]
+Both terms are \(O(h)\) since \(\gamma\ne0\). This explains why the
+right column approaches its limit so quickly. The model has infinite
+energy at \(\beta\) and deliberately violates the premise of
+Lemma~\ref{thm:radial}. It supplies a positive control for a surviving
+pole, independent of the arithmetic experiment.
+
+
+\subsection{Damping and the radial limit}
+A second model tests Hermitian pairing with \(V(u)=W(z-1/2-iu)\).
+Let \(q_V\) be the mean of \(|V|^2\) at 24 Chebyshev nodes.
+For \(-2V(u)P^{z-1/2-r}\) on \(P\ge2\), the projected Mellin transform
+at \(z+h\), multiplied by \(h>0\), equals
+\(-2q_V\,2^{-h-r}h/(h+r)\).  Its limit is approximately \(-0.01650608\)
+at \(r=0\) and vanishes for \(r>0\).  The squared ratio to the
+Cauchy--Schwarz bound is \(4hr/(h+r)^2\) for \(r>0\).  The numerical
+test attains equality at \(h=r=1/8\).
+
+\begin{figure}[!ht]
+\centering
+\input{../figures/damping}
+\caption{The projected model with and without damping. Left, the
+integrated squared signal divided by \(4q_V\). Right, the magnitude
+of the projected transform multiplied by \(h/(2q_V)\). Both curves
+use explicit model formulas. No Dirichlet zeros are sampled.}
+\label{fig:damping}
+\end{figure}
+
+The contrast in Figure~\ref{fig:damping} can be read directly from
+the scale integral. At log width \(\ell=\log(P_{\max}/2)\) the
+normalized energy of the vector signal is
+\[
+ \int_2^{2e^\ell}P^{-2r}\frac{\dd P}{P}
+ =\begin{cases}\ell,&r=0,\\
+ 2^{-2r}(1-e^{-2r\ell})/(2r),&r>0.
+ \end{cases}
+\]
+The undamped signal retains a radial residue and its energy grows
+linearly in log width. For \(r=1/8\), the energy approaches a finite
+limit while the radial test tends to zero. This example shows why a
+long finite interval cannot certify a statement about all scales.
+
+\paragraph{Scope of the original computations.}
+The archived Python replay matched all three JSON reports byte for byte
+using Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0 and NumPy 2.3.5.
+The seven earlier Wolfram Language runs matched the stored outputs
+after newline normalization. The
+\vlink{wolfram-replay.txt}{replay log} records hashes.
+Discrepancies are numerical observations without interval certification.
+The prescribed poles carry no evidence for actual arithmetic zeros or
+asymptotic estimates.
