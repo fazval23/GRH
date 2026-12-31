@@ -2,13 +2,18 @@
 
 **Authors of NEXUS-Z: Fernando Zavala Zuloaga and ChatGPT**
 
-[Paper PDF](paper/NEXUS-Z.pdf) · [LaTeX and verification guide](paper/README.md) · [Proof in English](docs/mean.md) · [Lean verification](Audit/II/lean-energy.txt) · [Independent checks](Audit/II/README.md) · [Sources and authors](SOURCES.md)
+[Reader’s edition · v2](paper/v2/NEXUS-Z-v2.pdf) · [Technical paper · v1](paper/NEXUS-Z.pdf) · [LaTeX and verification guide](paper/README.md) · [Proof in English](docs/mean.md) · [Lean verification](paper/v2/lean-ci-excerpt.txt) · [Independent checks](Audit/II/README.md) · [Sources and authors](SOURCES.md)
+
+**New to the problem?** Start with the first two pages of the [reader’s edition](paper/v2/NEXUS-Z-v2.pdf). A hypothetical zero and a bound on a prime sum give incompatible predictions for the same average. Follow one prime through the calculation, then try explaining the argument to a classmate using the questions on page 10. Pages 11–12 connect the explanation to the formal proof.
 
 The central result is a **conditional reduction**. A one-sided estimate for a twisted prime remainder implies that every zero of a Dirichlet L-function in the open critical strip has real part one half. The proof uses auxiliary arithmetic from the pinned readable edition of the work of Levent Alpöge with Claude. It excludes the upstream main theorem and its final nonvanishing criterion.
 
 ```lean
 NexusZ.onLineMean (A : NexusZ.ArithmeticBound) : DirichletLZerosOnLine
+NexusZ.dirichletMean : DirichletLZerosOnLine
 ```
+
+The first theorem takes the bound as an argument. The second supplies its proof from the external development. The [full Lean check](https://github.com/fazval23/GRH/actions/runs/52640303971/job/162900173969) passed for the [proof revision](https://github.com/fazval23/GRH/tree/15ca7dfaf4e5aa81e2a67e5e4d52ef1480f9818c) cited in both editions.
 
 ## What the energy argument proves
 
@@ -29,7 +34,7 @@ The Laplace transform of the accumulated mean is the Mellin transform of the rem
 | [Dirichlet specialization](NexusZ/MeanDirichlet.lean) | The checked conditional theorem takes `ArithmeticBound` as its explicit argument. The [dependency check](Audit/Energy.lean) requires the twist selection, signed mass estimate and energy proof. It rejects the local-residue shortcut of version I. |
 | [Finite formula](NexusZ/MeanSum.lean) and [energy constant](NexusZ/Constant.lean) | Lean verifies the exact contribution of each prime power and the bound above for every strict gap. |
 | [Compact window](NexusZ/Discrete.lean) | Lean verifies the discrete Green identity and the variation bound for the centering error. The [projected obstruction](NexusZ/WindowMellin.lean) assumes a window-specific transform identity and explicit bounds. The mean proof is independent of this window assumption. |
-| [Arithmetic adapter](Audit/EnergyFull.lean) | The full build is configured to supply the one-sided estimate from its geometric proof. The local certificate covers the conditional theorem. A successful full run must also report `PASS NexusZ.dirichletMean`. See [Actions](https://github.com/fazval23/GRH/actions/workflows/lean.yml) for the status of each revision. |
+| [Arithmetic adapter](Audit/EnergyFull.lean) | The [full audit](paper/v2/lean-ci-excerpt.txt) reported `PASS NexusZ.dirichletMean` for revision `15ca7df`. It traversed 49,831 project declarations, required `New.eventually_primeRemainder_le_rpow` and `New.star_inequality`, and reported only the three standard axioms listed below. |
 
 The conditional check traced 240 project declarations for `NexusZ.onLineMean`. Only `propext`, `Classical.choice` and `Quot.sound` were found. The [negative controls](Audit/II/negative-controls.txt) exercise the exclusions on isolated fixtures. The project makes no claim of an independent arithmetic proof.
 

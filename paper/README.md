@@ -1,6 +1,16 @@
 # NEXUS-Z · Paper and verification
 
-**Fernando Zavala Zuloaga and ChatGPT** · 29 December 2026
+**Fernando Zavala Zuloaga and ChatGPT**
+
+## Reader’s edition · 30 December 2026
+
+[NEXUS-Z-v2.pdf](v2/NEXUS-Z-v2.pdf) · [LaTeX source](v2/main.tex) · [Worked examples in Python](v2/check_examples.py) · [Selected Lean log lines](v2/lean-ci-excerpt.txt)
+
+The first two pages explain why a hypothetical zero and a one-sided estimate make incompatible predictions for a single average. Pages 3–9 follow a prime, a double zero and two simple signals. Try the questions on page 10 before looking at the answers. Pages 11–12 explain what the formal statements say and link the steps to the technical paper and Lean.
+
+Run `make -C paper/v2` from the repository root with Python 3.8+ and Tectonic. To check just the examples, run `make -C paper/v2 check`. The examples use only the Python standard library. The original Python and Wolfram audits are listed below. The reader’s edition adds no new Lean assumptions or theorems.
+
+## Technical edition · 29 December 2026
 
 [NEXUS-Z.pdf](NEXUS-Z.pdf) · [LaTeX source](main.tex) · [Bibliography](references.bib) · [Full attribution](../SOURCES.md)
 
@@ -11,11 +21,11 @@ The 18-page paper proves a conditional implication for Dirichlet L-functions. Th
 | Question | Where to look |
 |---|---|
 | What is formally checked? | [Full types printed by Lean](lean-statements.txt) and the [compact audit](../Audit/II/lean-energy.txt). Appendix A on page 17 maps 15 numbered results to 33 declarations with pinned links. |
-| Where does the arithmetic estimate come from? | Section 2.4 and Appendix B on page 18. The [adapter](../Audit/EnergyFull.lean) and [workflow for the cited source revision](https://github.com/fazval23/GRH/actions/runs/52640303971) identify the separate full check. Look for `PASS NexusZ.dirichletMean`. |
+| Where does the arithmetic estimate come from? | Section 2.4 and Appendix B on page 18. The [adapter](../Audit/EnergyFull.lean) supplies the proof. The [full job](https://github.com/fazval23/GRH/actions/runs/52640303971/job/162900173969) reported `PASS NexusZ.dirichletMean` for revision `15ca7df`. The [log excerpt](v2/lean-ci-excerpt.txt) preserves the dependencies and axioms. |
 | What can be omitted? | [Reduced build and axiom log](mean-only.txt). The mean proof includes the radial energy argument. The exact energy constant, finite-sum formula, earlier proof and window branch are available in the compact build. |
 | What did the numerical checks establish? | [Python and Wolfram audit guide](../Audit/II/README.md), [earlier window experiments](../Audit/wolfram/README.md), [fresh Wolfram results and hashes](wolfram-replay.txt). Section 7 distinguishes actual finite prime sums from artificial pole models. |
 
-## Build the paper
+## Build the technical paper
 
 From the repository root, run `make -C paper` with Tectonic, including its BibTeX support. All LaTeX files, vector figures and the generated table are tracked. This step requires no Lean installation. Links in the PDF target the [audited project snapshot](https://github.com/fazval23/GRH/tree/15ca7dfaf4e5aa81e2a67e5e4d52ef1480f9818c) and the [pinned readable edition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
 

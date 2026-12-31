@@ -1,0 +1,104 @@
+% Pages 5--6. Isolate the step where the sign on the real axis matters.
+\chapterpage{gap}{One-sided information}{An upper bound leaves room below}
+Write the proposed zero as \(\rho=\beta+i\gamma\). Its horizontal
+coordinate \(\beta\) exceeds \(1/2\). Put two markers between the
+middle line and the zero. Only their order matters.
+\begin{plotarea}
+\begin{tikzpicture}[x=10.5cm,y=1cm]
+\draw[ax] (0,0)--(1.04,0);
+\foreach \x/\lbl/\num in {.04/{1/2}/{0.50},.25/{a}/{0.55},.46/{\alpha}/{0.60},.88/{\beta}/{0.70}}{
+\draw[ink] (\x,-.05)--(\x,.05);
+\node[above] at (\x,.09){\(\lbl\)};
+\node[tag,below,text=slate] at (\x,-.09){\num};}
+\fill[sea] (.25,0) circle (2.2pt) (.46,0) circle (2.2pt);
+\fill[amber] (.88,0) circle (2.6pt);
+\end{tikzpicture}
+\end{plotarea}
+\captiontext{We use \(a\) for the upper bound, \(\alpha\) for the weighted area
+and \(\beta\) for the energy.}
+
+\topic{What the arithmetic estimate gives us}
+For each admissible \(Q,d\) and each \(\varepsilon>0\), the external
+estimate bounds \(R(x)\) above by \(x^{-1/2+\varepsilon}\) once \(x\)
+is large enough. Choose \(\varepsilon=a-1/2\). We get
+\[
+                      R(x)\le x^{a-1}.
+\]
+There is no absolute value on the left. The constant signal \(R(x)=-1\)
+obeys that upper bound. Yet \(\int_1^\infty |R(x)|x^{-\alpha}\dd x\)
+diverges for the marked \(\alpha=0.60\). Stop at \(X\) to see why.
+\[
+ \int_1^X 1\cdot x^{-0.60}\dd x=\frac{X^{0.40}-1}{0.40}
+ \ \longrightarrow\ \infty .
+\]
+
+\topic{Measure the gap instead}
+Enlarge the ceiling by a fixed factor \(K\ge1\) so that it covers
+the initial bounded interval too. The gap \(D(x)=Kx^{a-1}-R(x)\)
+is now nonnegative everywhere on \(x\ge1\).
+\begin{plotarea}
+\begin{tikzpicture}[x=1cm,y=.78cm]
+\path[fill=mint] (0.1,1.24) .. controls (2,1.04) and (5,.82) .. (8.1,.70)
+ --(8.1,-.15) .. controls (7.15,-1.32) and (6.45,1.13) .. (5.35,.29)
+ .. controls (4.6,-.19) and (4,-1.82) .. (2.75,-.60)
+ .. controls (1.65,.82) and (1.12,.81) .. (.1,.09)--cycle;
+\draw[ax] (0,0)--(10.1,0) node[right]{\(x\)};
+\draw[teal] (.1,1.24) .. controls (2,1.04) and (5,.82) .. (8.1,.7)
+ node[right,tag]{ceiling};
+\draw[rust] (8.1,-.15) .. controls (7.15,-1.32) and (6.45,1.13) .. (5.35,.29)
+ .. controls (4.6,-.19) and (4,-1.82) .. (2.75,-.60)
+ .. controls (1.65,.82) and (1.12,.81) .. (.1,.09);
+\node[tag,anchor=west,text=amber] at (8.1,-.35){error};
+\draw[ink,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (3.64,-.98)--(3.64,.85);
+\node[tag,text=ink,anchor=west] at (3.74,.46){gap};
+\end{tikzpicture}
+\end{plotarea}
+\captiontext{Schematic curves. A deep negative dip increases the shaded gap.}
+
+\trail{What we need.}{If the gap has finite weighted area, the
+error does too. Indeed, \(|R(x)|\le Kx^{a-1}+D(x)\), and the
+weighted area of the ceiling is \(K/(\alpha-a)\).}
+
+\chapterpage{sign}{The real-axis argument}{Why the gap has finite weighted area}
+Consider the weighted area of the gap,
+\[
+ F(s)=\int_1^\infty D(x)x^{-s}\dd x.
+\]
+For real \(s\), moving \(s\) to the left gives more weight to large
+\(x\). Since every contribution is nonnegative, no cancellation can
+hide a loss of convergence.
+
+\topic{The one analytic fact to borrow}
+Landau's theorem says that if there is a finite boundary between
+convergence on the right and divergence on the left, the transform
+must be singular at that \emph{real} boundary. The technical paper
+proves the step using a Taylor expansion with nonnegative terms.
+
+A simpler example illustrates the sign issue. The series
+\(1+u+u^2+\cdots\) has sum \(1/(1-u)\) for \(|u|<1\), with a
+singularity at \(u=1\). Alternating the signs gives \(1/(1+u)\),
+which is regular there even though the series still has radius one.
+
+\topic{The same twist supplies a sign}
+Choose the prime \(d\) using the selection theorem. For all the twisted
+characters at once, there are no zeros where
+\(\re s\ge a\) and \(|\im s|\le|\gamma|\). This region includes
+both \(\rho\) and the real half-line to the right of \(a\).
+
+At a real point \(a<u<1\), page 4 now gives
+\(r(u)=m(u)/[\varphi(Q)u(1-u)]\ge0\).
+At \(1\) the centering removes the pole, and beyond \(1\) the Euler
+products have no zeros. The example \(R=-1\) fails this sign test
+because its transform has residue \(-1\) at \(1\).
+
+\topic{An impossible sign at the boundary}
+Far to the right, \(F(s)=K/(s-a)-\Phi(s)\). This formula continues
+\(F\) and permits at most simple poles to the right of \(a\).
+If a convergence boundary \(u>a\) existed, Landau's theorem would
+force a pole there. Its residue would have to be positive since
+\(hF(u+h)\ge0\) for \(h>0\) and a simple pole has nonzero residue.
+But the formula gives the residue \(-r(u)\le0\).
+
+\note{The missing control}{The boundary cannot lie to the right of
+\(a\). For every \(\alpha>a\) the gap has finite weighted area.
+Consequently \(M_\alpha=\int_1^\infty |R(x)|x^{-\alpha}\dd x<\infty\).}

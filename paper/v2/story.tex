@@ -1,0 +1,96 @@
+% Pages 1--2. A route that can be read before the formulas.
+\thispagestyle{empty}
+\pdfbookmark[0]{NEXUS-Z / Reader's edition}{cover}
+{\color{sea}\rule{\linewidth}{1.5pt}}\par
+\smallcap{NEXUS-Z\quad / \quad READER'S EDITION}
+\hfill{\footnotesize\sffamily\color{slate}VERSION 2\quad 30 DEC 2026}\par
+\vspace{8pt}
+{\raggedright\fontsize{25}{28}\selectfont\color{ink}\bfseries
+What a prime sum can tell us\\about a zero\par}
+{\large Fernando Zavala Zuloaga\enspace\textcolor{sea}{\textbullet}\enspace ChatGPT}\par
+\vspace{7pt}
+Among the primes below 20, three leave remainder 1 on division by 4.
+They are 5, 13 and 17. Four leave remainder 3. They are 3, 7, 11 and
+19. The prime 2 belongs to neither group.
+
+As we count further, we can compare a weighted count with a
+prediction. Suppose we know how far the count can rise above it.
+\textbf{How much can the dips below it add up to?} The answer has
+a surprising consequence for the location of zeros.
+
+\begin{plotarea}
+\begin{tikzpicture}[x=9.75cm,y=1.26cm]
+\fill[mint] (0,-1.05) rectangle (1,1.05);
+\draw[line] (0,-1.05)--(0,1.05) (1,-1.05)--(1,1.05);
+\draw[teal] (.5,-1.05)--(.5,1.05);
+\draw[ax] (-.05,0)--(1.08,0);
+\draw[amber,densely dashed,line width=.75pt] (.27,-.62)--(.73,.62);
+\fill[amber] (.73,.62) circle[radius=2.8pt];
+\draw[amber,fill=white,line width=1.3pt] (.27,-.62) circle[radius=2.8pt];
+\node[tag,anchor=west,text=amber] at (.75,.62){suppose a zero\\were here};
+\node[tag,anchor=east,text=amber] at (.25,-.62){its partner\\would be here};
+\node[tag,text=sea,above] at (.5,1.05){critical line};
+\foreach \x/\lab in {0/0,.5/{1/2},1/1}{\node[below] at (\x,-1.05){\(\lab\)};}
+\end{tikzpicture}
+\end{plotarea}
+\captiontext{A thought experiment. The two marked points are hypothetical. The
+horizontal coordinate is the real part of a complex number.}
+
+\topic{The claim we want to understand}
+Dirichlet \(L\)-functions encode information about primes in different
+remainder classes. A zero is an input at which one of these functions
+returns zero. The generalized Riemann hypothesis for this family says
+that every zero inside the shaded strip lies on its middle line.
+
+The symmetry of this family pairs a zero on the left with one on the
+right, possibly for another function. So we only have to rule out a
+zero on the right. Imagine choosing the filled dot. Keep it in mind.
+
+\vfill
+\smallcap{START HERE}\quad \jump{map}{The argument in words, p.~2}
+\hfill\jump{lean}{What Lean checked, p.~11}
+
+\chapterpage{map}{The argument in words}{Two predictions for the same average}
+Average a list of ones and the answer is always one. Keep only the
+first one and replace the rest with zeros. Now the average falls to
+one tenth after ten entries and one hundredth after a hundred.
+We will use a weighted version of this test to ask what persists.
+
+\topic{What the zero predicts}
+Suppose there is a zero at the filled dot on page 1.
+A prime sum can be converted into a function that records zeros as
+spikes. We compare two sums. A spike common to both might disappear
+when we subtract them, so we choose the comparison carefully.
+A theorem guarantees a choice that leaves the proposed zero visible.
+
+We then add up the error in the prime sum and take a weighted
+average tuned to the proposed zero. If that zero exists, the average
+must approach a \textbf{nonzero} number. Its size depends in part on
+how many times the zero occurs.
+
+\topic{What the primes predict}
+An estimate from Alp\"oge's work gives the error a ceiling. Even a
+huge negative error would stay below it. So measure the gap between
+the ceiling and the error. Every dip adds to that gap and nothing
+can cancel it. If the weighted gaps added up to infinity, a spike
+of a particular sign would have to appear. The very same comparison
+that kept the proposed zero visible rules out that sign.
+
+This gives a finite weighted total for the absolute errors. The
+accumulated error, suitably rescaled, then has finite energy.
+In this guide, energy means the total of its squared magnitudes.
+Spread the average over a longer and longer interval and its value
+must approach \textbf{zero}.
+
+\note{Where the contradiction lies}{One and the same average cannot
+approach two different values. So the proposed zero cannot exist.
+Page 12 identifies the external results behind both predictions.}
+
+\topic{Choose your route}
+\jump{prime}{Pages 3--4} trace a single prime and a single zero.\\
+\jump{gap}{Pages 5--6} explain how to control the total size of the dips.\\
+\jump{accumulate}{Pages 7--9} build the average and compare its two limits.\\
+\jump{retell}{Page 10} lets you test the explanation in your own words.
+
+\trail{A question to keep in mind.}{Why would an upper bound on a
+signed quantity ever tell us anything about its absolute value?}

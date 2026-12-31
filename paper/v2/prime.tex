@@ -1,0 +1,98 @@
+% Pages 3--4. A single arithmetic contribution, then a single zero.
+\chapterpage{prime}{A worked example}{Follow one prime through the sum}
+The arithmetic estimate uses a modulus \(Q=18480q\) for a positive
+integer \(q\). We call a pair \(Q,d\) admissible if \(d\) is a prime
+that leaves remainder \(Q/2-1\) on division by \(Q\). Take \(q=1\),
+so \(Q=18480\). The smallest choice is \(d=9239\).
+
+\topic{Three questions decide the weight}
+\step{1.\quad Is \(n\) a prime power?}{If \(n=p^k\) with \(k\ge1\), give
+it weight \(\log p\). Otherwise give it zero. This is the von Mangoldt
+function \(\Lambda(n)\). All logarithms here are natural.}
+\step{2.\quad Does \(n\) leave remainder 1 on division by \(Q\)?}{If it
+does, keep going. Otherwise discard it.}
+\step{3.\quad Is \(n\) a square modulo \(d\)?}{Does some square leave the
+same remainder as \(n\)? For a nonzero remainder, discard squares
+and double the weight of nonsquares. For remainder zero, keep the
+weight. The multiplier is \(1-\chi_d(n)\), where \(\chi_d\) is the
+quadratic character modulo \(d\).}
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lcll@{}}
+\toprule
+Prime \(n\)& Form & Test modulo \(9239\)& Final weight \(\lambda(n)\)\\
+\midrule
+\(18481\)&\(Q+1\)& square & \(0\)\\
+\(258721\)&\(14Q+1\)& nonsquare & \(2\log(258721)\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the first row, \(2145^2\) and \(18481\) both leave remainder \(3\)
+on division by \(9239\). No square gives the second row's remainder.
+
+\topic{The error we track}
+At a cutoff \(x\ge1\), let each surviving weight enter gradually.
+Subtract a smooth prediction and a fixed constant to get
+\[
+ R(x)=\sum_{n\le x}\lambda(n)\left(\frac1n-\frac1x\right)
+       -\frac{\log x}{\varphi(Q)}-c_{Q,d}.
+\]
+Here \(\varphi(Q)\) counts remainders coprime to \(Q\), giving
+\(3840\) in this example. The constant removes a known singularity
+at \(1\). The technical paper fixes it in equation (2.1).
+
+\note{Try the endpoint}{At \(x=n\), the new term is zero. At \(x=2n\),
+the prime \(n=258721\) contributes \(\log(n)/n\) before centering.
+On page 7 we will add up this contribution over the entire interval.}
+
+\trail{Scope of the example.}{The choice \(d=9239\) illustrates the
+weighting rule. We have made no claim that it works for a proposed zero.}
+
+\chapterpage{zero}{Detecting zeros}{How does a zero become visible?}
+If a function vanishes, dividing by it can turn a small value into a
+large one. Try this with a double zero at \(3\). Let \(F(s)=(s-3)^2\).
+Its derivative divided by the function is \(F'(s)/F(s)=2/(s-3)\).
+
+\begin{center}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+Distance \(h\)& \(\displaystyle\frac{F'(3+h)}{F(3+h)}\) &
+ \(\displaystyle h\,\frac{F'(3+h)}{F(3+h)}\)\\
+\midrule
+\(1\)&\(2\)&\textcolor{sea}{\(2\)}\\
+\(1/10\)&\(20\)&\textcolor{sea}{\(2\)}\\
+\(1/100\)&\(200\)&\textcolor{sea}{\(2\)}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The middle column grows without bound. Multiplying by the distance
+recovers the order of the zero. A term like \(2/(s-3)\) is called a
+\emph{simple pole}, and its coefficient \(2\) is its \emph{residue}.
+
+\topic{Why this calculation belongs in a prime problem}
+A Dirichlet character assigns periodic weights to integers and respects
+multiplication. The Euler product for its \(L\)-function runs over primes.
+Taking the logarithmic derivative turns the product into a sum over
+prime powers with the \(\log p\) weights from page 3.
+
+The transform \(\Phi(s)=\int_1^\infty R(x)x^{-s}\dd x\) starts where
+the integral converges far to the right. The logarithmic derivatives
+extend it to other inputs, allowing poles. At a point \(\rho\) in the
+open strip the prime-remainder formula gives
+\[
+ r(\rho)=\lim_{h\downarrow0}h\Phi(\rho+h)
+       =\frac{m(\rho)-m_d(\rho)}
+              {\varphi(Q)\rho(1-\rho)}.
+\]
+Here \(m\) counts zeros with multiplicity across characters modulo
+\(Q\). The number \(m_d\) counts them after multiplying each character
+by \(\chi_d\). This change is called a \emph{twist}.
+
+\step{The cancellation problem.}{If both counts are two, we see zero.
+If the first is two and the second is zero, the residue survives.
+For a proposed zero to the right of the line, a selection theorem
+lets us choose the twist so the second count is zero.}
+
+\trail{The next question.}{The same twist has a second job. We also
+need to know the signs of residues at real points.}

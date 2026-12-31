@@ -1,0 +1,100 @@
+% Pages 11--12. Provenance, verification and routes into the technical paper.
+\chapterpage{lean}{Formal verification}{What did Lean actually check?}
+A Lean theorem has a precise statement. To see where the difficult
+arithmetic enters, compare the following two declarations. They
+have the same conclusion about zeros in the open strip.
+
+\step{What the conclusion means.}{For every positive modulus \(q\),
+every Dirichlet character \(\chi\) modulo \(q\), and every complex
+\(s\) with \(0<\re s<1\), if \(L(s,\chi)=0\) then \(\re s=1/2\).}
+
+\topic{First, check the implication}
+\src{NexusZ/MeanDirichlet.lean\#L120}{\code{NexusZ.onLineMean (A : NexusZ.ArithmeticBound)}}\\
+\hspace*{2em}\code{: DirichletLZerosOnLine}
+
+Here \code{A} stands for a proof of the one-sided estimate on page 5.
+It is an argument to the theorem, like an input to a function.
+One can verify this part while leaving the arithmetic construction
+for later. The shorter Lean build checks this implication.
+
+\topic{Then supply the arithmetic proof}
+\src{Audit/EnergyFull.lean\#L2}{\code{NexusZ.dirichletMean : DirichletLZerosOnLine}}
+
+The \src{Audit/EnergyFull.lean}{full Lean file} applies the first theorem
+and supplies the bound from the pinned readable edition of
+Alp\"oge's work. No \code{ArithmeticBound} parameter remains. The
+dependency test requires both the one-sided estimate and the
+geometric inequality on which it rests. It rejects the upstream main
+theorem, its final nonvanishing criterion and the earlier local shortcut.
+
+\note{Update since the technical edition}{The
+\href{\runurl}{full GitHub Actions job} recorded
+\code{PASS NexusZ.dirichletMean} on 30 December 2026 (UTC) for
+revision \code{15ca7df}. Its audit traversed 49,831 project declarations
+and reported only the standard axioms \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.}
+
+\topic{How to read that result}
+The run checks the specified formal statement at that revision.
+The argument still depends on the external arithmetic, including
+the construction underlying the bound. NEXUS-Z reorganizes the
+analytic passage from that bound to the conclusion. Independent
+review of the definitions and their mathematical interpretation
+remains valuable.
+
+\trail{A measure of clarity.}{The length of a Lean file tells you how
+much source text it contains. The questions on page 10 test whether
+the argument has become easier to explain.}
+
+\chapterpage{sources}{Proofs and further reading}{Where to look next}
+The \paper{original 18-page technical paper} contains the detailed
+proofs, the discrete-window argument and the numerical checks.
+Its Appendix A maps 15 numbered results to 33 Lean declarations.
+Appendix B traces eight arithmetic inputs. The links below open the
+corresponding source files at fixed revisions.
+
+\topic{From a question to a proof}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Here & Technical paper & Linked Lean source\\
+\midrule
+3--4 & Weights and poles, \S2 &
+ \up{src/New/Reduction/Zeros/PrimeError.lean\#L414}{\code{isPolar_primeRemainder}}\\
+4--6 & Twist, Lemma 2.2 &
+ \up{src/Lib/Analytic/QuadraticTwist.lean\#L796}{\code{exists_entireL_quadTwist_ne_zero}}\\
+5 & Arithmetic input, \S2.4 &
+ \up{src/New/Reduction/OneSidedBound.lean\#L200}{\code{eventually_primeRemainder_le_rpow}}\\
+6 & Absolute mass, Thm.~3.1 & \lean{RealAbscissa}{18}{nexus_mass_only}\\
+6 & One twist, Cor.~3.2 & \lean{MeanDirichlet}{18}{nexus_select_mean}\\
+7 & Finite formula, Prop.~4.1 & \lean{MeanSum}{58}{accumulated_sum}\\
+7 & Energy, Prop.~4.3 & \lean{Constant}{7}{mean_energy_le}\\
+8 & Radial limit, Lemma 4.4 & \lean{LogEnergy}{74}{log_energy_limit}\\
+9 & Integration, Lemma 4.2 & \lean{Primitive}{20}{laplace_primitive}\\
+9 & Residue, Thm.~4.5 & \lean{Mean}{51}{mean_residue_zero}\\
+9 & Reflection, Thm.~1.1 & \lean{MeanDirichlet}{120}{onLineMean}\\
+11 & Full application &
+ \src{Audit/EnergyFull.lean\#L2}{\code{dirichletMean}}\\
+\bottomrule
+\end{tabular*}\par}
+
+\topic{Sources and credits}
+\step{Arithmetic and analysis.}{The
+\up{README.md}{readable edition} credits Levent Alp\"oge with Claude for
+the argument and Claude for that edition's Lean text and documentation.
+See the \up{src/Statements.lean\#L10}{formal target},
+\up{src/New/Reduction/MainInequality.lean\#L87}{geometric inequality}
+and \up{src/Lib/Analytic/Landau.lean}{real-axis lemmas}.
+For the classical argument, see D.~V. Widder, \emph{The Laplace
+Transform} (1941), Chapter II, Theorem 5b.}
+
+\step{NEXUS-Z.}{Fernando Zavala Zuloaga directed the project.
+ChatGPT assisted with the mathematics, code, examples and exposition.
+The \src{SOURCES.md}{source notes} describe adaptations and credits.
+The original \src{Audit/II/README.md}{Python and Wolfram checks}
+test finite examples. The illustrations in this guide are explanatory,
+and a numerical example cannot establish the arithmetic bound.}
+
+\trail{About this edition.}{A reader suggested asking whether an
+undergraduate could explain the argument before working through
+the formulas. That question shaped this version.}

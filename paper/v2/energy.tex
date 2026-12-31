@@ -1,0 +1,105 @@
+% Pages 7--8. Two integrations with distinct jobs.
+\chapterpage{accumulate}{The accumulated error}{Add up the error once}
+The previous page controlled an integral of \(|R|\). Now we go back
+to the \emph{signed} error. Add it from \(1\) up to a scale \(P=e^t\).
+We use \(t=\log P\) so that doubling the scale always advances the
+clock by the same amount, \(\log 2\).
+\[
+ A(t)=\int_1^{e^t} R(x)\dd x.
+\]
+The paper calls this the accumulated mean. It is a running total, with
+no division by the interval length.
+
+\topic{Return to the prime \(258721\)}
+For \(n=258721\) its entire contribution up to \(P=2n\) is the
+area under the curve below. The constant and the smooth prediction
+are handled separately.
+\begin{plotarea}
+\begin{tikzpicture}[x=7.7cm,y=2.05cm]
+\fill[mint] (1,0) -- plot[domain=1:2,samples=60] (\x,{1-1/\x}) -- (2,0) -- cycle;
+\draw[ax] (.91,0)--(2.21,0) node[right]{\(x/n\)};
+\draw[ax] (1,-.05)--(1,.73);
+\draw[dashed,slate] (1,.5)--(2,.5)--(2,0);
+\draw[teal] plot[domain=1:2,samples=60] (\x,{1-1/\x});
+\node[left] at (1,.5){\(1/2\)};
+\node[below] at (1,0){\(1\)};
+\node[below] at (2,0){\(2\)};
+\node[above,tag,text=sea] at (1.66,.52){scaled weight \(1-n/x\)};
+\node[tag,text=ink] at (1.69,.16){area \(1-\log 2\)};
+\end{tikzpicture}
+\end{plotarea}
+\[
+ 2\log n\int_n^{2n}\left(\frac1n-\frac1x\right)\dd x
+ =2\log n\,(1-\log 2)\ \approx\ 7.64892 .
+\]
+
+\topic{Where the energy bound comes from}
+For \(1\le x\le e^t\), write \(|R(x)|=x^\alpha |R(x)|x^{-\alpha}\).
+The first factor is at most \(e^{\alpha t}\). Hence
+\(|A(t)|\le M_\alpha e^{\alpha t}\). Rescale at the proposed zero by
+setting \(f(t)=A(t)e^{-\rho t}\). Its magnitude is bounded by
+\(M_\alpha e^{-(\beta-\alpha)t}\). Squaring and integrating gives
+\[
+ \mathcal E=\int_0^\infty |f(t)|^2\dd t
+ \le M_\alpha^2\int_0^\infty e^{-2(\beta-\alpha)t}\dd t
+ =\frac{M_\alpha^2}{2(\beta-\alpha)}.
+\]
+\step{What does the imaginary part do?}{The factor \(e^{-\rho t}\)
+combines decay \(e^{-\beta t}\) with rotation \(e^{-i\gamma t}\).
+That rotation cancels a matching oscillation \(e^{i\gamma t}\) and
+leaves magnitudes unchanged. This is how we tune the average.}
+\trail{Check the gap.}{For \(\beta=0.70\) and \(\alpha=0.60\), the bound
+is \(5M_\alpha^2\). If the two markers coincided, the last integrand
+would be constant and this estimate would give no finite bound.}
+
+\chapterpage{average}{A test you can compute}{What survives a longer average?}
+Suppose you record a signal over time. Give earlier values more
+weight than later ones, with a knob \(h>0\) controlling how quickly
+the weight fades. Define
+\[
+ B_h(f)=h\int_0^\infty f(t)e^{-ht}\dd t.
+\]
+The weights integrate to one. Turning \(h\) down from \(1\) to \(1/100\)
+spreads the same total weight over a time scale a hundred times longer.
+
+\topic{Two signals with the same starting value}
+\begin{plotarea}
+\begin{tikzpicture}[x=1.55cm,y=1.55cm]
+\draw[ax] (0,0)--(6.65,0) node[right]{\(t\)};
+\draw[ax] (0,0)--(0,1.38);
+\foreach \x in {0,1,2,3,4,5,6}{\node[below] at (\x,0){\(\x\)};}
+\draw[line,densely dotted] (0,.5)--(6,.5);
+\draw[teal] (0,1)--(6,1);
+\draw[rust,dashed] plot[domain=0:6,samples=65](\x,{exp(-\x)});
+\node[left] at (0,1){\(1\)};
+\node[tag,text=sea,above] at (4.35,1){constant \(f(t)=1\)};
+\node[tag,text=amber] at (3.6,.30){decaying \(f(t)=e^{-t}\)};
+\end{tikzpicture}
+\end{plotarea}
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Signal & Total energy & \(B_1\) & \(B_{1/10}\) & \(B_{1/100}\)\\
+\midrule
+\(1\)&\(\infty\)& \(1\)&\(1\)&\(1\)\\
+\(e^{-t}\)&\(1/2\)& \(1/2\)&\(1/11\)&\(1/101\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the second row the exponents add. Integrating \(he^{-(1+h)t}\)
+gives \(h/(1+h)\). The two rows are examples we chose ourselves.
+
+\topic{The general rule}
+Cauchy--Schwarz bounds an integral of a product by the product of
+the two square-integral norms. For every finite-energy signal,
+\[
+ |B_h(f)|\le\sqrt{\mathcal E}
+       \left(\int_0^\infty h^2e^{-2ht}\dd t\right)^{1/2}
+    =\sqrt{\mathcal E\,h/2}\ \longrightarrow\ 0 .
+\]
+Lean obtains this same limit using a scaled Young inequality.
+The conclusion concerns the average. Pointwise decay is unnecessary.
+
+\trail{Prediction from the primes.}{The rescaled accumulated error
+from page 7 has finite energy. Its weighted average must vanish as
+\(h\) goes down to zero.}

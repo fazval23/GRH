@@ -1,0 +1,69 @@
+% NEXUS-Z / Reader's edition. Build with make in this directory.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.2in,paperheight=9.7in,left=.66in,right=.66in,top=.83in,bottom=.81in,headheight=22pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,array}
+\usepackage{xcolor,tikz,fancyhdr,microtype,xurl}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{mint}{HTML}{E4F2EE}
+\definecolor{amber}{HTML}{AD471F}
+\definecolor{sand}{HTML}{FBEEE6}
+\definecolor{slate}{HTML}{40566A}
+\definecolor{line}{HTML}{BACED2}
+\hypersetup{pdftitle={NEXUS-Z v2. What a prime sum can tell us about a zero},
+ pdfauthor={Fernando Zavala Zuloaga and ChatGPT},pdfsubject={A reader's guide to the reduction for Dirichlet L-functions},
+ colorlinks,urlcolor=sea,linkcolor=sea,bookmarksopen=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{ink}NEXUS-Z\quad\textcolor{sea}{READER'S EDITION}}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\hyperlink{map}{Reading guide}\quad\textcolor{line}{/}\quad\hyperlink{sources}{Sources and proofs}}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage\kern.15em\textcolor{line}{\ / \ }\textcolor{slate}{12}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus .3pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm{d}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\rooturl}{https://github.com/fazval23/GRH/blob/15ca7dfaf4e5aa81e2a67e5e4d52ef1480f9818c}
+\newcommand{\upurl}{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh}
+\newcommand{\vone}{https://github.com/fazval23/GRH/blob/2f5d0ef6600d8270ba0ecd758bc8da6b20dc62d7}
+\newcommand{\runurl}{https://github.com/fazval23/GRH/actions/runs/52640303971/job/162900173969}
+\newcommand{\src}[2]{\href{\rooturl/#1}{#2}}
+\newcommand{\up}[2]{\href{\upurl/#1}{#2}}
+\newcommand{\lean}[3]{\src{NexusZ/#1.lean\#L#2}{\code{#3}}}
+\newcommand{\paper}[1]{\href{\vone/paper/NEXUS-Z.pdf}{#1}}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\chapterpage}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#3}{bookmark-#1}%
+  \hypertarget{#1}{}{\raggedright\fontsize{21}{24}\selectfont\bfseries\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\note}[2]{\par\begingroup\setlength{\fboxsep}{9pt}%
+ \colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright
+ {\sffamily\small\bfseries\color{sea}#1}\par\vspace{3pt}#2}}\par\endgroup}
+\newcommand{\trail}[2]{\par\vfill{\color{line}\rule{\linewidth}{.55pt}}\par\vspace{-3pt}
+ {\small\color{slate}\textbf{\color{amber}#1}\enspace #2\par}}
+\newcommand{\captiontext}[1]{{\small\color{slate}#1\par}}
+\newcommand{\step}[2]{\par\hspace*{0pt}\textbf{\color{ink}#1}\enspace #2\par}
+\newcommand{\jump}[2]{\hyperlink{#1}{\textbf{#2}}}
+\newenvironment{plotarea}{\par\begingroup\centering\small}{\par\endgroup}
+\tikzset{ax/.style={slate,thin,-{Stealth[length=1.7mm]}},
+ teal/.style={sea,line width=1.3pt},rust/.style={amber,line width=1.3pt},
+ tag/.style={font=\footnotesize\sffamily,align=center}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\input{story}
+\input{prime}
+\input{sign}
+\input{energy}
+\input{close}
+\input{evidence}
+\end{document}

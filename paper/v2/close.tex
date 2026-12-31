@@ -1,0 +1,90 @@
+% Pages 9--10. Match the tests, then ask the reader to reconstruct the proof.
+\chapterpage{limit}{The contradiction}{Why the zero predicts a different limit}
+We have used two operations. First we added up the error to make
+\(A\). Then we averaged its rescaled values to make \(B_h\). Could
+either operation have erased the evidence of a zero?
+
+\topic{What happens to one contribution?}
+Write \(H(s)=\int_0^\infty A(t)e^{-st}\dd t\). A small contribution
+\(R(x)\dd x\) enters the running total as soon as \(e^t\) reaches
+\(x\). It stays in that total for every later \(t\). Its combined
+weight in the transform is therefore
+\[
+           \int_{\log x}^{\infty}e^{-st}\dd t=\frac{x^{-s}}{s}.
+\]
+Adding these contributions gives \(H(s)=\Phi(s)/s\). For
+\(\sigma=\re s>\alpha\), the absolute double integral is
+\(\sigma^{-1}\int_1^\infty |R(x)|x^{-\sigma}\dd x\le M_\alpha/\sigma\).
+This justifies the exchange of integrals. The resulting formula agrees
+with the original transform far to the right and thus with its
+continuation near the proposed zero, away from the point itself.
+
+\topic{Now compare the very same quantity}
+Choose a zero of a character modulo \(q\) and pass to \(Q=18480q\).
+This changes its \(L\)-function by finitely many Euler factors, so
+the zero in the strip persists. At least one zero is counted. The
+selected twist contributes none there. Page 4 therefore predicts
+\(r(\rho)\ne0\).
+
+Substitute \(s=\rho+h\). Since \(f(t)=A(t)e^{-\rho t}\),
+\[
+ \underbrace{B_h(f)}_{\text{page 8}}
+     =hH(\rho+h)=\frac{h\Phi(\rho+h)}{\rho+h}
+     \ \longrightarrow\ \underbrace{\frac{r(\rho)}{\rho}}_{\text{nonzero}} .
+\]
+\note{The contradiction}{The left side must tend to zero by finite
+energy. The right side must tend to a nonzero number. This rules out
+the proposed zero on the right. Reflection takes a zero \(s\) on the
+left to \(1-s\) on the right for the inverse character. Only the line
+\(\re s=1/2\) remains inside the strip.}
+
+\trail{A shorter route.}{Once absolute mass is finite, the transform
+of \(R\) is already holomorphic for \(\re s>\alpha\). That alone excludes
+the pole. The energy route makes the contradiction measurable through
+an explicit average. It does not weaken the arithmetic input.}
+
+\chapterpage{retell}{A check for the reader}{Can you explain it to a classmate?}
+Close the previous pages. Try answering each question in a sentence
+or two before reading the answers below. If you get stuck, the page
+numbers take you back to the relevant example.
+
+\step{1.\quad What might go wrong with subtraction?}{Suppose the original
+family has a double zero and the comparison family has two simple
+zeros at the same point. What would our test see?}
+
+\step{2.\quad Why does the sign matter?}{A friend argues that an error
+which never exceeds a small positive ceiling must be small in absolute
+value. Give a counterexample. What extra information rescues the argument?}
+
+\step{3.\quad Does any amount of decay work?}{Keep \(\beta=0.70\).
+Move the weight \(\alpha\) from \(0.60\) to \(0.69\). What happens to
+the energy bound? What happens at equality?}
+
+\step{4.\quad Why add up the error?}{How can you tell that doing so will
+preserve the evidence of a hypothetical zero? Is this step essential?}
+
+\vspace{4pt}
+{\color{line}\rule{\linewidth}{.6pt}}
+\smallcap{CHECK YOUR ANSWERS}
+
+\step{\jump{zero}{1 \enspace / \enspace p.~4}}{It sees \(2-2=0\).
+The selected twist makes the comparison count zero at the candidate.}
+
+\step{\jump{gap}{2 \enspace / \enspace pp.~5--6}}{The error \(-1\) stays below
+every positive ceiling. Its transform has a negative residue at \(1\).
+The actual remainder has nonnegative real residues on the relevant
+half-line. This excludes a convergence boundary for the gap there.}
+
+\step{\jump{accumulate}{3 \enspace / \enspace p.~7}}{The multiplier rises
+from \(5\) to \(50\). The mass \(M_\alpha\) also changes, so we cannot
+infer a tenfold change in actual energy. At equality this argument
+loses its finite upper bound.}
+
+\step{\jump{limit}{4 \enspace / \enspace p.~9}}{Accumulation divides the
+transform by \(s\). A nonzero residue at \(\rho\) survives because
+\(\rho\ne0\). The extra step gives a useful test even though direct
+continuation would suffice.}
+
+\trail{One last test.}{Explain how the same choice of comparison
+prevents cancellation at a complex point and also supplies a sign
+on a real interval. That is the connection the argument needs.}

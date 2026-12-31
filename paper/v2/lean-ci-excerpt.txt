@@ -1,0 +1,63 @@
+NEXUS-Z | Excerpts from GitHub Actions job 162900173969
+https://github.com/fazval23/GRH/actions/runs/52640303971/job/162900173969
+
+Selected original log lines. Timestamps are UTC. The full job includes other checks.
+
+Source and toolchain
+2026-12-29T23:50:52.3639417Z 15ca7dfaf4e5aa81e2a67e5e4d52ef1480f9818c
+2026-12-29T23:51:12.1837507Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+Negative controls
+2026-12-29T23:51:13.1937331Z PASS rejection | prohibited dependency New.grh
+2026-12-29T23:51:13.1951125Z PASS rejection | unexpected axiom dummyInput
+2026-12-29T23:51:13.1964907Z PASS rejection | expected dependency absent missing
+2026-12-29T23:51:14.0987750Z PASS rejection | prohibited dependency New.grh
+2026-12-29T23:51:14.1000179Z PASS rejection | prohibited dependency New.IsPolar.nexus_transfer
+2026-12-29T23:51:14.1012429Z PASS rejection | unexpected axiom newAssumption
+2026-12-29T23:51:14.1025225Z PASS rejection | expected dependency absent NexusZ.log_energy_limit
+
+Compact implication
+2026-12-29T23:53:21.7672652Z 'NexusZ.onLineMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T23:53:21.7673706Z PASS NexusZ.onLineMean | local shortcuts excluded | project declarations 240 | required [NexusZ.onLineMean,
+2026-12-29T23:53:21.7674655Z  NexusZ.rightOfHalfMean,
+2026-12-29T23:53:21.7675065Z  New.nexus_nonvanishing_mean,
+2026-12-29T23:53:21.7675462Z  New.nexus_select_mean,
+2026-12-29T23:53:21.7675882Z  New.exists_entireL_quadTwist_ne_zero,
+2026-12-29T23:53:21.7676435Z  New.isPolar_primeRemainder,
+2026-12-29T23:53:21.7677129Z  New.primeRemainder,
+2026-12-29T23:53:21.7677547Z  New.lambdaKResidueClass,
+2026-12-29T23:53:21.7677974Z  New.IsPolar.nexus_mass_only,
+2026-12-29T23:53:21.7678437Z  New.exists_Ioi_subset_integrableExpSet,
+2026-12-29T23:53:21.7678964Z  NexusZ.mean_residue_zero,
+2026-12-29T23:53:21.7679415Z  NexusZ.primitive_bound,
+2026-12-29T23:53:21.7679860Z  NexusZ.laplace_extension,
+2026-12-29T23:53:21.7680387Z  NexusZ.laplace_primitive,
+2026-12-29T23:53:21.7680819Z  NexusZ.log_energy_zero,
+2026-12-29T23:53:21.7681273Z  NexusZ.log_energy_finite,
+2026-12-29T23:53:21.7681688Z  NexusZ.log_energy_limit,
+2026-12-29T23:53:21.7682083Z  NexusZ.log_energy_bound,
+2026-12-29T23:53:21.7682655Z  NexusZ.radial_shift] | axioms [propext, Classical.choice, Quot.sound]
+
+Full application
+2026-12-30T03:03:36.4463187Z 'NexusZ.dirichletMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T03:03:36.4464552Z PASS NexusZ.dirichletMean | local shortcuts excluded | project declarations 49831 | required [New.eventually_primeRemainder_le_rpow,
+2026-12-30T03:03:36.4465944Z  New.star_inequality,
+2026-12-30T03:03:36.4466457Z  NexusZ.onLineMean,
+2026-12-30T03:03:36.4467189Z  NexusZ.rightOfHalfMean,
+2026-12-30T03:03:36.4467753Z  New.nexus_nonvanishing_mean,
+2026-12-30T03:03:36.4468349Z  New.nexus_select_mean,
+2026-12-30T03:03:36.4468944Z  New.exists_entireL_quadTwist_ne_zero,
+2026-12-30T03:03:36.4469640Z  New.isPolar_primeRemainder,
+2026-12-30T03:03:36.4470241Z  New.primeRemainder,
+2026-12-30T03:03:36.4470843Z  New.lambdaKResidueClass,
+2026-12-30T03:03:36.4471477Z  New.IsPolar.nexus_mass_only,
+2026-12-30T03:03:36.4472098Z  New.exists_Ioi_subset_integrableExpSet,
+2026-12-30T03:03:36.4472467Z  NexusZ.mean_residue_zero,
+2026-12-30T03:03:36.4472705Z  NexusZ.primitive_bound,
+2026-12-30T03:03:36.4472936Z  NexusZ.laplace_extension,
+2026-12-30T03:03:36.4473163Z  NexusZ.laplace_primitive,
+2026-12-30T03:03:36.4473388Z  NexusZ.log_energy_zero,
+2026-12-30T03:03:36.4473607Z  NexusZ.log_energy_finite,
+2026-12-30T03:03:36.4473831Z  NexusZ.log_energy_limit,
+2026-12-30T03:03:36.4474053Z  NexusZ.log_energy_bound,
+2026-12-30T03:03:36.4474374Z  NexusZ.radial_shift] | axioms [propext, Classical.choice, Quot.sound]
